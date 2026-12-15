@@ -1,0 +1,109 @@
+\documentclass[12pt, oneside,openright]{report} %Letter,
+
+\usepackage[left=2.54cm, right=2.54cm, top=2.54cm, bottom=2.54cm]{geometry}
+\usepackage[spanish]{babel}
+\usepackage[table]{xcolor}
+\usepackage{algpseudocode}
+\usepackage[T1]{fontenc}
+\usepackage{algorithm}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{graphics}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{epsfig}
+\usepackage{subfig}
+\usepackage{anyfontsize}
+\usepackage{dirtytalk}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{Referencias.bib}
+\DeclareUnicodeCharacter{202F}{~}
+\usepackage[colorlinks,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+
+\lstdefinestyle{mystyle}{
+  keywordstyle=\color{blue},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=1
+}\lstset{style=mystyle}
+
+
+\newtheorem{definition}{Definición}
+\newtheorem{theorem}{Teorema}
+
+\renewcommand{\lstlistingname}{Codigo}
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\renewcommand{\lstlistlistingname}{Índice de Códigos}
+
+\newcommand{\preliminar}[1]{%
+  \chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+
+\usepackage{longtable}
+\IfFileExists{csquotes.sty}{\usepackage{csquotes}}{}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\renewcommand{\listtablename}{Índice de tablas}
+\renewcommand{\tablename}{Tabla}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\includegraphics[width=7cm]{imagenes/logo_uptex_nuevo.png}\par
+\vfill
+{\LARGE\bfseries UNIVERSIDAD POLITÉCNICA DE TEXCOCO\par}
+\vfill
+{\Large\bfseries Aula Verde: Sistema de Gestión de Cursos e Inscripciones en Línea\par}
+\vfill
+{\large\bfseries M E M O R I A\par}
+% Incorporar título y carrera cuando se confirmen.
+\vfill
+\textbf{P R E S E N T A N}\par\medskip
+Arturo Azael Morales García\\[2mm]
+Perla Esmeralda Gonzalez Zavala\\[2mm]
+Marco Isbén Castañeda García\par
+% Incorporar la dirección de memoria una vez confirmada.
+\vfill
+TEXCOCO, EDO. MÉX.\hfill ENERO 2027
+\end{titlepage}
+
+\pagenumbering{Roman}
+\setcounter{page}{2}
+\hypersetup{pageanchor=true}
+\setstretch{1.5}
+\input{capitulos/_autorizacion}
+\input{capitulos/_agradecimientos}
+\input{capitulos/_resumen_aula_verde}
+\input{capitulos/_abstract_aula_verde}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+\input{capitulos/capitulo1}
+\input{capitulos/capitulo2}
+\input{capitulos/capitulo3}
+\input{capitulos/capitulo4}
+\input{capitulos/capitulo5}
+\printbibliography[heading=bibintoc,title={Referencias}]
+\appendix
+\input{capitulos/anexos}
+\end{document}

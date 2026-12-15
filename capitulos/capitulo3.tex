@@ -1,4 +1,4 @@
-\chapter{Desarrollo del Proyecto}
+\chapter{Desarrollo}
 \label{cap:desarrollo}
 
 El presente capítulo expone de manera detallada, cronológica y técnicamente fundamentada el proceso de desarrollo de \say{Aula Verde: Sistema de Gestión de Cursos e Inscripciones en Línea}. A lo largo de las siguientes secciones se documentan los procedimientos de organización del equipo, la especificación y evolución de los requerimientos, el diseño arquitectónico y de persistencia de datos, la implementación del backend y del frontend, las directrices de seguridad, las prácticas de aseguramiento de la calidad mediante pruebas automatizadas y la preparación de los entornos de ejecución reproducibles mediante tecnologías de virtualización en contenedores.
@@ -58,34 +58,41 @@ El control de versiones se coordinó a través de la plataforma GitHub mediante 
 
 La construcción del sistema se articuló en torno a las etapas establecidas en el cronograma académico coordinado por el profesor Mandujano, complementado con el plan de desarrollo técnico formulado por el equipo. A partir de los registros y documentos disponibles en el proyecto (\texttt{docs/PLAN\_NOVIEMBRE\_2026.md}, \texttt{docs/DECISIONES\_TECNICAS.md} y \texttt{docs/FLUJO\_DESARROLLO.md}), en el cuadro \ref{tabla:cronograma_desarrollo} se sistematiza la correspondencia entre los periodos planificados, el trabajo efectivamente realizado y las evidencias técnicas generadas.
 
-\begin{table}[htbp]
-\centering
-\caption{Cronograma de desarrollo: actividades planificadas, trabajo realizado y evidencias.}
-\label{tabla:cronograma_desarrollo}
+\begingroup
+\setstretch{1}
 \small
-\begin{tabularx}{\textwidth}{|p{2.6cm}|p{3.8cm}|X|p{3.2cm}|}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{2cm}|L{3.45cm}|L{5.85cm}|L{4.2cm}|}
+\caption{Cronograma de desarrollo: actividades planificadas, trabajo realizado y evidencias.}\label{tabla:cronograma_desarrollo}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Periodo} & \textbf{Actividad Planificada} & \textbf{Trabajo Realizado} & \textbf{Evidencia / Resultado} \\
 \hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Periodo} & \textbf{Actividad Planificada} & \textbf{Trabajo Realizado} & \textbf{Evidencia / Resultado} \\
+\hline
+\endhead
 26 oct 2026 & Definición inicial del esquema relacional y modelos. & Modelado de 32 entidades de negocio, creación de migraciones Laravel y definición de restricciones de integridad referencial. & 35 migraciones de base de datos y 32 clases de modelos Eloquent. \\
 \hline
-05 -- 06 nov 2026 & Auditoría de arquitectura y delimitación de modalidad. & Confirmación del alcance exclusivamente virtual (100\,\% virtual); depuración del catálogo descartando salones físicos e inventario presencial. & Archivos de contexto (\texttt{CONTEXTO\_PROYECTO.md}, \texttt{DECISIONES\_TECNICAS.md}). \\
+05 -- 06 nov 2026 & Auditoría de arquitectura y delimitación de modalidad. & Confirmación del alcance exclusivamente virtual (100\,\% virtual); depuración del catálogo descartando salones físicos e inventario presencial. & Archivos de contexto (\texttt{CONTEXTO\_\allowbreak{}PROYECTO.\allowbreak{}md}, \texttt{DECISIONES\_\allowbreak{}TECNICAS.\allowbreak{}md}). \\
 \hline
-09 nov 2026 & Desarrollo de interfaz pública y presentación institucional. & Construcción de la landing page pública en Blade, estructuración de secciones informativas, integración de la paleta cromática verde e iconografía SVG. & Vista \texttt{resources/views/}\break\texttt{publico/inicio.blade.php} y layouts base. \\
+09 nov 2026 & Desarrollo de interfaz pública y presentación institucional. & Construcción de la landing page pública en Blade, estructuración de secciones informativas, integración de la paleta cromática verde e iconografía SVG. & Vista \texttt{resources/\allowbreak{}views/\allowbreak{}}\break\texttt{publico/\allowbreak{}inicio.\allowbreak{}blade.\allowbreak{}php} y layouts base. \\
 \hline
-10 -- 11 nov 2026 & Arquitectura de seguridad, roles y contexto institucional. & Creación del middleware de autenticación y autorización por roles/permisos; desarrollo del servicio de autorización por institución (\texttt{AutorizacionInstitucional}). & Clases en \texttt{app/Http/}\break\texttt{Middleware/} y pruebas de aislamiento de cuentas. \\
+10 -- 11 nov 2026 & Arquitectura de seguridad, roles y contexto institucional. & Creación del middleware de autenticación y autorización por roles/permisos; desarrollo del servicio de autorización por institución (\texttt{Autorizacion\allowbreak{}Institucional}). & Clases en \texttt{app/\allowbreak{}Http/\allowbreak{}}\break\texttt{Middleware/\allowbreak{}} y pruebas de aislamiento de cuentas. \\
 \hline
-12 -- 13 nov 2026 & Diseño de la capa de servicios y prototipos de catálogo. & Implementación de \texttt{SolicitudRegistroService} y \texttt{InscripcionService}; maquetación de prototipos de catálogo y portales de usuario. & Clases en \texttt{app/Services/} y rutas demo en \texttt{routes/}\break\texttt{tesis\_vistas\_demo.php}. \\
+12 -- 13 nov 2026 & Diseño de la capa de servicios y prototipos de catálogo. & Implementación de \texttt{Solicitud\allowbreak{}Registro\allowbreak{}Service} y \texttt{Inscripcion\allowbreak{}Service}; maquetación de prototipos de catálogo y portales de usuario. & Clases en \texttt{app/\allowbreak{}Services/\allowbreak{}} y rutas demo en \texttt{routes/\allowbreak{}}\break\texttt{tesis\_\allowbreak{}vistas\_\allowbreak{}demo.\allowbreak{}php}. \\
 \hline
-14 -- 16 nov 2026 & Transacciones de inscripción, cupos y pruebas de servicios. & Implementación de transacciones atómicas con \texttt{lockForUpdate()} para evitar sobrecupo; creación de la suite de pruebas unitarias y de integración. & 113 pruebas aprobadas con 353 aserciones en entorno aislado SQLite. \\
+14 -- 16 nov 2026 & Transacciones de inscripción, cupos y pruebas de servicios. & Implementación de transacciones atómicas con \texttt{lock\allowbreak{}For\allowbreak{}Update()} para evitar sobrecupo; creación de la suite de pruebas unitarias y de integración. & 113 pruebas aprobadas con 353 aserciones en entorno aislado SQLite. \\
 \hline
-17 -- 18 nov 2026 & Servicios de evaluación, pagos y elegibilidad de constancias. & Construcción de \texttt{EvaluacionService}, \texttt{PagoService} y \texttt{ConstanciaService}; cálculo exacto de importes en centavos enteros para evitar errores flotantes. & Clases de servicio de soporte (\texttt{Importes}, \texttt{ReglasOperacion}) y pruebas. \\
+17 -- 18 nov 2026 & Servicios de evaluación, pagos y elegibilidad de constancias. & Construcción de \texttt{Evaluacion\allowbreak{}Service}, \texttt{Pago\allowbreak{}Service} y \texttt{Constancia\allowbreak{}Service}; cálculo exacto de importes en centavos enteros para evitar errores flotantes. & Clases de servicio de soporte (\texttt{Importes}, \texttt{Reglas\allowbreak{}Operacion}) y pruebas. \\
 \hline
-19 nov 2026 en adelante & Documentación en LaTeX y especificación de despliegue. & Redacción técnica formal del Capítulo 3 de la Memoria en LaTeX; revisión de especificaciones para contenedores Docker. & Capítulos compilados en \texttt{Proeycto.pdf} y referencias verificadas. \\
+19 nov 2026 en adelante & Documentación en LaTeX y especificación de despliegue. & Redacción técnica formal del Capítulo 3 de la Memoria en LaTeX; revisión de especificaciones para contenedores Docker. & Capítulos compilados en \texttt{Proeycto.\allowbreak{}pdf} y referencias verificadas. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
 
 El análisis comparativo entre lo planificado y lo ejecutado evidencia que el equipo priorizó la robustez de las reglas transaccionales del backend y la cobertura de pruebas de negocio por encima de la proliferación de interfaces gráficas secundarias. Asimismo, se presentó una reprogramación formal el 5 de noviembre de 2026, fecha en la que se descartaron formalmente los requerimientos heredados sobre sedes físicas, aulas y préstamos de equipo, reorientando todo el esfuerzo hacia los dos modelos de formación virtual (autogestionada y acompañada).
 
@@ -133,16 +140,23 @@ El sistema delimita cinco roles de usuario fundamentales, cada uno asociado a un
 
 Los requerimientos funcionales especifican las acciones, comportamientos y transformaciones de datos que el sistema debe ejecutar. En el cuadro \ref{tabla:requisitos_funcionales} se sintetizan los principales requisitos funcionales organizados por subsistema.
 
-\begin{table}[htbp]
-\centering
-\caption{Requisitos funcionales principales del sistema Aula Verde.}
-\label{tabla:requisitos_funcionales}
+\begingroup
+\setstretch{1}
 \small
-\begin{tabularx}{\textwidth}{|p{2.0cm}|p{3.8cm}|X|p{2.2cm}|}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{1.55cm}|L{3.75cm}|L{7.45cm}|L{2.75cm}|}
+\caption{Requisitos funcionales principales del sistema Aula Verde.}\label{tabla:requisitos_funcionales}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Código} & \textbf{Nombre} & \textbf{Descripción del Requisito} & \textbf{Actor Principal} \\
 \hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Código} & \textbf{Nombre} & \textbf{Descripción del Requisito} & \textbf{Actor Principal} \\
+\hline
+\endhead
 RF-01 & Autorregistro de participantes & Permitir el registro público directo de participantes proporcionando nombre, correo electrónico y contraseña, enviando enlace de verificación de correo. & Participante \\
 \hline
 RF-02 & Gestión de sesiones y credenciales & Autenticar usuarios mediante correo y contraseña hash (Bcrypt), controlar estados de cuenta (activa, pendiente, inactiva) y proveer restablecimiento por token temporal. & Todos \\
@@ -157,7 +171,7 @@ RF-06 & Asignación de instructores & Asignar instructores titulares a grupos de
 \hline
 RF-07 & Solicitud de inscripción & Gestionar la solicitud de inscripción de un participante a un grupo, validando apertura, unicidad, cupo disponible y cumplimiento de prerrequisitos. & Participante \\
 \hline
-RF-08 & Control transaccional de cupos & Reservar cupo de forma atómica ante solicitudes concurrentes, generando reservas temporales con fecha de vencimiento (\texttt{reserva\_vence\_at}). & Sistema \\
+RF-08 & Control transaccional de cupos & Reservar cupo de forma atómica ante solicitudes concurrentes, generando reservas temporales con fecha de vencimiento (\texttt{reserva\_\allowbreak{}vence\_\allowbreak{}at}). & Sistema \\
 \hline
 RF-09 & Lista de espera secuencial & Incorporar a los aspirantes a una lista de espera ordenada (FIFO) cuando el grupo alcance su capacidad máxima, emitiendo ofertas temporales ante cancelaciones. & Participante, Sistema \\
 \hline
@@ -171,8 +185,8 @@ RF-13 & Emisión y verificación de constancias & Comprobar la elegibilidad de a
 \hline
 RF-14 & Registro de auditoría & Registrar en bitácora inmutable las operaciones críticas (altas de cuentas, confirmación de pagos, cancelaciones, calificaciones). & Sistema \\
 \hline
-\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
 
 \subsection{Requisitos no funcionales}
 \label{sec:requisitos_no_funcionales}
@@ -193,34 +207,41 @@ Los requerimientos no funcionales definen los atributos de calidad, restriccione
 
 Durante el ciclo de vida del proyecto, diversas decisiones funcionales y de arquitectura experimentaron ajustes orientados a mejorar la experiencia del usuario y optimizar la viabilidad técnica. En el cuadro \ref{tabla:evolucion_decisiones} se contrasta la formulación inicial de dichas decisiones frente a su versión definitiva aprobada y su correspondiente estado de avance en el repositorio.
 
-\begin{table}[htbp]
-\centering
-\caption{Evolución de decisiones de diseño y estado de implementación en Aula Verde.}
-\label{tabla:evolucion_decisiones}
+\begingroup
+\setstretch{1}
 \small
-\begin{tabularx}{\textwidth}{|p{2.8cm}|p{3.5cm}|X|p{2.6cm}|}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{2.7cm}|L{3.55cm}|L{4.8cm}|L{4.45cm}|}
+\caption{Evolución de decisiones de diseño y estado de implementación en Aula Verde.}\label{tabla:evolucion_decisiones}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Área Funcional} & \textbf{Decisión Inicial} & \textbf{Modificación Aprobada} & \textbf{Estado Verificado en Repositorio} \\
 \hline
-Registro de participantes & Solicitud pública con envío de documentos y aprobación manual obligatoria por el Administrador antes de crear cualquier cuenta. & Autorregistro público directo con información básica (nombre, correo y contraseña) y verificación de correo; la revisión administrativa se reserva para prerrequisitos y pagos. & Lógica de validación administrativa implementada en \texttt{SolicitudRegistroService}; autorregistro público directo proyectado para controladores finales. \\
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Área Funcional} & \textbf{Decisión Inicial} & \textbf{Modificación Aprobada} & \textbf{Estado Verificado en Repositorio} \\
+\hline
+\endhead
+Registro de participantes & Solicitud pública con envío de documentos y aprobación manual obligatoria por el Administrador antes de crear cualquier cuenta. & Autorregistro público directo con información básica (nombre, correo y contraseña) y verificación de correo; la revisión administrativa se reserva para prerrequisitos y pagos. & Lógica de validación administrativa implementada en \texttt{Solicitud\allowbreak{}Registro\allowbreak{}Service}; autorregistro público directo proyectado para controladores finales. \\
 \hline
 Documentación de identidad & Solicitud obligatoria generalizada de identificaciones oficiales (INE, CURP) para el registro en la plataforma. & Supresión de INE/CURP como requisito general; el registro exige únicamente datos de contacto para reducir fricciones y salvaguardar datos personales. & Verificado en modelos: la tabla \texttt{users} no exige documentos oficiales para la cuenta de usuario. \\
 \hline
-Prerrequisitos académicos & Requisitos homogéneos y genéricos aplicados indistintamente a todos los cursos del catálogo. & Prerrequisitos curriculares por curso: cursos básicos abiertos sin requisitos; cursos avanzados con verificación automática interna o validación manual externa en Recepción. & Modelado relacional implementado en \texttt{cursos}, \texttt{requisitos} y \texttt{curso\_requisito}; validación en \texttt{InscripcionService}. \\
+Prerrequisitos académicos & Requisitos homogéneos y genéricos aplicados indistintamente a todos los cursos del catálogo. & Prerrequisitos curriculares por curso: cursos básicos abiertos sin requisitos; cursos avanzados con verificación automática interna o validación manual externa en Recepción. & Modelado relacional implementado en \texttt{cursos}, \texttt{requisitos} y \texttt{curso\_\allowbreak{}requisito}; validación en \texttt{Inscripcion\allowbreak{}Service}. \\
 \hline
-Vigencia y prórrogas & Acceso indefinido a las aulas virtuales tras confirmar la matrícula. & Vigencias de acceso temporales configurables (propuesta base de 30 días), alertas previas y prórrogas; conservación del avance histórico sin cobros imprevistos. & Campo \texttt{reserva\_vence\_at} implementado en \texttt{inscripciones}; políticas de prórrogas definidas lógicamente, pendientes de tabla dedicada. \\
+Vigencia y prórrogas & Acceso indefinido a las aulas virtuales tras confirmar la matrícula. & Vigencias de acceso temporales configurables (propuesta base de 30 días), alertas previas y prórrogas; conservación del avance histórico sin cobros imprevistos. & Campo \texttt{reserva\_\allowbreak{}vence\_\allowbreak{}at} implementado en \texttt{inscripciones}; políticas de prórrogas definidas lógicamente, pendientes de tabla dedicada. \\
 \hline
-Estructura evaluativa & Cuestionarios homogéneos sin diferenciación entre práctica y acreditación formal. & Modelo dual: evaluaciones formativas con intentos ilimitados y retroalimentación inmediata; evaluaciones sumativas de módulo con intentos configurables y calificación mínima. & Entidades \texttt{actividades}, \texttt{entregas} y \texttt{evaluaciones} creadas; lógica de calificación implementada en \texttt{EvaluacionService}. \\
+Estructura evaluativa & Cuestionarios homogéneos sin diferenciación entre práctica y acreditación formal. & Modelo dual: evaluaciones formativas con intentos ilimitados y retroalimentación inmediata; evaluaciones sumativas de módulo con intentos configurables y calificación mínima. & Entidades \texttt{actividades}, \texttt{entregas} y \texttt{evaluaciones} creadas; lógica de calificación implementada en \texttt{Evaluacion\allowbreak{}Service}. \\
 \hline
 Recuperación académica & Bloqueo permanente o reprobación definitiva al agotar los intentos en un examen. & Ciclos de reforzamiento académico que habilitan nuevos intentos tras completar actividades de repaso, conservando siempre los módulos acreditados. & Especificación formalizada; lógica de reforzamiento modular pendiente de orquestador avanzado. \\
 \hline
-Rol del instructor & Instructor como evaluador administrativo de calificaciones. & Instructor como mentor académico que guía el aprendizaje, brinda retroalimentación cualitativa y conduce sesiones virtuales sincrónicas. & Modelos \texttt{instructores} y \texttt{grupo\_instructor} creados; verificación de titularidad implementada en servicios. \\
+Rol del instructor & Instructor como evaluador administrativo de calificaciones. & Instructor como mentor académico que guía el aprendizaje, brinda retroalimentación cualitativa y conduce sesiones virtuales sincrónicas. & Modelos \texttt{instructores} y \texttt{grupo\_\allowbreak{}instructor} creados; verificación de titularidad implementada en servicios. \\
 \hline
-Preservación histórica & Posible reinicio de asignaturas ante modificaciones en contenidos. & Conservación histórica irreversible del progreso completado, intentos y constancias emitidas en la base de datos relacional. & Restricciones \texttt{restrictOnDelete} y borrado lógico mediante \texttt{SoftDeletes} y \texttt{bitacora}. \\
+Preservación histórica & Posible reinicio de asignaturas ante modificaciones en contenidos. & Conservación histórica irreversible del progreso completado, intentos y constancias emitidas en la base de datos relacional. & Restricciones \texttt{restrict\allowbreak{}On\allowbreak{}Delete} y borrado lógico mediante \texttt{Soft\allowbreak{}Deletes} y \texttt{bitacora}. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
 
 \section{Diseño de la arquitectura del sistema}
 \label{sec:arquitectura_sistema}
@@ -249,7 +270,9 @@ El flujo operativo integral de una solicitud típica dentro del sistema —como 
 
 \begin{figure}[htbp]
 \centering
-\small
+\setstretch{1}
+\fontsize{10.95}{11.3}\selectfont
+\begin{minipage}{0.94\linewidth}
 \begin{verbatim}
 +-------------------------------------------------------------------------+
 |                        Navegador Web / Cliente                          |
@@ -261,21 +284,21 @@ El flujo operativo integral de una solicitud típica dentro del sistema —como 
 |  - Sesión activa / CSRF                                                 |
 |  - CuentaActivaMiddleware (users.estado_cuenta = 'activa')              |
 |  - RolMiddleware (roles.clave in ['participante'])                      |
-|  - Aislamiento institucional (institucion_id contextual)                 |
+|  - Aislamiento institucional (institucion_id contextual)                |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 |                    Controlador (InscripcionController)                  |
 |  - Validación de entrada (Form Request)                                 |
-|  - Invocación de servicio: $inscripcionService->inscribir(...)           |
+|  - Invocación de servicio: $inscripcionService->inscribir(...)          |
 +-------------------------------------------------------------------------+
                                     |
                                     v
 +-------------------------------------------------------------------------+
 |                  Capa de Servicios (InscripcionService)                 |
 |  - AutorizacionInstitucional: verifica actor e institución activa       |
-|  - DB::transaction(..., 3): inicio de transacción con reintentos       |
+|  - DB::transaction(..., 3): inicio de transacción con reintentos        |
 |  - Comprobación de estado del curso/edición/grupo                       |
 |  - Verificación de requisitos obligatorios validados                    |
 |  - Bloqueo pesimista de cupo: $grupo->inscripciones()->lockForUpdate()  |
@@ -286,16 +309,16 @@ El flujo operativo integral de una solicitud típica dentro del sistema —como 
                     |                                 |
                     v                                 v
 +-----------------------------------+ +-----------------------------------+
-|     Modelos Eloquent (ORM)        | |      Auditoría / Servicios Soporte  |
-|  - Grupo, Inscripcion, Requisito  | |  - AuditoriaService -> Bitacora    |
-|  - Relaciones y restricciones FK  | |  - ReglasOperacion, Importes       |
+|     Modelos Eloquent (ORM)        | |   Auditoría / Servicios Soporte|  |
+|  - Grupo, Inscripcion, Requisito  | |  - AuditoriaService -> Bitacora | |
+|  - Relaciones y restricciones FK  | |  - ReglasOperacion, Importes    | |
 +-----------------------------------+ +-----------------------------------+
                     \                                 /
                      v                               v
 +-------------------------------------------------------------------------+
-|           Base de Datos Relacional MariaDB (Motor InnoDB)                |
+|           Base de Datos Relacional MariaDB (Motor InnoDB)               |
 |  - Integridad referencial (restrictOnDelete)                            |
-|  - Nivel de aislamiento transaccional y bloqueos de fila                 |
+|  - Nivel de aislamiento transaccional y bloqueos de fila                |
 +-------------------------------------------------------------------------+
                                     |
                                     v
@@ -304,6 +327,7 @@ El flujo operativo integral de una solicitud típica dentro del sistema —como 
 |  - Componentes modulares, layouts maestros y respuesta HTTP             |
 +-------------------------------------------------------------------------+
 \end{verbatim}
+\end{minipage}
 \caption{Diagrama de arquitectura por capas y flujo transaccional de Aula Verde.}
 \label{fig:arquitectura_flujo}
 \end{figure}
@@ -356,7 +380,7 @@ El diseño relacional satisface rigurosamente los principios de normalización (
 \caption{Principales relaciones, cardinalidades y restricciones del esquema de datos.}
 \label{tabla:relaciones_bd}
 \small
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{3.0cm}|p{2.2cm}|X|}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|p{3.0cm}|p{2.6cm}|X|}
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Entidad Origen} & \textbf{Entidad Destino} & \textbf{Cardinalidad} & \textbf{Restricción / Tabla Intermedia} \\
@@ -401,7 +425,7 @@ Para salvaguardar la integridad de los datos institucionales, las claves foráne
 \subsection{Evolución del esquema y vigencias de acceso}
 \label{sec:evolucion_esquema}
 
-Un aspecto crucial en el desarrollo del esquema fue el modelado de la temporalidad en los procesos de inscripción. En la migración \texttt{2026\_10\_26\_100023\_create\_inscripciones\_table.php}, el equipo incorporó los siguientes atributos temporales:
+Un aspecto crucial en el desarrollo del esquema fue el modelado de la temporalidad en los procesos de inscripción. En la migración \texttt{2026\_\allowbreak{}10\_\allowbreak{}26\_\allowbreak{}100023\_\allowbreak{}create\_\allowbreak{}inscripciones\_\allowbreak{}table.\allowbreak{}php}, el equipo incorporó los siguientes atributos temporales:
 \begin{itemize}
     \item \texttt{reserva\_vence\_at}: Marca de tiempo (\textit{timestamp}) que delimita el plazo máximo en el que una plaza en estado \texttt{pendiente\_pago} queda reservada para el solicitante. Si el pago no se registra antes de dicho vencimiento, la reserva se considera caducada y no genera derechos sobre el cupo.
     \item \texttt{fecha\_inscripcion}: Momento exacto en que la inscripción pasa al estado \texttt{confirmada}.
@@ -482,7 +506,7 @@ public function inscribir(User $actor, int $institucionId, int $participanteId, 
 
 En el código del listado \ref{lst:inscripcion_service} se aprecian las siguientes decisiones de ingeniería de software:
 \begin{enumerate}
-    \item \textbf{Aislamiento y autorización en el servidor:} Se invoca \texttt{AutorizacionInstitucional} para recargar al actor y verificar que posea permisos dentro de la institución específica antes de realizar cualquier consulta de negocio.
+    \item \textbf{Aislamiento y autorización en el servidor:} Se invoca \texttt{Autorizacion\allowbreak{}Institucional} para recargar al actor y verificar que posea permisos dentro de la institución específica antes de realizar cualquier consulta de negocio.
     \item \textbf{Protección contra carreras de cupo:} Se ejecuta una lectura bloqueante (\texttt{lockForUpdate()}) al comprobar si ya existía una inscripción previa y al verificar la disponibilidad de plazas mediante el método privado \texttt{exigirCupo()}.
     \item \textbf{Cálculo aritmético seguro:} El precio de la edición se procesa mediante \texttt{Importes::centavos()}, transformando el valor monetario a enteros para prevenir discrepancias por redondeo de coma flotante.
     \item \textbf{Trazabilidad obligatoria:} Toda alta de inscripción dispara inmediatamente el registro en la bitácora mediante \texttt{AuditoriaService}, garantizando que si el registro de auditoría falla, la transacción completa se revierta (\textit{rollback}).
@@ -537,7 +561,7 @@ El frontend se organiza siguiendo el principio de no duplicación de código med
 
 \begin{itemize}
     \item \textbf{Plantillas maestras (\texttt{layouts/}):} \texttt{app-base.blade.php} provee la estructura HTML5 básica con metadatos de accesibilidad; \texttt{sitio-publico.blade.php} gobierna la presentación de la página principal; \texttt{portal-estudiante.blade.php} define el entorno de navegación del participante; y \texttt{portal-privado.blade.php} centraliza la interfaz de gestión administrativa compartida por los cuatro roles operativos (Administrador, Coordinador, Recepción, Instructor), adaptando las opciones visibles según los permisos efectivos del usuario.
-    \item \textbf{Secciones parciales (\texttt{partials/}):} \texttt{navegacion-publica.blade.php}, \texttt{navegacion-privada.blade.php} y \texttt{pie-publico.blade.php}.
+    \item \textbf{Secciones parciales (\texttt{partials/\allowbreak{}}):} \texttt{navegacion-\allowbreak{}publica.\allowbreak{}blade.\allowbreak{}php}, \texttt{navegacion-\allowbreak{}privada.\allowbreak{}blade.\allowbreak{}php} y \texttt{pie-\allowbreak{}publico.\allowbreak{}blade.\allowbreak{}php}.
     \item \textbf{Componentes reutilizables (\texttt{components/}):} \texttt{icon.blade.php} para la inserción de gráficos SVG paramétricos, \texttt{beneficio.blade.php} para destacar características de los cursos y \texttt{catalogo-pendiente.blade.php} para indicar estados transitorios de oferta curricular.
 \end{itemize}
 
@@ -559,7 +583,7 @@ Es necesario distinguir con precisión el grado de madurez de las distintas vist
 
 La seguridad de las cuentas de usuario se fundamenta en las recomendaciones internacionales de OWASP \cite{owasp2026password}. Las contraseñas se almacenan mediante el algoritmo adaptativo \textbf{Bcrypt}, el cual genera una sal aleatoria individual y aplica factores de trabajo computacionalmente costosos que neutralizan ataques por fuerza bruta y diccionarios precalculados.
 
-El ciclo de vida de la cuenta se encuentra gobernado por el atributo \texttt{users.estado\_cuenta}, cuyos valores permitidos son \texttt{pendiente}, \texttt{activa} e \texttt{inactiva}. Para acceder a cualquier recurso protegido, el usuario debe poseer su cuenta en estado \texttt{activa}, condición que se comprueba en el middleware de seguridad del servidor.
+El ciclo de vida de la cuenta se encuentra gobernado por el atributo \texttt{users.\allowbreak{}estado\_\allowbreak{}cuenta}, cuyos valores permitidos son \texttt{pendiente}, \texttt{activa} e \texttt{inactiva}. Para acceder a cualquier recurso protegido, el usuario debe poseer su cuenta en estado \texttt{activa}, condición que se comprueba en el middleware de seguridad del servidor.
 
 \subsection{Middleware de autorización y contexto institucional}
 \label{sec:middleware_seguridad}
@@ -620,40 +644,47 @@ La clase base \texttt{Tests\textbackslash TestCase} verifica activamente que est
 
 La suite de pruebas comprende pruebas unitarias y de integración que abarcan la totalidad de los servicios y componentes críticos. En el cuadro \ref{tabla:cobertura_pruebas} se sintetiza la distribución de las pruebas construidas.
 
-\begin{table}[htbp]
-\centering
-\caption{Distribución y casos de verificación de la suite de pruebas automatizadas.}
-\label{tabla:cobertura_pruebas}
+\begingroup
+\setstretch{1}
 \small
-\begin{tabularx}{\textwidth}{|p{4.2cm}|p{1.8cm}|X|}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{4.45cm}|L{2.35cm}|L{8.9cm}|}
+\caption{Distribución y casos de verificación de la suite de pruebas automatizadas.}\label{tabla:cobertura_pruebas}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Archivo de Prueba} & \textbf{Tipo} & \textbf{Casos de Verificación Principales} \\
 \hline
-\texttt{SolicitudRegistroServiceTest} & Integración & Solicitud pública sin privilegios, validación de correo, duplicados en misma institución, aprobación autorizada e idempotente, y reversión transaccional (\textit{rollback}) ante fallo de auditoría. \\
+\endfirsthead
+\multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
-\texttt{InscripcionServiceTest} & Integración & Inscripciones gratuitas y de costo, cálculo de precio real, rechazo de duplicados, control de último cupo, vencimiento de reservas temporales y validación de requisitos obligatorios. \\
+\rowcolor[gray]{0.9}
+\textbf{Archivo de Prueba} & \textbf{Tipo} & \textbf{Casos de Verificación Principales} \\
 \hline
-\texttt{PagoServiceTest} & Integración & Registro de comprobantes pendientes, unicidad de referencias bancarias, precisión de montos, verificación por personal autorizado y rechazo de pagos extemporáneos. \\
+\endhead
+\texttt{Solicitud\allowbreak{}Registro\allowbreak{}Service\allowbreak{}Test} & Integración & Solicitud pública sin privilegios, validación de correo, duplicados en misma institución, aprobación autorizada e idempotente, y reversión transaccional (\textit{rollback}) ante fallo de auditoría. \\
 \hline
-\texttt{EvaluacionServiceTest} & Integración & Evaluación manual por instructor asignado, validación de puntaje máximo dentro de \texttt{DECIMAL(8,2)}, idempotencia, inmutabilidad tras calificación y privacidad institucional. \\
+\texttt{Inscripcion\allowbreak{}Service\allowbreak{}Test} & Integración & Inscripciones gratuitas y de costo, cálculo de precio real, rechazo de duplicados, control de último cupo, vencimiento de reservas temporales y validación de requisitos obligatorios. \\
 \hline
-\texttt{ConstanciaServiceTest} & Integración & Diagnóstico de elegibilidad, detección de evaluaciones pendientes, rechazo de asistencias de otros grupos y comprobación de permisos de emisión. \\
+\texttt{Pago\allowbreak{}Service\allowbreak{}Test} & Integración & Registro de comprobantes pendientes, unicidad de referencias bancarias, precisión de montos, verificación por personal autorizado y rechazo de pagos extemporáneos. \\
 \hline
-\texttt{AutorizacionInstitucionalTest} & Integración & Recarga de cuentas, bloqueo de usuarios inactivos o eliminados, control estricto de roles por institución y ausencia de excepciones arbitrarias. \\
+\texttt{Evaluacion\allowbreak{}Service\allowbreak{}Test} & Integración & Evaluación manual por instructor asignado, validación de puntaje máximo dentro de \texttt{DECIMAL(8,2)}, idempotencia, inmutabilidad tras calificación y privacidad institucional. \\
 \hline
-\texttt{AuditoriaServiceTest} & Integración & Registro atómico de eventos, actores reales o anónimos en esquemas públicos y comprobación de reversión de cambios si la bitácora falla. \\
+\texttt{Constancia\allowbreak{}Service\allowbreak{}Test} & Integración & Diagnóstico de elegibilidad, detección de evaluaciones pendientes, rechazo de asistencias de otros grupos y comprobación de permisos de emisión. \\
 \hline
-\texttt{ImportesTest} & Unitaria & Transformación exacta a centavos enteros, validación de límites numéricos y rechazo estricto de valores de coma flotante (\textit{float}), negativos o cadenas inválidas. \\
+\texttt{Autorizacion\allowbreak{}Institucional\allowbreak{}Test} & Integración & Recarga de cuentas, bloqueo de usuarios inactivos o eliminados, control estricto de roles por institución y ausencia de excepciones arbitrarias. \\
 \hline
-\texttt{ReglasOperacionTest} & Unitaria & Coherencia de estados del esquema, exclusión de decisiones ausentes, verificación de duraciones y detección de estados duplicados. \\
+\texttt{Auditoria\allowbreak{}Service\allowbreak{}Test} & Integración & Registro atómico de eventos, actores reales o anónimos en esquemas públicos y comprobación de reversión de cambios si la bitácora falla. \\
 \hline
-\texttt{InicioPublicoTest} & Funcional & Verificación de la respuesta HTTP 200 en la landing page pública, contenido semántico y presencia de elementos de navegación. \\
+\texttt{Importes\allowbreak{}Test} & Unitaria & Transformación exacta a centavos enteros, validación de límites numéricos y rechazo estricto de valores de coma flotante (\textit{float}), negativos o cadenas inválidas. \\
 \hline
-\texttt{TestingEnvironmentTest} & Integración & Comprobación del motor SQLite en memoria y verificación de ausencia de conexiones a bases de datos de desarrollo. \\
+\texttt{Reglas\allowbreak{}Operacion\allowbreak{}Test} & Unitaria & Coherencia de estados del esquema, exclusión de decisiones ausentes, verificación de duraciones y detección de estados duplicados. \\
 \hline
-\end{tabularx}
-\end{table}
+\texttt{Inicio\allowbreak{}Publico\allowbreak{}Test} & Funcional & Verificación de la respuesta HTTP 200 en la landing page pública, contenido semántico y presencia de elementos de navegación. \\
+\hline
+\texttt{Testing\allowbreak{}Environment\allowbreak{}Test} & Integración & Comprobación del motor SQLite en memoria y verificación de ausencia de conexiones a bases de datos de desarrollo. \\
+\hline
+\end{longtable}
+\endgroup
 
 \subsection{Resultados comprobados y límites de verificación}
 \label{sec:resultados_limites_pruebas}
