@@ -79,7 +79,7 @@ La administración de programas educativos virtuales requiere modelar con precis
 Desde el punto de vista del flujo de usuarios, existe una \textbf{distinción fundamental entre el registro en la plataforma y la inscripción a un curso específico}:
 
 \begin{itemize}
-    \item \textbf{Autorregistro de participantes:} El registro público permite crear una cuenta de Participante con datos básicos, sin solicitar credencial del INE, CURP ni certificaciones externas. No permite elegir roles privilegiados. La verificación del correo comprueba el control del buzón cuando la política vigente y la configuración del entorno la exigen. La aplicación contempla tanto el registro con verificación como el registro sin ella.
+    \item \textbf{Autorregistro de participantes:} Con el nombre, el correo electrónico y la contraseña se crea una cuenta de Participante pendiente de verificación. No se solicitan credencial del INE, CURP ni certificaciones externas, y el formulario no permite elegir roles privilegiados. La verificación del correo es obligatoria para todas las cuentas de registro público. El sistema deberá enviar un enlace a la dirección indicada. Cuando el participante lo abra, el servidor deberá validar el enlace y registrar la confirmación. A partir de entonces podrá acceder a las operaciones que exigen un correo verificado, siempre que cumpla los demás requisitos de acceso.
     \item \textbf{Inscripción a un curso:} Vincula al participante con un grupo de una edición concreta. La disponibilidad de lugares, el periodo de inscripción y los requisitos de ingreso se comprueban por separado del alta de la cuenta.
 \end{itemize}
 
@@ -205,13 +205,18 @@ MariaDB es un gestor relacional de código abierto derivado de MySQL. En Aula Ve
 
 \subsection{Principios de seguridad y control de acceso}
 
-La seguridad de la información en aplicaciones web tiene como objetivo salvaguardar los activos digitales frente a accesos indebidos, alteraciones no autorizadas y pérdida de disponibilidad. En el contexto de los sistemas de gestión académica, existe una distinción conceptual rigurosa entre dos fases operativas complementarias:
+La seguridad de la información en aplicaciones web tiene como objetivo salvaguardar los activos digitales frente a accesos indebidos, alteraciones no autorizadas y pérdida de disponibilidad. En el acceso a Aula Verde intervienen cuatro procesos con finalidades distintas.
 
 \begin{itemize}
-    \item \textbf{Autenticación (\textit{Authentication}):} Comprueba la identidad declarada mediante credenciales. Por ejemplo, el correo puede identificar la cuenta y la contraseña permite comprobar el acceso a ella. La verificación del buzón es un control separado cuya exigencia depende de la política configurada.
-    \item \textbf{Autorización (\textit{Authorization}):} Es el mecanismo mediante el cual se evalúan los derechos y privilegios concedidos a una identidad previamente autenticada para interactuar con un recurso o ejecutar una acción en el sistema. Responde a la interrogante: \textit{¿Tiene este usuario el permiso requerido para realizar esta operación?}
+    \item \textbf{Registro:} Crea la cuenta a partir de los datos proporcionados por el usuario.
+    \item \textbf{Verificación del correo:} Comprueba el acceso al buzón mediante un enlace o token de confirmación. No acredita la identidad civil del titular.
+    \item \textbf{Autenticación:} Comprueba las credenciales presentadas para acceder a la cuenta. Una sesión autenticada permite identificar a quien solicita la confirmación del correo.
+    \item \textbf{Autorización:} Evalúa los roles y permisos del usuario autenticado, su ámbito institucional y el recurso solicitado para determinar si puede realizar una operación.
 \end{itemize}
 
+El enlace de confirmación debe incorporar un valor difícil de predecir y tener una vigencia limitada. El servidor debe comprobar su autenticidad, su vigencia y su correspondencia con la cuenta y la dirección actual. Una vez confirmada la dirección, volver a abrir el enlace no debe modificar la fecha de verificación ni repetir sus efectos. Si el enlace vence, el usuario podrá solicitar otro. Limitar la frecuencia de las solicitudes de validación y reenvío ayuda a prevenir abusos. El enlace de confirmación y el token de recuperación de contraseña tienen fines distintos y no deben ser intercambiables.
+
+Aula Verde utiliza el mecanismo de enlaces firmados de Laravel \cite{laravel2026docs}. La configuración revisada establece una vigencia de 60 minutos. La obligatoriedad de verificar el correo en todas las cuentas de registro público es un requisito funcional aprobado pendiente de armonizar con la implementación, que aún permite desactivar este control.
 Ocultar una opción en la interfaz orienta al usuario, pero la autorización se decide en el servidor. Cada solicitud protegida requiere comprobar la operación permitida y el recurso concreto al que se dirige \cite{owaspAuthorization}.
 
 En el cuadro \ref{tabla:autenticacion_autorizacion} se contrastan las diferencias fundamentales entre autenticación y autorización.
