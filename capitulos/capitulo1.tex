@@ -40,10 +40,10 @@ La definición de responsabilidades y criterios de aceptación facilita la verif
 
 \section{Alcance y Limitaciones}
 
-El alcance funcional comprende la administración de instituciones, usuarios, roles y permisos, así como la organización de cursos, ediciones y grupos. Cada curso podrá ofrecerse para el estudio autogestionado o con acompañamiento de un instructor. Los módulos reunirán materiales educativos, recursos multimedia, actividades y evaluaciones.
+El alcance funcional comprende la administración de instituciones, usuarios y asignaciones de roles con sus permisos asociados, así como la organización de cursos, ediciones y grupos. Cada curso podrá ofrecerse para el estudio autogestionado o con acompañamiento de un instructor. Los módulos reunirán materiales educativos, recursos multimedia, actividades y evaluaciones.
 
 \paragraph{Responsabilidades y seguridad.}
-Los cinco roles vigentes son Superusuario, Administrador, Coordinador, Instructor y Participante. El Superusuario es la máxima autoridad administrativa del sistema. Podrá supervisar instituciones, cuentas, roles, permisos y operaciones administrativas generales por encima de los límites ordinarios de cada institución. El Administrador y los demás roles actuarán dentro del ámbito institucional y de los permisos que les correspondan.
+Los cinco roles vigentes son Superusuario, Administrador, Coordinador, Instructor y Participante. El Superusuario es la máxima autoridad administrativa del sistema. Gestiona instituciones, cuentas y asignaciones de roles en el ámbito global. Cada rol confiere los permisos definidos en el catálogo, que no se edita desde el panel global. El Administrador y los demás roles actuarán dentro del ámbito institucional y de los permisos que les correspondan.
 
 El servidor deberá autenticar a los usuarios, validar las solicitudes y comprobar la autorización para cada operación. El alcance global del Superusuario estará sujeto a los controles de reautenticación, integridad y auditoría. Esta autoridad administrativa no concede facultades para alterar calificaciones, eliminar evidencias académicas ni eludir los controles de seguridad.
 
@@ -60,15 +60,17 @@ Los cursos introductorios podrán admitir participantes sin conocimientos previo
 El diseño del diagnóstico permite definir la cantidad de preguntas, el número de intentos, el tiempo límite y la calificación mínima aprobatoria. Aprobarlo satisface únicamente el prerrequisito correspondiente. El curso anterior conserva su estado académico y el aspirante debe cumplir las demás condiciones de inscripción.
 
 \paragraph{Evaluación y seguimiento.}
-El diagnóstico orienta la decisión de ingreso. Durante el curso, las evaluaciones formativas ofrecerán intentos ilimitados para practicar. Las evaluaciones finales tendrán un número configurable de intentos y contemplarán ciclos de reforzamiento para repasar los contenidos pendientes antes de volver a evaluarlos. La aprobación de cada módulo y del curso dependerá de los criterios académicos establecidos. El seguimiento conservará los avances acreditados y permitirá determinar la elegibilidad para una constancia digital interna con identificador único.
+El diagnóstico orienta la decisión de ingreso. Durante el curso, las evaluaciones formativas ofrecerán intentos ilimitados para practicar. Las evaluaciones finales tendrán umbrales de aprobación y límites de intentos configurables y contemplarán ciclos de reforzamiento para repasar los contenidos pendientes antes de volver a evaluarlos. La aprobación de cada módulo y del curso dependerá de los criterios académicos establecidos. El seguimiento conservará los avances acreditados y permitirá determinar la elegibilidad para una constancia digital interna con identificador único.
 
 \paragraph{Vigencia y límites operativos.}
-La duración del acceso será configurable. Las políticas propuestas contemplan posibles prórrogas y la conservación del historial de resultados. El vencimiento del acceso no deberá generar cargos automáticos ni eliminar el progreso acreditado.
+La edición del curso determina si el acceso académico tiene vencimiento. Cuando la política lo permite, puede aplicarse una prórroga gratuita por única vez. El vencimiento del acceso no deberá generar cargos automáticos ni eliminar el progreso acreditado.
 
-La modalidad es exclusivamente virtual. Quedan fuera del proyecto la administración de aulas físicas, laboratorios presenciales e inventarios de equipos. Para las sesiones síncronas se prevé utilizar enlaces a servicios externos de videoconferencia. Las constancias tendrán carácter institucional, sin atribuirles validez oficial gubernamental. La aceptación y verificación documental de certificaciones externas queda fuera del alcance inicial y podría estudiarse en una ampliación futura.
+La modalidad es exclusivamente virtual. Quedan fuera del proyecto la administración de aulas físicas, laboratorios presenciales e inventarios de equipos. Para las sesiones síncronas se prevé utilizar enlaces a servicios externos de videoconferencia. Las constancias tendrán carácter institucional, sin atribuirles validez oficial gubernamental. La validación de certificados externos queda fuera del alcance inicial.
 
 \paragraph{Estado de desarrollo y verificación.}
-El capítulo~3 documenta servicios de inscripción, pagos y evaluación, así como pruebas automatizadas de control de cupos y autorización institucional. Las reglas de ingreso y los perfiles descritos en este capítulo corresponden al alcance funcional vigente. Queda pendiente verificar la implementación completa del autorregistro, la administración global del Superusuario, los diagnósticos configurables, las listas de espera, los ciclos de reforzamiento y las prórrogas.
+La versión del 14 de diciembre de 2026 documentada en el capítulo~\ref{cap:desarrollo} integra el autorregistro y el panel de administración global del Superusuario. Los servicios de inscripción, pagos y evaluación incluyen controles de cupo, autorización y seguimiento. Las vigencias y prórrogas cuentan con servicios y campos de almacenamiento propios. La verificación del correo es obligatoria para el registro público, aunque la configuración aún permite desactivarla.
+
+Falta comprobar el recorrido completo de los diagnósticos configurables y la reasignación automática de cupos por lista de espera. Las evaluaciones finales y el reforzamiento disponen de reglas implementadas, pero su integración sigue incompleta. También quedan pendientes la emisión definitiva de constancias, la habilitación de la primera cuenta global real y la verificación del despliegue público.
 
 La operación requiere conexión a internet y disponibilidad del servidor. La capacidad de atención simultánea depende de la infraestructura y de la configuración del despliegue. Las pruebas realizadas en un entorno controlado permiten examinar los casos cubiertos, pero no determinan por sí solas el rendimiento en producción.
 

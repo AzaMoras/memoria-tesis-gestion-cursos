@@ -38,7 +38,7 @@ Las ramas temáticas y las solicitudes de integración (\textit{pull requests}) 
 \subsection{Planificación mediante el cronograma académico}
 \label{sec:cronograma_academico}
 
-El cronograma académico se contrastó con el plan técnico de noviembre de 2026 y con el historial del proyecto. El archivo \texttt{PLAN\_NOVIEMBRE\_2026.md} identifica sus fechas como tentativas y recoge una revisión del 10 de noviembre. No se localizó un acuerdo que acreditara una reprogramación formal del calendario académico. La tabla~\ref{tabla:cronograma_desarrollo} presenta fechas de registro de cambios, que pueden diferir del inicio del trabajo o de su entrega docente.
+El plan de noviembre, revisado el día 10, propuso fechas tentativas. No se acreditó una reprogramación formal del calendario académico. La tabla~\ref{tabla:cronograma_desarrollo} muestra fechas de registro en Git, que pueden diferir de las entregas docentes.
 
 \begingroup
 \setstretch{1}
@@ -77,7 +77,9 @@ El cronograma académico se contrastó con el plan técnico de noviembre de 2026
 \hline
 10 dic. & Operación institucional & Recuperación de contraseña, cancelaciones y administración de usuarios. & PR \#52, \#53 y \#54 \\
 \hline
-13 dic. & Autenticación & Mejoras en inicio de sesión, registro y recuperación de contraseña. & 9c641d7 y 45833f5 \\
+13 dic. & Autenticación & Mejoras de formularios solo en la rama de interfaz. & 9c641d7 y 45833f5 \\
+\hline
+14 dic. & Gestión global & Panel del Superusuario, reautenticación y revocación de sesiones. & PR \#56, c0f0861 \\
 \hline
 \end{longtable}
 \endgroup
@@ -105,15 +107,16 @@ El análisis distinguió la creación de la cuenta, el ingreso a un grupo y la a
 El alcance aprobado distingue cinco roles. La autoridad administrativa y la responsabilidad académica se delimitan de acuerdo con la institución, el recurso y la operación.
 
 \begin{enumerate}
-    \item \textbf{Superusuario.} Máxima autoridad administrativa global, por encima del Administrador institucional. Debe gestionar instituciones, cuentas, roles, permisos y operaciones globales autorizadas, con reautenticación para acciones sensibles y registro de auditoría. Su alcance no faculta para alterar arbitrariamente calificaciones, destruir evidencias o eludir controles.
+    \item \textbf{Superusuario.} Máxima autoridad administrativa global, por encima del Administrador institucional. Gestiona instituciones, cuentas y asignaciones de roles, con reautenticación para acciones sensibles y registro de auditoría. Su alcance no faculta para alterar arbitrariamente calificaciones, destruir evidencias o eludir controles.
     \item \textbf{Administrador.} Gestiona las cuentas y operaciones autorizadas de su institución. El código comprueba el rol y el permiso de gestión antes de admitir cambios de personal.
     \item \textbf{Coordinador.} Organiza la oferta, ediciones y grupos según su ámbito y permisos. Comparte con el Administrador el acceso autorizado a la gestión de contenidos.
     \item \textbf{Instructor.} Acompaña el aprendizaje en los grupos asignados y proporciona retroalimentación. El servicio de evaluación contempla la valoración manual de entregas.
     \item \textbf{Participante.} Consulta cursos, solicita una inscripción y accede a sus materiales y resultados conforme a las condiciones de acceso.
 \end{enumerate}
 
-El sistema distingue las cuatro funciones institucionales de la asignación global del Superusuario. En el código, la clave de este último rol es \texttt{superadministrador}. La revisión integrada permite administrar instituciones, cuentas y asignaciones de roles. Los permisos efectivos dependen del catálogo asociado a cada rol. Su edición directa queda fuera del panel global.
+El sistema distingue los cuatro roles institucionales de la asignación global del Superusuario. En el código, la clave de este último rol es \texttt{superadministrador}.
 
+\newpage
 \subsection{Requisitos funcionales}
 \label{sec:requisitos_funcionales}
 
@@ -156,7 +159,7 @@ RF-09 & Lista de espera & Ofrecer plazas liberadas por orden de llegada, con un 
 \hline
 RF-10 & Pagos & Vincular comprobantes a la inscripción y documentar la decisión de verificación. & Participante y personal con permiso \\
 \hline
-RF-11 & Contenidos & Organizar módulos, recursos y actividades en cursos autogestionados o acompañados. & Personal autorizado y participantes \\
+RF-11 & Contenidos & Permitir al personal autorizado organizar módulos, recursos y actividades, y a los participantes consultar los contenidos de sus cursos. & Personal autorizado y participantes \\
 \hline
 RF-12 & Evaluación & Permitir práctica ilimitada y finales con mínimo aprobatorio e intentos configurables. Conservar módulos acreditados durante el reforzamiento. & Participante e Instructor según modalidad \\
 \hline
@@ -164,9 +167,9 @@ RF-13 & Constancias & Comprobar elegibilidad, emitir y permitir verificar la con
 \hline
 RF-14 & Auditoría & Registrar la operación, su contexto y el recurso afectado para permitir su revisión. & Sistema \\
 \hline
-RF-15 & Confirmación de correo & Exigir a toda cuenta de registro público la validación del enlace para las operaciones que requieren correo verificado. & Participante y sistema \\
+RF-15 & Confirmación de correo & Exigir la confirmación del correo a toda cuenta de registro público antes de acceder a las operaciones que requieren verificación. & Participante y sistema \\
 \hline
-RF-16 & Gestión global & Administrar instituciones, cuentas, roles y permisos con controles de integridad y auditoría. & Superusuario \\
+RF-16 & Gestión global & Administrar instituciones y cuentas. Asignar o revocar roles con sus permisos asociados, sin editar el catálogo de permisos. & Superusuario \\
 \hline
 RF-17 & Gestión local & Administrar usuarios y consultar el historial dentro del ámbito de la institución. & Administrador autorizado \\
 \hline
@@ -208,23 +211,23 @@ La tabla~\ref{tabla:evolucion_decisiones} distingue los antecedentes de diseño 
 \textbf{Decisión inicial} & \textbf{Política aprobada} & \textbf{Implementación observada} & \textbf{Pendiente} \\
 \hline
 \endhead
-Alta sujeta a revisión documental. & Autorregistro básico y correo obligatorio. Sin INE, CURP ni certificados para crear la cuenta. & Cuenta y perfil en una transacción. Enlace firmado y filtro configurable. & Exigir la confirmación de forma uniforme y adaptar las pruebas. \\
+Alta sujeta a revisión documental. & Alta sin INE, CURP ni certificados. Confirmación de correo obligatoria. & Cuenta y perfil en una transacción. Enlace firmado y filtro configurable. & Exigir la confirmación de forma uniforme y adaptar las pruebas. \\
 \hline
-Administración limitada a la institución. & Separar el ámbito institucional del global y proteger la integridad académica. & Panel del Superusuario, gestión de roles, reautenticación, revocación y bitácora. & Aplicar las migraciones en el entorno principal y habilitar la primera cuenta real. \\
+Administración limitada a la institución. & Separar el ámbito institucional del global y proteger la integridad académica. & Panel del Superusuario, gestión de roles, reautenticación, revocación y bitácora. & Migrar el entorno principal y habilitar la primera cuenta global. \\
 \hline
-Revisión de documentos externos para el ingreso. & Curso previo interno o diagnóstico habilitado. Certificaciones externas fuera del alcance inicial. & Se consultan requisitos obligatorios y validaciones del participante. & Integrar la equivalencia entre acreditación interna y requisito, y la vía diagnóstica. \\
+Revisión de documentos externos para el ingreso. & Curso interno acreditado o diagnóstico habilitado. Se excluyen certificados externos. & Se consultan requisitos obligatorios y validaciones del participante. & Integrar ambas vías de validación. \\
 \hline
 Reasignación automática al liberarse un cupo. & Respetar el orden de espera y la vigencia de cada oferta. & Modelo de lista de espera y cancelación transaccional. & Demostrar el ciclo de oferta, aceptación y vencimiento. \\
 \hline
-Acceso sin plazo diferenciado. & Acceso con o sin vencimiento según edición y prórroga autorizada. & Campos de acceso y servicio de ampliación gratuita de uso único. & Comprobar el recorrido de solicitud y aplicación desde la interfaz. \\
+Acceso sin plazo diferenciado. & Plazo opcional por edición y prórroga autorizada. & Campos de acceso y servicio de ampliación gratuita de uso único. & Verificar la solicitud y aplicación en pantalla. \\
 \hline
-Cuestionarios con límites uniformes. & Práctica ilimitada y finales con intentos y calificación mínima configurables. & Política de intentos y registro de evaluación manual. & Integrar los cuestionarios con la persistencia de intentos y el cálculo final. \\
+Cuestionarios con límites uniformes. & Práctica ilimitada. Intentos y nota mínima configurables en finales. & Política de intentos y registro de evaluación manual. & Integrar cuestionarios, registro de intentos y cálculo final. \\
 \hline
-Bloqueo al agotar intentos. & Repaso y nueva evaluación sin perder módulos acreditados. & Reglas para determinar el estado de reforzamiento y la apertura de otro ciclo. & Verificar el ciclo completo con actividades y resultados persistentes. \\
+Bloqueo al agotar intentos. & Repaso y nueva evaluación sin perder módulos acreditados. & Reglas de reforzamiento y apertura de otro ciclo. & Verificar el registro de actividades y resultados del ciclo. \\
 \hline
-Emisión directa al terminar el curso. & Constancia interna vinculada al cumplimiento de los criterios de la edición. & Diagnóstico de faltantes y consulta de constancias existentes. & Acreditar la emisión y la consulta pública de autenticidad. \\
+Emisión directa al terminar el curso. & Constancia interna según los criterios de la edición. & Diagnóstico de faltantes y consulta de constancias existentes. & Acreditar la emisión y la consulta pública de autenticidad. \\
 \hline
-Actualización de contenidos sin distinguir ediciones. & Conservar el historial académico anterior. & Relaciones con grupos y restricciones sobre registros vinculados. & Verificar el versionado integral ante cambios curriculares. \\
+Cambios sin distinguir ediciones. & Conservar el historial académico anterior. & Relaciones con grupos y restricciones sobre registros vinculados. & Verificar el versionado integral ante cambios curriculares. \\
 \hline
 \end{longtable}
 \endgroup
@@ -419,7 +422,7 @@ La clase \texttt{PoliticaEvaluacion} separa la práctica formativa, con intentos
 
 Estas reglas se calculan sin persistencia propia. La valoración manual de entregas sigue comprobando el máximo de intentos de cada actividad. Falta demostrar la integración completa de la práctica ilimitada, la calificación mínima, el reforzamiento y la conservación del avance en un recorrido de evaluación de principio a fin.
 
-El servicio \texttt{ConstanciaService} permite recuperar una constancia existente. Su método \texttt{comprobarElegibilidad} revisa la inscripción, las evaluaciones y las asistencias, pero devuelve \texttt{elegible = false} en todos los casos. Informa los criterios pendientes de finalización y asistencia. Aunque el esquema exige un folio y un código de verificación únicos, quedan por completar la decisión de elegibilidad, la emisión del PDF y la validación pública de la constancia interna.
+El servicio \texttt{ConstanciaService} consulta constancias existentes. Para revisar la inscripción, las evaluaciones y las asistencias utiliza el método \texttt{comprobar\allowbreak{}Elegibilidad}. El método devuelve siempre \texttt{elegible = false} porque faltan criterios de finalización y asistencia. El esquema exige folio y código de verificación únicos. Quedan pendientes la aprobación, la emisión del PDF y la validación pública de la constancia.
 
 \section{Desarrollo del frontend}
 \label{sec:desarrollo_frontend}

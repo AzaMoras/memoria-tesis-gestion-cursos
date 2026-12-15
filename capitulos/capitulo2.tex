@@ -37,7 +37,7 @@ El diseño formativo del sistema contempla dos modalidades de aprendizaje claram
     \item \textbf{Cursos con acompañamiento de instructor mentor:} Incorporan la guía continua de un instructor que asume el rol de mentor académico \cite{garrison2000critical}. Esta modalidad combina recursos digitales con retroalimentación cualitativa en actividades, resolución de dudas y, cuando el diseño del curso lo establezca, sesiones virtuales en vivo o conferencias mediante enlaces a servicios externos de videoconferencia. La asistencia a dichas sesiones sincrónicas constituye un requisito de acreditación únicamente si la institución o la convocatoria del curso lo determina expresamente.
 \end{enumerate}
 
-En el cuadro \ref{tabla:modalidades_virtuales} se presenta una comparación sistemática de las características operativas y pedagógicas de ambas modalidades virtuales dentro del sistema.
+La tabla~\ref{tabla:modalidades_virtuales} compara las dos modalidades de formación virtual.
 
 \begin{table}[htbp]
 \centering
@@ -132,7 +132,7 @@ El propósito fundamental del middleware es desacoplar tareas transversales o de
     \item La limitación de la frecuencia de solicitudes para moderar el uso de recursos.
 \end{itemize}
 
-En el cuadro \ref{tabla:arquitectura_capas} se sintetizan los componentes de la arquitectura del sistema y sus responsabilidades específicas.
+La tabla~\ref{tabla:arquitectura_capas} resume los componentes de la arquitectura y sus responsabilidades.
 
 \begin{table}[htbp]
 \centering
@@ -219,7 +219,7 @@ El enlace de confirmación debe incorporar un valor difícil de predecir y tener
 Aula Verde utiliza el mecanismo de enlaces firmados de Laravel \cite{laravel2026docs}. La configuración revisada establece una vigencia de 60 minutos. La obligatoriedad de verificar el correo en todas las cuentas de registro público es un requisito funcional aprobado pendiente de armonizar con la implementación, que aún permite desactivar este control.
 Ocultar una opción en la interfaz orienta al usuario, pero la autorización se decide en el servidor. Cada solicitud protegida requiere comprobar la operación permitida y el recurso concreto al que se dirige \cite{owaspAuthorization}.
 
-En el cuadro \ref{tabla:autenticacion_autorizacion} se contrastan las diferencias fundamentales entre autenticación y autorización.
+La tabla~\ref{tabla:autenticacion_autorizacion} distingue la autenticación de la autorización.
 
 \begin{table}[htbp]
 \centering
@@ -251,14 +251,14 @@ El control de acceso basado en roles (\textit{Role-Based Access Control}, RBAC) 
 El modelo funcional vigente de Aula Verde distingue cinco roles, cuyos permisos deben interpretarse según el ámbito de la operación.
 
 \begin{enumerate}
-    \item \textbf{Superusuario:} Es la máxima autoridad administrativa global. Su ámbito supera el del Administrador institucional y comprende la gestión de instituciones, cuentas, roles, permisos y operaciones globales autorizadas.
+    \item \textbf{Superusuario:} Es la máxima autoridad administrativa global. Gestiona instituciones, cuentas y asignaciones de roles. Al asignar o revocar un rol, modifica el acceso del usuario según los permisos asociados, sin editar el catálogo de permisos.
     \item \textbf{Administrador:} Gestiona las cuentas, la configuración y las operaciones administrativas de su institución conforme a los permisos asignados.
     \item \textbf{Coordinador:} Organiza la oferta educativa, las ediciones, los grupos y la asignación de instructores dentro de su ámbito institucional.
     \item \textbf{Instructor:} Docente titular que actúa como mentor académico en los cursos o grupos asignados, responsable de la publicación de recursos educativos, la conducción de sesiones virtuales, la resolución de dudas, la retroalimentación de actividades y el registro de calificaciones.
     \item \textbf{Participante:} Consulta la oferta, solicita la inscripción y accede a los materiales, evaluaciones, resultados y constancias que le corresponden.
 \end{enumerate}
 
-El autorregistro está limitado al rol de Participante. La asignación de privilegios administrativos requiere una operación autorizada. El alcance global del Superusuario permite administrar varias instituciones y está sujeto a los controles de seguridad, integridad y auditoría. Por sí mismo no otorga atribuciones para alterar calificaciones o eliminar evidencias académicas.
+El autorregistro crea un perfil de Participante sin conceder por sí solo una asignación institucional. La asignación de privilegios administrativos requiere una operación autorizada. El alcance global del Superusuario permite administrar varias instituciones y está sujeto a los controles de seguridad, integridad y auditoría. Por sí mismo no otorga atribuciones para alterar calificaciones o eliminar evidencias académicas.
 
 La \textbf{reautenticación} vuelve a comprobar la identidad antes de una operación sensible, como un cambio de privilegios \cite{owaspAuthentication}. La autorización debe comprobarse incluso después de esa confirmación. La \textbf{auditoría} permite reconstruir la operación mediante datos como la cuenta responsable, el ámbito institucional, el recurso afectado, el momento y el resultado. El valor de la bitácora depende de su integridad y de los controles sobre su consulta y modificación.
 
@@ -316,9 +316,9 @@ En la modalidad acompañada de Aula Verde, el Instructor actúa como \textbf{men
 
 El versionado de contenidos permite distinguir las actividades y los criterios aplicables a cada edición. Una actualización curricular puede justificar actividades de nivelación para nuevos contenidos, sin invalidar las acreditaciones obtenidas en ediciones anteriores.
 
-La acreditación académica representa el reconocimiento formal de que el participante ha satisfecho satisfactoriamente las competencias del curso. Para hacerse acreedor a una \textbf{constancia digital de acreditación}, el participante debe completar todos los módulos obligatorios, alcanzar la calificación mínima aprobatoria en las evaluaciones sumativas y, en los cursos con acompañamiento que lo exijan formalmente, cumplir con el porcentaje de asistencia estipulado para las sesiones síncronas.
+La acreditación reconoce el cumplimiento de los criterios académicos del curso. Para obtener una \textbf{constancia digital de acreditación}, se prevé que el participante complete los módulos obligatorios y alcance la calificación mínima en las evaluaciones sumativas. En cursos con acompañamiento también se considera la asistencia cuando la convocatoria lo exige.
 
-La elegibilidad, la emisión y la verificación de una constancia son procesos diferentes. En Aula Verde, el servicio de constancias incluye la comprobación de elegibilidad y la consulta de constancias existentes. El diseño contempla un identificador único para vincular la constancia interna con el expediente. Estas operaciones no demuestran por sí solas la disponibilidad de un mecanismo público de verificación ni confieren validez oficial gubernamental.
+La elegibilidad, la emisión y la verificación de una constancia son procesos distintos. En la versión revisada, el servicio identifica condiciones pendientes y permite consultar constancias existentes, pero aún no emite un dictamen favorable de elegibilidad. El diseño contempla un identificador único para vincular la constancia interna con el expediente. Este identificador no confiere validez oficial gubernamental.
 
 \section{Pruebas y aseguramiento de la calidad del software}
 
@@ -334,7 +334,7 @@ Las pruebas automatizadas pueden organizarse en tres niveles complementarios, se
 
 PHPUnit permite automatizar comprobaciones en un entorno de prueba aislado. Una base SQLite en memoria facilita probar reglas de negocio, pero los bloqueos concurrentes deben examinarse también con conexiones independientes a MariaDB. La existencia de una prueba indica qué comportamiento se pretende comprobar. Para informar resultados se necesita identificar la ejecución, la versión del sistema y el entorno utilizado.
 
-El cuadro \ref{tabla:niveles_pruebas} compara los niveles de prueba. Las velocidades indicadas son orientativas y dependen de las operaciones y los recursos utilizados.
+La tabla~\ref{tabla:niveles_pruebas} compara los niveles de prueba. Las velocidades indicadas son orientativas y dependen de las operaciones y los recursos utilizados.
 
 \begin{table}[htbp]
 \centering
