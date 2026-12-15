@@ -1,9 +1,9 @@
 \chapter{Desarrollo}
 \label{cap:desarrollo}
 
-El presente capítulo expone de manera detallada, cronológica y técnicamente fundamentada el proceso de desarrollo de \say{Aula Verde: Sistema de Gestión de Cursos e Inscripciones en Línea}. A lo largo de las siguientes secciones se documentan los procedimientos de organización del equipo, la especificación y evolución de los requerimientos, el diseño arquitectónico y de persistencia de datos, la implementación del backend y del frontend, las directrices de seguridad, las prácticas de aseguramiento de la calidad mediante pruebas automatizadas y la preparación de los entornos de ejecución reproducibles mediante tecnologías de virtualización en contenedores.
+El desarrollo de Aula Verde vinculó dos procesos de la capacitación completamente virtual. El primero comprende la publicación de cursos, la asignación de lugares y el seguimiento administrativo. El segundo abarca el acceso a materiales, la evaluación y la conservación del historial de aprendizaje, tanto en cursos autogestionados como en los acompañados por un Instructor.
 
-En concordancia con los principios metodológicos de la ingeniería de software, se describe la trayectoria real del proyecto diferenciando rigurosamente entre los componentes concluidos y comprobados empíricamente, aquellos en fase de desarrollo o prototipado funcional, y las decisiones aprobadas pendientes de implementación.
+La referencia técnica de este capítulo es la revisión \texttt{c0f0861} de \texttt{origin/main}, que integró la solicitud \#56 el 14 de diciembre de 2026. La revisión anterior, \texttt{45833f5} del 13 de diciembre, corresponde a la rama \texttt{feature/judith-autenticacion-ui}. Ambas proceden de \texttt{3cf6f73} y contienen cambios distintos. Los hitos de interfaz de esa rama se conservan como antecedentes. Los resultados de prueba se atribuyen a la versión que documenta cada ejecución.
 
 \section{Metodología de desarrollo}
 \label{sec:metodologia}
@@ -11,97 +11,83 @@ En concordancia con los principios metodológicos de la ingeniería de software,
 \subsection{Selección del enfoque metodológico}
 \label{sec:seleccion_metodologica}
 
-Para la construcción de Aula Verde se seleccionó un enfoque de \textbf{desarrollo iterativo e incremental mediante prácticas ágiles adaptadas del marco de trabajo Scrum}. La naturaleza de una plataforma orientada a la gestión académica y administrativa —donde conviven múltiples perfiles de usuario, flujos transaccionales y requerimientos regulatorios cambiantes— desaconseja el uso de modelos secuenciales rígidos en cascada, en los cuales cualquier retroalimentación tardía demandaría costosas reestructuraciones del código base \cite{sommerville2011software}.
+El equipo adoptó un enfoque de \textbf{desarrollo iterativo e incremental mediante prácticas ágiles inspiradas en Scrum}. La construcción por incrementos permitió revisar decisiones de diseño a medida que se incorporaban los flujos de inscripción, acceso y evaluación \cite{sommerville2011software}.
 
-El marco de trabajo Scrum, propuesto y formalizado por Ken Schwaber y Jeff Sutherland \cite{schwaber2020scrum}, se fundamenta en el empirismo y en el pensamiento esbelto (\textit{lean thinking}), sosteniendo que el conocimiento procede de la experiencia y de la toma de decisiones basada en lo observado. Scrum define formalmente un conjunto estructurado de roles (Product Owner, Scrum Master y Desarrolladores), eventos con límites estrictos de tiempo (\textit{Sprint Planning}, \textit{Daily Scrum}, \textit{Sprint Review} y \textit{Sprint Retrospective}) y artefactos específicos (\textit{Product Backlog}, \textit{Sprint Backlog} e \textit{Increment}), cohesionados por la Definición de Terminado (\textit{Definition of Done}) y orientados a la entrega de valor en ciclos fijos de una a cuatro semanas.
-
-Desde una perspectiva de honestidad y rigor académico, es imprescindible precisar que el equipo de trabajo \textbf{no aplicó Scrum de manera formal, estricta o canónica}. En el contexto de un proyecto universitario de titulación, integrado por tres desarrolladores y sujeto a calendarios lectivos e indicaciones docentes periódicas, no resultó viable ni pertinente reproducir la estructura corporativa de la guía oficial. En particular, dentro del equipo:
-\begin{itemize}
-    \item No existió un Product Owner formal con dedicación de negocio exclusiva, asumiendo el equipo de forma compartida la interpretación de los requerimientos a partir de los lineamientos del profesor asesor.
-    \item No se designó un Scrum Master certificado a tiempo completo, alternándose las funciones de facilitación técnica entre los propios integrantes.
-    \item No se celebraron reuniones diarias de sincronización (\textit{Daily Scrum}) con restricción temporal estricta de 15 minutos; la comunicación se mantuvo continua mediante canales digitales y sesiones presenciales coordinadas según la disponibilidad académica.
-    \item No se emplearon estimaciones en puntos de historia ni métricas formales de velocidad del equipo (\textit{velocity}) o gráficos de descenso de trabajo (\textit{burndown charts}) ficticios.
-    \item No se formalizaron tableros Kanban ni actas burocráticas previas que no correspondieran a la realidad operativa del trabajo.
-\end{itemize}
-
-Por consiguiente, la metodología adoptada se define como una \textbf{adaptación pragmática de principios ágiles}, aprovechando los conceptos de descomposición modular, inspección periódica y refinamiento continuo del software en ciclos manejables, alineados con el cronograma y las revisiones académicas.
+La inspección del trabajo realizado y la adaptación de prioridades retoman principios de Scrum \cite{schwaber2020scrum}. La evidencia consultada permite reconstruir cambios y entregas parciales, pero no documenta un conjunto completo de responsabilidades, eventos y artefactos que permita afirmar una aplicación formal del marco.
 
 \subsection{Prácticas ágiles adaptadas}
 \label{sec:practicas_adaptadas}
 
-Las prácticas ágiles que el equipo incorporó de forma natural y efectiva en la dinámica de trabajo fueron las siguientes:
+La planificación por prioridades se refleja en el plan de implantación y en las tareas registradas en GitHub. Los cambios se agruparon por función en ramas de trabajo. Cada incremento podía incluir migraciones, reglas de negocio, interfaces y pruebas, según las dependencias de la tarea.
 
-\begin{enumerate}
-    \item \textbf{Planificación de actividades basada en prioridades:} Se articuló el cronograma académico general provisto por el profesor asesor con una lista técnica de tareas priorizadas. La atención se concentró inicialmente en la solidez del núcleo de datos, las restricciones de integridad y las reglas de negocio esenciales, postergando aspectos estéticos no prioritarios.
-    \item \textbf{Ciclos de desarrollo orientados a incrementos:} El trabajo se organizó en periodos breves (de una a dos semanas), en los cuales se abordaban objetivos acotados (por ejemplo, el diseño del esquema relacional, la implementación de un servicio de negocio o el desarrollo de vistas Blade reutilizables), garantizando que cada etapa aportara código ejecutable y verificable.
-    \item \textbf{Comunicación continua y coordinación técnica:} Los integrantes mantuvieron canales abiertos para discutir dificultades arquitectónicas, resolver ambigüedades en las reglas de operación y acordar convenciones de código sin necesidad de ceremonias burocráticas obligatorias.
-    \item \textbf{Revisión y verificación de incrementos:} Al finalizar cada módulo o servicio, el código se sometió a pruebas automatizadas y validación manual antes de considerarlo integrado, garantizando que el incremento satisficiera los criterios de calidad acordados.
-    \item \textbf{Retroalimentación y adaptación docente:} Las revisiones y observaciones emitidas por el profesor Mandujano en las sesiones de seguimiento se utilizaron como disparadores para ajustar decisiones técnicas y de producto sin reiniciar el proyecto, tal como ocurrió con la confirmación de la modalidad 100\,\% virtual y la eliminación de conceptos presenciales.
-    \item \textbf{Refactorización y mejora continua:} Tras completar una fase, se examinaron las deficiencias detectadas (como el manejo de concurrencia en la asignación de cupos o el desacoplamiento de consultas complejas) para refactorizar el código antes de iniciar el siguiente componente.
-\end{enumerate}
+La incidencia \#39 ilustra esta organización. La cancelación transaccional se incorporó en \texttt{262dcc7}, su interfaz en \texttt{f8a8781} y las pruebas de cancelación y cupos en \texttt{0b1bc69}. La solicitud de integración \#53 reunió estos cambios. Esta secuencia permite revisar por separado la regla de negocio, la interacción con el usuario y sus casos de prueba.
 
 \subsection{Organización y responsabilidades del equipo}
 \label{sec:organizacion_equipo}
 
-El equipo de desarrollo estuvo conformado por tres integrantes, cuyas responsabilidades se distribuyeron de manera colaborativa y complementaria:
+La distribución del trabajo que se describe a continuación recoge contribuciones de los tres integrantes identificadas en el historial. Las tareas se agrupan por área y no representan una asignación exclusiva de responsabilidades.
 
 \begin{itemize}
-    \item \textbf{Arturo Azael Morales García:} Coordinación de la arquitectura del backend, modelado relacional y migraciones de base de datos, diseño de la capa de servicios transaccionales, configuración de la suite de pruebas con PHPUnit y administración del repositorio en GitHub.
-    \item \textbf{Perla Esmeralda Gonzalez Zavala:} Análisis de requerimientos funcionales, modelado de reglas de negocio académicas y de evaluación, diseño y estructuración de plantillas Blade reutilizables y redacción técnica de la documentación académica en LaTeX.
-    \item \textbf{Marco Isbén Castañeda García:} Desarrollo y maquetación de interfaces de usuario bajo los estándares visuales de Aula Verde, integración de componentes CSS/SVG, implementación de verificaciones en middleware y pruebas de cobertura funcional.
+    \item \textbf{Arturo Azael Morales García:} desarrollo de servicios transaccionales, control de inscripciones y administración institucional de usuarios, con integración de los cambios de cancelación y gestión de cuentas.
+    \item \textbf{Perla Esmeralda Gonzalez Zavala:} configuración de contenedores, integración de MariaDB, preparación del entorno de producción, documentación técnica y respuestas de error HTTP.
+    \item \textbf{Marco Isbén Castañeda García:} desarrollo de interfaces Blade, navegación y accesibilidad del portal, presentación de cursos y mejora de formularios de autenticación.
 \end{itemize}
 
-El control de versiones se coordinó a través de la plataforma GitHub mediante ramas temáticas (\textit{feature branches}) y solicitudes de extracción (\textit{pull requests}), asegurando que los cambios no interfirieran con el estado estable de la rama principal (\texttt{main}).
+Las ramas temáticas y las solicitudes de integración (\textit{pull requests}) permiten comparar versiones y localizar las modificaciones incorporadas. Una integración registrada acredita la incorporación de cambios, pero no establece por sí sola quién revisó cada línea ni qué pruebas se ejecutaron.
 
 \subsection{Planificación mediante el cronograma académico}
 \label{sec:cronograma_academico}
 
-La construcción del sistema se articuló en torno a las etapas establecidas en el cronograma académico coordinado por el profesor Mandujano, complementado con el plan de desarrollo técnico formulado por el equipo. A partir de los registros y documentos disponibles en el proyecto (\texttt{docs/PLAN\_NOVIEMBRE\_2026.md}, \texttt{docs/DECISIONES\_TECNICAS.md} y \texttt{docs/FLUJO\_DESARROLLO.md}), en el cuadro \ref{tabla:cronograma_desarrollo} se sistematiza la correspondencia entre los periodos planificados, el trabajo efectivamente realizado y las evidencias técnicas generadas.
+El cronograma académico se contrastó con el plan técnico de noviembre de 2026 y con el historial del proyecto. El archivo \texttt{PLAN\_NOVIEMBRE\_2026.md} identifica sus fechas como tentativas y recoge una revisión del 10 de noviembre. No se localizó un acuerdo que acreditara una reprogramación formal del calendario académico. La tabla~\ref{tabla:cronograma_desarrollo} presenta fechas de registro de cambios, que pueden diferir del inicio del trabajo o de su entrega docente.
 
 \begingroup
 \setstretch{1}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{|L{2cm}|L{3.45cm}|L{5.85cm}|L{4.2cm}|}
-\caption{Cronograma de desarrollo: actividades planificadas, trabajo realizado y evidencias.}\label{tabla:cronograma_desarrollo}\\
+\begin{longtable}{|L{2.45cm}|L{3.35cm}|L{6.15cm}|L{3.45cm}|}
+\caption{Hitos documentados del desarrollo durante 2026.}\label{tabla:cronograma_desarrollo}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Periodo} & \textbf{Actividad Planificada} & \textbf{Trabajo Realizado} & \textbf{Evidencia / Resultado} \\
+\textbf{Fecha} & \textbf{Área de trabajo} & \textbf{Avance registrado} & \textbf{Evidencia en Git} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Periodo} & \textbf{Actividad Planificada} & \textbf{Trabajo Realizado} & \textbf{Evidencia / Resultado} \\
+\textbf{Fecha} & \textbf{Área de trabajo} & \textbf{Avance registrado} & \textbf{Evidencia en Git} \\
 \hline
 \endhead
-26 oct 2026 & Definición inicial del esquema relacional y modelos. & Modelado de 32 entidades de negocio, creación de migraciones Laravel y definición de restricciones de integridad referencial. & 35 migraciones de base de datos y 32 clases de modelos Eloquent. \\
+13 oct. & Proyecto base & Creación del proyecto Laravel. & 2bb5406 \\
 \hline
-05 -- 06 nov 2026 & Auditoría de arquitectura y delimitación de modalidad. & Confirmación del alcance exclusivamente virtual (100\,\% virtual); depuración del catálogo descartando salones físicos e inventario presencial. & Archivos de contexto (\texttt{CONTEXTO\_\allowbreak{}PROYECTO.\allowbreak{}md}, \texttt{DECISIONES\_\allowbreak{}TECNICAS.\allowbreak{}md}). \\
+26 y 27 oct. & Datos e interfaz & Migraciones, prototipos, plantillas Blade, modelos y relaciones. & 3ea2760, 1de02b2 y 7ab08f3 \\
 \hline
-09 nov 2026 & Desarrollo de interfaz pública y presentación institucional. & Construcción de la landing page pública en Blade, estructuración de secciones informativas, integración de la paleta cromática verde e iconografía SVG. & Vista \texttt{resources/\allowbreak{}views/\allowbreak{}}\break\texttt{publico/\allowbreak{}inicio.\allowbreak{}blade.\allowbreak{}php} y layouts base. \\
+27 oct. & Autorización y servicios & Filtros de acceso por rol y primeras pruebas de servicios. & be6bd7f y 63b609d \\
 \hline
-10 -- 11 nov 2026 & Arquitectura de seguridad, roles y contexto institucional. & Creación del middleware de autenticación y autorización por roles/permisos; desarrollo del servicio de autorización por institución (\texttt{Autorizacion\allowbreak{}Institucional}). & Clases en \texttt{app/\allowbreak{}Http/\allowbreak{}}\break\texttt{Middleware/\allowbreak{}} y pruebas de aislamiento de cuentas. \\
+10 nov. & Reglas académicas & Auditoría de la fase inicial, vigencias y reglas de evaluación. & 9e76a0c y a2dd55b \\
 \hline
-12 -- 13 nov 2026 & Diseño de la capa de servicios y prototipos de catálogo. & Implementación de \texttt{Solicitud\allowbreak{}Registro\allowbreak{}Service} y \texttt{Inscripcion\allowbreak{}Service}; maquetación de prototipos de catálogo y portales de usuario. & Clases en \texttt{app/\allowbreak{}Services/\allowbreak{}} y rutas demo en \texttt{routes/\allowbreak{}}\break\texttt{tesis\_\allowbreak{}vistas\_\allowbreak{}demo.\allowbreak{}php}. \\
+17 nov. & Autorregistro & Integración del registro público con confirmación configurable en esa versión. & 300ca5b y PR \#6 \\
 \hline
-14 -- 16 nov 2026 & Transacciones de inscripción, cupos y pruebas de servicios. & Implementación de transacciones atómicas con \texttt{lock\allowbreak{}For\allowbreak{}Update()} para evitar sobrecupo; creación de la suite de pruebas unitarias y de integración. & 113 pruebas aprobadas con 353 aserciones en entorno aislado SQLite. \\
+19 nov. & Oferta educativa & Gestión institucional de cursos y edición de registros. & 15a5cd2 \\
 \hline
-17 -- 18 nov 2026 & Servicios de evaluación, pagos y elegibilidad de constancias. & Construcción de \texttt{Evaluacion\allowbreak{}Service}, \texttt{Pago\allowbreak{}Service} y \texttt{Constancia\allowbreak{}Service}; cálculo exacto de importes en centavos enteros para evitar errores flotantes. & Clases de servicio de soporte (\texttt{Importes}, \texttt{Reglas\allowbreak{}Operacion}) y pruebas. \\
+21 y 27 nov. & Infraestructura & Contenedorización local e integración de MariaDB. & 24a79c3 y 93f4851 \\
 \hline
-19 nov 2026 en adelante & Documentación en LaTeX y especificación de despliegue. & Redacción técnica formal del Capítulo 3 de la Memoria en LaTeX; revisión de especificaciones para contenedores Docker. & Capítulos compilados en \texttt{Proeycto.\allowbreak{}pdf} y referencias verificadas. \\
+29 y 30 nov. & Portal público & Ajustes de identidad visual, modo oscuro, catálogo y fichas de cursos. & e4ab948 y da6c2b4 \\
+\hline
+7 dic. & Privacidad & Integración de información institucional y aviso de privacidad. & PR \#51 \\
+\hline
+10 dic. & Operación institucional & Recuperación de contraseña, cancelaciones y administración de usuarios. & PR \#52, \#53 y \#54 \\
+\hline
+13 dic. & Autenticación & Mejoras en inicio de sesión, registro y recuperación de contraseña. & 9c641d7 y 45833f5 \\
 \hline
 \end{longtable}
 \endgroup
 
-El análisis comparativo entre lo planificado y lo ejecutado evidencia que el equipo priorizó la robustez de las reglas transaccionales del backend y la cobertura de pruebas de negocio por encima de la proliferación de interfaces gráficas secundarias. Asimismo, se presentó una reprogramación formal el 5 de noviembre de 2026, fecha en la que se descartaron formalmente los requerimientos heredados sobre sedes físicas, aulas y préstamos de equipo, reorientando todo el esfuerzo hacia los dos modelos de formación virtual (autogestionada y acompañada).
-
 \subsection{Revisiones, incrementos y mejora continua}
 \label{sec:revisiones_mejora}
 
-La adopción de ciclos cortos facilitó la absorción de modificaciones funcionales sin generar disrupciones críticas en el avance global. El ejemplo más representativo fue la reestructuración de la política de acceso de usuarios: mientras que la versión inicial contemplaba un flujo burocrático en el cual cualquier aspirante debía enviar una solicitud administrativa para que el Administrador creara manualmente su cuenta, las revisiones docentes orientaron la conveniencia de adoptar un \textbf{autorregistro público directo para participantes} con datos básicos de contacto y verificación de correo electrónico.
+La evolución del registro ilustra la revisión de decisiones. El diseño inicial vinculaba la creación de cuentas a la revisión de una solicitud. El flujo público actual crea la cuenta y el perfil directamente. La política aprobada posteriormente exige confirmar el correo antes de utilizar las operaciones que requieren verificación. La sección~\ref{sec:seguridad_autenticacion} identifica la diferencia que persiste en la configuración.
 
-Gracias a la modularidad provista por la arquitectura por capas, este ajuste no invalidó la lógica desarrollada: el servicio \texttt{SolicitudRegistroService} permaneció como mecanismo riguroso para la provisión administrativa controlada, mientras que se proyectó la incorporación de rutas de autorregistro público directo sin alterar el esquema relacional subyacente. De manera análoga, en el subsistema de evaluaciones, el análisis de las políticas de reforzamiento académico permitió desacoplar la calificación técnica de entregas del orquestador de ciclos pedagógicos, demostrando la flexibilidad del enfoque iterativo.
+El seguimiento académico y las revisiones técnicas tienen fuentes de evidencia distintas. No se atribuyen cambios concretos a una sesión de retroalimentación docente sin una minuta, una observación fechada o una entrega que permita relacionarlos.
 
 \section{Análisis y especificación de requisitos}
 \label{sec:requisitos}
@@ -109,81 +95,84 @@ Gracias a la modularidad provista por la arquitectura por capas, este ajuste no 
 \subsection{Problema general que atiende Aula Verde}
 \label{sec:problema_general}
 
-Las pequeñas instituciones educativas privadas y los centros de capacitación técnica continua suelen enfrentar severas limitaciones organizativas derivadas de la dispersión de sus herramientas operativas. Con frecuencia, estas entidades gestionan la difusión de sus convocatorias mediante redes sociales, reciben solicitudes de inscripción por mensajería instantánea, concilian comprobantes de pago mediante hojas de cálculo manuales y distribuyen materiales didácticos a través de enlaces informales de almacenamiento en la nube.
+Una solicitud de ingreso exige relacionar la oferta publicada con el expediente del participante. Si los cupos, los requisitos y los comprobantes se gestionan por separado, dos solicitudes pueden disputar el mismo lugar o un pago puede vincularse a una edición incorrecta. Una cancelación también plantea un problema de conservación del historial cuando ya existen entregas.
 
-Esta carencia de centralización ocasiona problemas recurrentes:
-\begin{itemize}
-    \item Falta de control en tiempo real sobre los cupos disponibles en grupos virtuales, derivando en sobrecupos accidentales o plazas vacantes desaprovechadas.
-    \item Imposibilidad de gestionar listas de espera transparentes con ofertas de cupo automáticas ante cancelaciones voluntarias.
-    \item Dificultad para verificar el cumplimiento estricto de prerrequisitos académicos en cursos avanzados.
-    \item Inconsistencias en el seguimiento pedagógico y desarticulación entre las evaluaciones formativas continuas y los exámenes sumativos finales.
-    \item Riesgos en la confidencialidad e integridad de la información sensible y académica de los participantes.
-\end{itemize}
-
-Aula Verde atiende directamente esta problemática mediante un sistema de información web centralizado, gobernado por reglas de negocio consistentes, control transaccional estricto y una clara separación de responsabilidades institucionales.
+El análisis distinguió la creación de la cuenta, el ingreso a un grupo y la acreditación del curso. Cada decisión requiere datos y permisos diferentes. Esta separación permite ofrecer cursos básicos de acceso abierto y aplicar condiciones adicionales a los avanzados sin imponerlas en el registro público.
 
 \subsection{Identificación de actores del sistema}
 \label{sec:actores_sistema}
 
-El sistema delimita cinco roles de usuario fundamentales, cada uno asociado a un conjunto formal de facultades y restricciones operativas dentro del ámbito de su institución adscrita:
+El alcance aprobado distingue cinco roles. La autoridad administrativa y la responsabilidad académica se delimitan de acuerdo con la institución, el recurso y la operación.
 
 \begin{enumerate}
-    \item \textbf{Administrador:} Responsable de la gobernanza global del sistema. Administra los registros institucionales, supervisa las bitácoras de auditoría, gestiona las cuentas de usuarios con privilegios elevados y asigna roles y permisos institucionales. No interviene de manera ordinaria en la docencia ni en la calificación de alumnos.
-    \item \textbf{Coordinador:} Encargado de la gestión académica de la oferta formativa. Administra las categorías temáticas, los cursos base, las ediciones temporales, los grupos operativos, la asignación de instructores titulares y la definición de módulos y actividades de aprendizaje.
-    \item \textbf{Recepción:} Personal operativo administrativo encargado de la atención de solicitudes de ingreso, la revisión y validación de evidencias documentales de prerrequisitos académicos para cursos avanzados, y la verificación manual y conciliación de comprobantes de pago bancarios en cursos con cuota de recuperación. No interviene en la aprobación del registro público básico de participantes.
-    \item \textbf{Instructor:} Docente titular que actúa como mentor académico en los grupos que tiene asignados formalmente. Publica materiales instruccionales, calendariza sesiones virtuales sincrónicas en cursos acompañados, retroalimenta evidencias de aprendizaje y asienta calificaciones manuales conforme a las rúbricas institucionales.
-    \item \textbf{Participante:} Usuario final que se incorpora a la plataforma mediante autorregistro público. Consulta el catálogo de cursos, solicita inscripciones a grupos disponibles, atiende los contenidos modulares, presenta cuestionarios y evaluaciones, realiza entregas de evidencias y descarga las constancias digitales emitidas al acreditar satisfactoriamente un curso.
+    \item \textbf{Superusuario.} Máxima autoridad administrativa global, por encima del Administrador institucional. Debe gestionar instituciones, cuentas, roles, permisos y operaciones globales autorizadas, con reautenticación para acciones sensibles y registro de auditoría. Su alcance no faculta para alterar arbitrariamente calificaciones, destruir evidencias o eludir controles.
+    \item \textbf{Administrador.} Gestiona las cuentas y operaciones autorizadas de su institución. El código comprueba el rol y el permiso de gestión antes de admitir cambios de personal.
+    \item \textbf{Coordinador.} Organiza la oferta, ediciones y grupos según su ámbito y permisos. Comparte con el Administrador el acceso autorizado a la gestión de contenidos.
+    \item \textbf{Instructor.} Acompaña el aprendizaje en los grupos asignados y proporciona retroalimentación. El servicio de evaluación contempla la valoración manual de entregas.
+    \item \textbf{Participante.} Consulta cursos, solicita una inscripción y accede a sus materiales y resultados conforme a las condiciones de acceso.
 \end{enumerate}
+
+El sistema distingue las cuatro funciones institucionales de la asignación global del Superusuario. En el código, la clave de este último rol es \texttt{superadministrador}. La revisión integrada permite administrar instituciones, cuentas y asignaciones de roles. Los permisos efectivos dependen del catálogo asociado a cada rol. Su edición directa queda fuera del panel global.
 
 \subsection{Requisitos funcionales}
 \label{sec:requisitos_funcionales}
 
-Los requerimientos funcionales especifican las acciones, comportamientos y transformaciones de datos que el sistema debe ejecutar. En el cuadro \ref{tabla:requisitos_funcionales} se sintetizan los principales requisitos funcionales organizados por subsistema.
+La tabla~\ref{tabla:requisitos_funcionales} conserva la identificación RF-01 a RF-14 y separa en RF-15 a RF-19 las responsabilidades que requieren seguimiento propio. Describe el alcance aprobado. La tabla~\ref{tabla:evolucion_decisiones} contrasta estas decisiones con la implementación.
 
 \begingroup
 \setstretch{1}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{|L{1.55cm}|L{3.75cm}|L{7.45cm}|L{2.75cm}|}
-\caption{Requisitos funcionales principales del sistema Aula Verde.}\label{tabla:requisitos_funcionales}\\
+\begin{longtable}{|L{1.6cm}|L{3.1cm}|L{7.15cm}|L{3.6cm}|}
+\caption{Requisitos funcionales y ámbito de intervención.}\label{tabla:requisitos_funcionales}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Código} & \textbf{Nombre} & \textbf{Descripción del Requisito} & \textbf{Actor Principal} \\
+\textbf{Código} & \textbf{Función} & \textbf{Resultado requerido} & \textbf{Intervención} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Código} & \textbf{Nombre} & \textbf{Descripción del Requisito} & \textbf{Actor Principal} \\
+\textbf{Código} & \textbf{Función} & \textbf{Resultado requerido} & \textbf{Intervención} \\
 \hline
 \endhead
-RF-01 & Autorregistro de participantes & Permitir el registro público directo de participantes proporcionando nombre, correo electrónico y contraseña, enviando enlace de verificación de correo. & Participante \\
+RF-01 & Autorregistro & Crear una cuenta con nombre, correo y contraseña, sin privilegios administrativos. Aplicar RF-15. & Participante \\
 \hline
-RF-02 & Gestión de sesiones y credenciales & Autenticar usuarios mediante correo y contraseña hash (Bcrypt), controlar estados de cuenta (activa, pendiente, inactiva) y proveer restablecimiento por token temporal. & Todos \\
+RF-02 & Sesión y credenciales & Autenticar, cerrar la sesión y permitir la recuperación controlada de la contraseña. & Todos los usuarios \\
 \hline
-RF-03 & Control de acceso por roles (RBAC) & Restringir el acceso a rutas, operaciones y datos según el rol, los permisos atómicos y la institución adscrita del usuario autenticado. & Administrador \\
+RF-03 & Roles y permisos & Comprobar el permiso, la institución y el recurso. Restringir la asignación de privilegios. & Personal autorizado \\
 \hline
-RF-04 & Catálogo de oferta formativa & Publicar categorías, cursos, modalidades virtuales, temarios, requisitos y fechas de edición, permitiendo búsquedas y filtros por área temática. & Todos (Público) \\
+RF-04 & Catálogo & Consultar la oferta publicada, las condiciones de ingreso y los grupos disponibles. & Público \\
 \hline
-RF-05 & Administración de oferta curricular & Registrar y editar cursos, ediciones y grupos operativos, asignando cupo máximo, fechas de inicio y cierre de inscripción, y precio. & Coordinador \\
+RF-05 & Oferta & Gestionar cursos, ediciones y grupos con sus periodos y cupos. & Personal autorizado \\
 \hline
-RF-06 & Asignación de instructores & Asignar instructores titulares a grupos de cursos acompañados, verificando la ausencia de traslapes en horarios de sesiones virtuales sincrónicas. & Coordinador \\
+RF-06 & Docencia & Relacionar instructores y grupos de la institución correspondiente. & Personal autorizado \\
 \hline
-RF-07 & Solicitud de inscripción & Gestionar la solicitud de inscripción de un participante a un grupo, validando apertura, unicidad, cupo disponible y cumplimiento de prerrequisitos. & Participante \\
+RF-07 & Inscripción & Comprobar el periodo, los requisitos de RF-18 y la disponibilidad antes de registrar el ingreso. & Participante \\
 \hline
-RF-08 & Control transaccional de cupos & Reservar cupo de forma atómica ante solicitudes concurrentes, generando reservas temporales con fecha de vencimiento (\texttt{reserva\_\allowbreak{}vence\_\allowbreak{}at}). & Sistema \\
+RF-08 & Cupos & Coordinar altas, reservas y cancelaciones. Evitar duplicados y conservar el historial. & Sistema y usuarios autorizados \\
 \hline
-RF-09 & Lista de espera secuencial & Incorporar a los aspirantes a una lista de espera ordenada (FIFO) cuando el grupo alcance su capacidad máxima, emitiendo ofertas temporales ante cancelaciones. & Participante, Sistema \\
+RF-09 & Lista de espera & Ofrecer plazas liberadas por orden de llegada, con un plazo de aceptación. & Participante y sistema \\
 \hline
-RF-10 & Registro y verificación de pagos & Registrar comprobantes de pago de participantes para cursos con costo y habilitar al rol Recepción para su revisión, conciliación y confirmación definitiva. & Participante, Recepción \\
+RF-10 & Pagos & Vincular comprobantes a la inscripción y documentar la decisión de verificación. & Participante y personal con permiso \\
 \hline
-RF-11 & Contenidos y módulos formativos & Organizar la trayectoria pedagógica en módulos secuenciales, integrando recursos multimedia, lecturas descargables y actividades evaluables. & Coordinador, Instructor \\
+RF-11 & Contenidos & Organizar módulos, recursos y actividades en cursos autogestionados o acompañados. & Personal autorizado y participantes \\
 \hline
-RF-12 & Evaluaciones formativas y sumativas & Proveer cuestionarios formativos con intentos ilimitados y retroalimentación inmediata, y exámenes sumativos de módulo con intentos configurables. & Participante, Instructor \\
+RF-12 & Evaluación & Permitir práctica ilimitada y finales con mínimo aprobatorio e intentos configurables. Conservar módulos acreditados durante el reforzamiento. & Participante e Instructor según modalidad \\
 \hline
-RF-13 & Emisión y verificación de constancias & Comprobar la elegibilidad de acreditación y emitir constancias digitales con identificador único institucional y código de verificación pública. & Recepción, Participante \\
+RF-13 & Constancias & Comprobar elegibilidad, emitir y permitir verificar la constancia digital interna. & Sistema y usuarios autorizados \\
 \hline
-RF-14 & Registro de auditoría & Registrar en bitácora inmutable las operaciones críticas (altas de cuentas, confirmación de pagos, cancelaciones, calificaciones). & Sistema \\
+RF-14 & Auditoría & Registrar la operación, su contexto y el recurso afectado para permitir su revisión. & Sistema \\
+\hline
+RF-15 & Confirmación de correo & Exigir a toda cuenta de registro público la validación del enlace para las operaciones que requieren correo verificado. & Participante y sistema \\
+\hline
+RF-16 & Gestión global & Administrar instituciones, cuentas, roles y permisos con controles de integridad y auditoría. & Superusuario \\
+\hline
+RF-17 & Gestión local & Administrar usuarios y consultar el historial dentro del ámbito de la institución. & Administrador autorizado \\
+\hline
+RF-18 & Ingreso académico & Reconocer cursos previos acreditados en Aula Verde o un diagnóstico habilitado para el prerrequisito. & Participante y responsable autorizado \\
+\hline
+RF-19 & Acceso & Aplicar la vigencia de la edición y las prórrogas autorizadas sin pérdida de progreso ni cargos automáticos. & Sistema y usuarios autorizados \\
 \hline
 \end{longtable}
 \endgroup
@@ -191,54 +180,51 @@ RF-14 & Registro de auditoría & Registrar en bitácora inmutable las operacione
 \subsection{Requisitos no funcionales}
 \label{sec:requisitos_no_funcionales}
 
-Los requerimientos no funcionales definen los atributos de calidad, restricciones técnicas y condiciones operativas que debe satisfacer el software:
+La seguridad exige validar en el servidor la identidad, el estado de la cuenta, el permiso y la pertenencia del recurso a la institución. Los filtros de ruta y las comprobaciones de los servicios cubren operaciones concretas. Para las operaciones globales se añadieron comprobaciones de identidad, vigencia de sesión y continuidad del acceso administrativo.
 
-\begin{enumerate}
-    \item \textbf{Seguridad de la información (RNF-01):} Todas las credenciales de acceso deben almacenarse utilizando funciones hash adaptativas con sal (\textit{salt}) mediante Bcrypt. Las peticiones con verbos de modificación de estado (POST, PUT, DELETE) deben incorporar obligatoriamente tokens CSRF válidos. Los parámetros de entrada deben someterse a validación estricta en el servidor para mitigar inyecciones SQL y ataques XSS.
-    \item \textbf{Aislamiento institucional (RNF-02):} El sistema debe garantizar que los usuarios con roles de gestión (Administrador, Coordinador, Recepción, Instructor) únicamente puedan consultar o modificar entidades pertenecientes a su propia institución, aplicando filtros contextuales rigurosos en cada consulta.
-    \item \textbf{Integridad referencial y consistencia transaccional (RNF-03):} El almacenamiento de datos debe salvaguardar las propiedades ACID. Las operaciones de reserva de cupo, confirmación de inscripción y conciliación de pagos deben ejecutarse dentro de transacciones de base de datos con políticas de bloqueo pesimista a nivel de fila (\texttt{lockForUpdate()}) y protección contra interbloqueos (\textit{deadlocks}).
-    \item \textbf{Mantenibilidad y desacoplamiento (RNF-04):} La arquitectura debe respetar el patrón Modelo-Vista-Controlador complementado con una capa de servicios de dominio, desacoplando la lógica de negocio de los controladores HTTP y las vistas Blade.
-    \item \textbf{Compatibilidad y diseño adaptable (RNF-05):} La interfaz de usuario debe ser responsiva (\textit{responsive design}), ofreciendo visualización clara y usabilidad consistente en dispositivos móviles, tabletas y computadoras de escritorio, garantizando contrastes accesibles y soporte para modo claro y oscuro.
-    \item \textbf{Trazabilidad y persistencia histórica (RNF-06):} El expediente académico de los participantes (calificaciones, entregas, intentos de evaluación y constancias emitidas) debe preservarse de forma inalterable en el tiempo mediante técnicas de borrado lógico (\textit{soft deletes}), impidiendo eliminaciones físicas accidentales.
-\end{enumerate}
+La integridad combina claves foráneas, restricciones de unicidad y transacciones. La eliminación lógica mediante \texttt{SoftDeletes} conserva registros en los modelos que la utilizan, pero no impide toda eliminación física. La bitácora facilita la trazabilidad sin que se haya demostrado su inmutabilidad.
+
+La separación de servicios, vistas y controladores facilita mantener y probar las reglas. Para la accesibilidad se consideran la navegación mediante teclado, el foco visible y la adaptación a distintos anchos. La revisión de componentes y pantallas seleccionadas no equivale a una certificación de accesibilidad de toda la plataforma.
 
 \subsection{Definición y evolución de las reglas de negocio}
 \label{sec:evolucion_reglas}
 
-Durante el ciclo de vida del proyecto, diversas decisiones funcionales y de arquitectura experimentaron ajustes orientados a mejorar la experiencia del usuario y optimizar la viabilidad técnica. En el cuadro \ref{tabla:evolucion_decisiones} se contrasta la formulación inicial de dichas decisiones frente a su versión definitiva aprobada y su correspondiente estado de avance en el repositorio.
+La tabla~\ref{tabla:evolucion_decisiones} distingue los antecedentes de diseño de las reglas vigentes. La columna final delimita lo que aún requiere integración o evidencia de funcionamiento.
 
 \begingroup
 \setstretch{1}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{|L{2.7cm}|L{3.55cm}|L{4.8cm}|L{4.45cm}|}
-\caption{Evolución de decisiones de diseño y estado de implementación en Aula Verde.}\label{tabla:evolucion_decisiones}\\
+\begin{longtable}{|L{3.05cm}|L{4.05cm}|L{4.5cm}|L{3.85cm}|}
+\caption{Evolución de las reglas y alcance comprobado.}\label{tabla:evolucion_decisiones}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Área Funcional} & \textbf{Decisión Inicial} & \textbf{Modificación Aprobada} & \textbf{Estado Verificado en Repositorio} \\
+\textbf{Decisión inicial} & \textbf{Política aprobada} & \textbf{Implementación observada} & \textbf{Pendiente} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Área Funcional} & \textbf{Decisión Inicial} & \textbf{Modificación Aprobada} & \textbf{Estado Verificado en Repositorio} \\
+\textbf{Decisión inicial} & \textbf{Política aprobada} & \textbf{Implementación observada} & \textbf{Pendiente} \\
 \hline
 \endhead
-Registro de participantes & Solicitud pública con envío de documentos y aprobación manual obligatoria por el Administrador antes de crear cualquier cuenta. & Autorregistro público directo con información básica (nombre, correo y contraseña) y verificación de correo; la revisión administrativa se reserva para prerrequisitos y pagos. & Lógica de validación administrativa implementada en \texttt{Solicitud\allowbreak{}Registro\allowbreak{}Service}; autorregistro público directo proyectado para controladores finales. \\
+Alta sujeta a revisión documental. & Autorregistro básico y correo obligatorio. Sin INE, CURP ni certificados para crear la cuenta. & Cuenta y perfil en una transacción. Enlace firmado y filtro configurable. & Exigir la confirmación de forma uniforme y adaptar las pruebas. \\
 \hline
-Documentación de identidad & Solicitud obligatoria generalizada de identificaciones oficiales (INE, CURP) para el registro en la plataforma. & Supresión de INE/CURP como requisito general; el registro exige únicamente datos de contacto para reducir fricciones y salvaguardar datos personales. & Verificado en modelos: la tabla \texttt{users} no exige documentos oficiales para la cuenta de usuario. \\
+Administración limitada a la institución. & Separar el ámbito institucional del global y proteger la integridad académica. & Panel del Superusuario, gestión de roles, reautenticación, revocación y bitácora. & Aplicar las migraciones en el entorno principal y habilitar la primera cuenta real. \\
 \hline
-Prerrequisitos académicos & Requisitos homogéneos y genéricos aplicados indistintamente a todos los cursos del catálogo. & Prerrequisitos curriculares por curso: cursos básicos abiertos sin requisitos; cursos avanzados con verificación automática interna o validación manual externa en Recepción. & Modelado relacional implementado en \texttt{cursos}, \texttt{requisitos} y \texttt{curso\_\allowbreak{}requisito}; validación en \texttt{Inscripcion\allowbreak{}Service}. \\
+Revisión de documentos externos para el ingreso. & Curso previo interno o diagnóstico habilitado. Certificaciones externas fuera del alcance inicial. & Se consultan requisitos obligatorios y validaciones del participante. & Integrar la equivalencia entre acreditación interna y requisito, y la vía diagnóstica. \\
 \hline
-Vigencia y prórrogas & Acceso indefinido a las aulas virtuales tras confirmar la matrícula. & Vigencias de acceso temporales configurables (propuesta base de 30 días), alertas previas y prórrogas; conservación del avance histórico sin cobros imprevistos. & Campo \texttt{reserva\_\allowbreak{}vence\_\allowbreak{}at} implementado en \texttt{inscripciones}; políticas de prórrogas definidas lógicamente, pendientes de tabla dedicada. \\
+Reasignación automática al liberarse un cupo. & Respetar el orden de espera y la vigencia de cada oferta. & Modelo de lista de espera y cancelación transaccional. & Demostrar el ciclo de oferta, aceptación y vencimiento. \\
 \hline
-Estructura evaluativa & Cuestionarios homogéneos sin diferenciación entre práctica y acreditación formal. & Modelo dual: evaluaciones formativas con intentos ilimitados y retroalimentación inmediata; evaluaciones sumativas de módulo con intentos configurables y calificación mínima. & Entidades \texttt{actividades}, \texttt{entregas} y \texttt{evaluaciones} creadas; lógica de calificación implementada en \texttt{Evaluacion\allowbreak{}Service}. \\
+Acceso sin plazo diferenciado. & Acceso con o sin vencimiento según edición y prórroga autorizada. & Campos de acceso y servicio de ampliación gratuita de uso único. & Comprobar el recorrido de solicitud y aplicación desde la interfaz. \\
 \hline
-Recuperación académica & Bloqueo permanente o reprobación definitiva al agotar los intentos en un examen. & Ciclos de reforzamiento académico que habilitan nuevos intentos tras completar actividades de repaso, conservando siempre los módulos acreditados. & Especificación formalizada; lógica de reforzamiento modular pendiente de orquestador avanzado. \\
+Cuestionarios con límites uniformes. & Práctica ilimitada y finales con intentos y calificación mínima configurables. & Política de intentos y registro de evaluación manual. & Integrar los cuestionarios con la persistencia de intentos y el cálculo final. \\
 \hline
-Rol del instructor & Instructor como evaluador administrativo de calificaciones. & Instructor como mentor académico que guía el aprendizaje, brinda retroalimentación cualitativa y conduce sesiones virtuales sincrónicas. & Modelos \texttt{instructores} y \texttt{grupo\_\allowbreak{}instructor} creados; verificación de titularidad implementada en servicios. \\
+Bloqueo al agotar intentos. & Repaso y nueva evaluación sin perder módulos acreditados. & Reglas para determinar el estado de reforzamiento y la apertura de otro ciclo. & Verificar el ciclo completo con actividades y resultados persistentes. \\
 \hline
-Preservación histórica & Posible reinicio de asignaturas ante modificaciones en contenidos. & Conservación histórica irreversible del progreso completado, intentos y constancias emitidas en la base de datos relacional. & Restricciones \texttt{restrict\allowbreak{}On\allowbreak{}Delete} y borrado lógico mediante \texttt{Soft\allowbreak{}Deletes} y \texttt{bitacora}. \\
+Emisión directa al terminar el curso. & Constancia interna vinculada al cumplimiento de los criterios de la edición. & Diagnóstico de faltantes y consulta de constancias existentes. & Acreditar la emisión y la consulta pública de autenticidad. \\
+\hline
+Actualización de contenidos sin distinguir ediciones. & Conservar el historial académico anterior. & Relaciones con grupos y restricciones sobre registros vinculados. & Verificar el versionado integral ante cambios curriculares. \\
 \hline
 \end{longtable}
 \endgroup
@@ -251,105 +237,53 @@ Preservación histórica & Posible reinicio de asignaturas ante modificaciones e
 
 La estructura del código fuente de Aula Verde se diseñó bajo una especialización del patrón Modelo-Vista-Controlador (MVC), incorporando una \textbf{capa de servicios de negocio} (\textit{Service Layer}) como intermediaria entre los controladores web y los modelos de persistencia Eloquent \cite{fowler2002patterns}.
 
-En el esquema MVC tradicional de Laravel, es común que las reglas transaccionales complejas se concentren directamente en los métodos de los controladores. En una aplicación de gestión académica, este enfoque conduce al antipatrón de \say{controladores obesos} (\textit{fat controllers}), donde un solo método debe coordinar la autenticación del usuario, la comprobación de vigencias, la validación de cupos con bloqueos concurrentes, el cálculo de importes y el registro de bitácoras de auditoría. La sobrecarga resultante degrada la legibilidad del código, dificulta las pruebas unitarias y genera duplicidad de lógica cuando una misma operación debe invocarse desde diferentes puntos finales HTTP o comandos de consola.
+El controlador interpreta la solicitud HTTP y delega la operación que modifica varios registros. En la inscripción gratuita, esta separación permite reutilizar las reglas de cupo y de requisitos en el servicio de inscripción. Las vistas Blade presentan los datos que entrega el controlador. El servidor vuelve a validar las condiciones aunque la vista haya mostrado un lugar disponible.
 
-Para solucionar este desafío, Aula Verde distribuye las responsabilidades en capas claramente delimitadas:
-\begin{enumerate}
-    \item \textbf{Capa de Enrutamiento y Middleware:} Filtra las peticiones entrantes en función de la sesión activa, el estado de la cuenta (\texttt{cuenta.activa}), el rol institucional (\texttt{rol}) y los permisos específicos requeridos (\texttt{permiso}), aislando el contexto de la institución.
-    \item \textbf{Capa de Controladores:} Recibe la solicitud HTTP validada, interpreta la intención del usuario y delega inmediatamente la ejecución de la regla de negocio a la clase de servicio correspondiente. Su función se limita a coordinar la llamada y retornar una redirección o una vista con datos.
-    \item \textbf{Capa de Servicios de Dominio:} Encapsula íntegramente las transacciones, la orquestación de modelos, el cálculo aritmético exacto, la gestión de bloqueos de concurrencia y el registro de eventos en la bitácora de auditoría.
-    \item \textbf{Capa de Modelos Eloquent (ORM):} Define las estructuras de las entidades, las relaciones objeto-relacionales, los modificadores de atributos y las restricciones de consulta.
-    \item \textbf{Capa de Persistencia:} Gestiona el almacenamiento relacional físico en tablas InnoDB de MariaDB con soporte ACID.
-    \item \textbf{Capa de Vistas Blade:} Renderiza las interfaces semánticas reutilizables consumiendo los datos proporcionados por los controladores.
-\end{enumerate}
+El enrutamiento selecciona los filtros aplicables a cada solicitud. Los modelos Eloquent representan las relaciones de la oferta y del expediente. La transacción delimita qué cambios se confirman juntos en la base de datos.
 
 \subsection{Relación e interacción entre componentes}
 \label{sec:interaccion_componentes}
 
-El flujo operativo integral de una solicitud típica dentro del sistema —como el proceso de confirmación de una inscripción con reserva de cupo— se ilustra conceptualmente en el esquema de la figura \ref{fig:arquitectura_flujo}.
+La figura~\ref{fig:arquitectura_flujo} sigue la ruta de inscripción gratuita de \texttt{routes/web.php}. El diagrama resume el recorrido satisfactorio. Si el formulario contiene campos no admitidos o falta la confirmación, el controlador interrumpe el trámite. Un error de validación del servicio devuelve al participante al grupo de origen.
 
 \begin{figure}[htbp]
 \centering
 \setstretch{1}
-\fontsize{10.95}{11.3}\selectfont
-\begin{minipage}{0.94\linewidth}
-\begin{verbatim}
-+-------------------------------------------------------------------------+
-|                        Navegador Web / Cliente                          |
-+-------------------------------------------------------------------------+
-                                    |  Petición HTTP (POST /inscripciones)
-                                    v
-+-------------------------------------------------------------------------+
-|                     Tubería de Middleware (Pipeline)                    |
-|  - Sesión activa / CSRF                                                 |
-|  - CuentaActivaMiddleware (users.estado_cuenta = 'activa')              |
-|  - RolMiddleware (roles.clave in ['participante'])                      |
-|  - Aislamiento institucional (institucion_id contextual)                |
-+-------------------------------------------------------------------------+
-                                    |
-                                    v
-+-------------------------------------------------------------------------+
-|                    Controlador (InscripcionController)                  |
-|  - Validación de entrada (Form Request)                                 |
-|  - Invocación de servicio: $inscripcionService->inscribir(...)          |
-+-------------------------------------------------------------------------+
-                                    |
-                                    v
-+-------------------------------------------------------------------------+
-|                  Capa de Servicios (InscripcionService)                 |
-|  - AutorizacionInstitucional: verifica actor e institución activa       |
-|  - DB::transaction(..., 3): inicio de transacción con reintentos        |
-|  - Comprobación de estado del curso/edición/grupo                       |
-|  - Verificación de requisitos obligatorios validados                    |
-|  - Bloqueo pesimista de cupo: $grupo->inscripciones()->lockForUpdate()  |
-|  - Cálculo de precio con Importes::centavos (entero sin flotantes)      |
-|  - Creación de Inscripcion (estado: pendiente_pago, reserva_vence_at)   |
-|  - Registro en bitácora mediante AuditoriaService                       |
-+-------------------------------------------------------------------------+
-                    |                                 |
-                    v                                 v
-+-----------------------------------+ +-----------------------------------+
-|     Modelos Eloquent (ORM)        | |   Auditoría / Servicios Soporte|  |
-|  - Grupo, Inscripcion, Requisito  | |  - AuditoriaService -> Bitacora | |
-|  - Relaciones y restricciones FK  | |  - ReglasOperacion, Importes    | |
-+-----------------------------------+ +-----------------------------------+
-                    \                                 /
-                     v                               v
-+-------------------------------------------------------------------------+
-|           Base de Datos Relacional MariaDB (Motor InnoDB)               |
-|  - Integridad referencial (restrictOnDelete)                            |
-|  - Nivel de aislamiento transaccional y bloqueos de fila                |
-+-------------------------------------------------------------------------+
-                                    |
-                                    v
-+-------------------------------------------------------------------------+
-|                    Capa de Presentación (Vistas Blade)                  |
-|  - Componentes modulares, layouts maestros y respuesta HTTP             |
-+-------------------------------------------------------------------------+
-\end{verbatim}
-\end{minipage}
-\caption{Diagrama de arquitectura por capas y flujo transaccional de Aula Verde.}
+\setlength{\fboxsep}{5pt}
+\newcommand{\pasoflujo}[2]{\fbox{\parbox{0.91\linewidth}{\centering\textbf{#1}\par #2}}\par}
+\newcommand{\siguientepaso}{\(\downarrow\)\par}
+\pasoflujo{Ficha del curso y formulario Blade}
+{\texttt{POST /cursos/\{curso\}/grupos/\{grupo\}/inscripcion}}
+\siguientepaso
+\pasoflujo{Rutas y filtros de Laravel}
+{Sesión web, protección CSRF, cuenta activa, filtro \texttt{verified} condicionado por la configuración y límite de solicitudes.}
+\siguientepaso
+\pasoflujo{\texttt{InscripcionGratuitaController::store}}
+{Valida los identificadores y la confirmación expresa de la solicitud.}
+\siguientepaso
+\pasoflujo{\texttt{InscripcionService::inscribirGratuita}}
+{Comprueba la cuenta, el perfil, la gratuidad y la vinculación institucional del Participante.}
+\siguientepaso
+\pasoflujo{\texttt{InscripcionService::inscribir}}
+{Verifica autorización, apertura, requisitos, duplicados y cupo. Calcula el importe y registra el estado de la inscripción.}
+\siguientepaso
+\pasoflujo{Persistencia y auditoría}
+{Eloquent y MariaDB. Se guarda la inscripción confirmada y se registra la operación en la bitácora dentro de la transacción.}
+\siguientepaso
+\pasoflujo{Respuesta y nueva solicitud}
+{Redirección a \texttt{mis-cursos}. El navegador solicita \texttt{GET /mis-cursos} y recibe la vista de las inscripciones.}
+\caption{Flujo de inscripción gratuita desde la ficha del curso hasta Mis cursos.}
 \label{fig:arquitectura_flujo}
 \end{figure}
+
+El código distingue la operación gratuita de la inscripción con costo. En esta última, el servicio puede dejar una reserva pendiente de pago. Aplicar el mismo estado inicial a ambos recorridos confundiría la disponibilidad de lugares con el derecho de acceso académico.
 
 \subsection{Estructura de clases y componentes reales del repositorio}
 \label{sec:clases_reales}
 
-La arquitectura descrita se encuentra respaldada por archivos y clases efectivamente construidos en el repositorio del proyecto:
+El archivo \texttt{bootstrap/app.php} configura los alias de los filtros. Las rutas públicas del catálogo invocan a \texttt{CatalogoCursosController}. Para consultar las inscripciones y el aula se emplean \texttt{MisCursosController} y \texttt{AulaVirtualController}, respectivamente. La institución y el recurso solicitado se comprueban en el servidor.
 
-\begin{itemize}
-    \item \textbf{\texttt{app/Services/InscripcionService.php}:} Orquesta el registro de inscripciones, control de cupos en tiempo real mediante bloqueos pesimistas, cálculo de precios acordados, fechas límite de reserva y confirmación de inscripciones mediante pagos verificados.
-    \item \textbf{\texttt{app/Services/PagoService.php}:} Gestiona el registro de comprobantes de pago de los participantes, referencias únicas bancarias, validación de montos contra el precio de la edición y transiciones de estado de pago.
-    \item \textbf{\texttt{app/Services/EvaluacionService.php}:} Implementa el asentamiento de calificaciones manuales por parte del instructor asignado, control de puntajes máximos en centavos enteros, validación de fechas de entrega respecto a la inscripción y verificación de número de intentos.
-    \item \textbf{\texttt{app/Services/ConstanciaService.php}:} Provee el diagnóstico analítico de elegibilidad para la obtención de constancias digitales institucionales, evaluando calificaciones de actividades y porcentajes de asistencia antes de cualquier emisión.
-    \item \textbf{\texttt{app/Services/SolicitudRegistroService.php}:} Administra el flujo de recepción y aprobación administrativa de solicitudes de registro, vinculación de participantes y provisión controlada de cuentas.
-    \item \textbf{\texttt{app/Services/Soporte/AutorizacionInstitucional.php}:} Clase especializada que centraliza la comprobación de pertenencia institucional, recargando las entidades directamente desde la base de datos para neutralizar ataques basados en manipulación de atributos o estados cacheados.
-    \item \textbf{\texttt{app/Services/Soporte/AuditoriaService.php}:} Registra eventos críticos en la tabla \texttt{bitacora}, participando de forma atómica en las mismas transacciones de los servicios de negocio.
-    \item \textbf{\texttt{app/Services/Soporte/Importes.php}:} Utilidad aritmética para manipular importes monetarios y calificaciones en enteros de centavos, neutralizando los errores de imprecisión propios de los números de coma flotante (\textit{floating-point}).
-    \item \textbf{\texttt{app/Services/Soporte/ReglasOperacion.php}:} Encapsula los estados válidos de las entidades y las políticas operativas configurables del sistema.
-\end{itemize}
-
-Es importante enfatizar el estado real de integración: las clases de servicio mencionadas se encuentran completamente codificadas y validadas mediante pruebas de integración exhaustivas; sin embargo, su vinculación definitiva con los controladores HTTP finales y formularios web interactivos se encuentra en proceso de integración sistemática.
+El archivo \texttt{routes/gestion.php} reúne el panel, la gestión de usuarios y las operaciones sobre la oferta. En \texttt{routes/contenido.php} se delimitan las acciones sobre módulos y materiales. Los filtros de estas rutas se complementan con las comprobaciones de \texttt{AutorizacionInstitucional}. Las vistas de demostración tienen un archivo de rutas independiente.
 
 \section{Diseño e implementación de la base de datos}
 \label{sec:base_datos}
@@ -357,30 +291,23 @@ Es importante enfatizar el estado real de integración: las clases de servicio m
 \subsection{Identificación de entidades y modelo relacional}
 \label{sec:entidades_modelo}
 
-El modelado conceptual de Aula Verde se estructuró para soportar la totalidad de las operaciones académicas y administrativas de centros de formación virtual. El esquema comprende un total de \textbf{32 entidades de negocio específicas}, a las que se suman las 3 tablas base provistas por el framework Laravel (\texttt{users}, \texttt{cache} y \texttt{jobs}), totalizando \textbf{35 archivos de migración} ordenados cronológicamente.
+En octubre, la revisión \texttt{7ab08f3} contenía 35 migraciones y 32 modelos. La rama de interfaz en \texttt{45833f5} contenía 37 migraciones, 40 tablas declaradas y 32 modelos. En \texttt{c0f0861} se identificaron \textbf{39 archivos de migración} y \textbf{41 nombres distintos de tablas} en llamadas a \texttt{Schema::create}. La diferencia se explica porque una migración puede crear varias tablas o modificar estructuras existentes.
 
-Las 32 entidades de negocio se organizan en los siguientes conglomerados temáticos:
-\begin{enumerate}
-    \item \textbf{Administración y estructura institucional:} \texttt{instituciones}, \texttt{sedes} (metadatos administrativos de infraestructura), \texttt{bitacora} e \texttt{inactivos}.
-    \item \textbf{Cuentas, roles y permisos:} \texttt{roles}, \texttt{permisos}, \texttt{usuario\_rol}, \texttt{rol\_permiso}, \texttt{solicitudes\_registro} y \texttt{documentos\_solicitud}.
-    \item \textbf{Actores educativos:} \texttt{participantes}, \texttt{instructores} y \texttt{grupo\_instructor}.
-    \item \textbf{Oferta formativa y convocatorias:} \texttt{categorias\_curso}, \texttt{cursos}, \texttt{ediciones}, \texttt{grupos} y \texttt{sesiones}.
-    \item \textbf{Requisitos de ingreso:} \texttt{requisitos}, \texttt{curso\_requisito} y \texttt{participante\_requisito}.
-    \item \textbf{Matrícula y control financiero:} \texttt{inscripciones}, \texttt{lista\_espera} y \texttt{pagos}.
-    \item \textbf{Contenido pedagógico y evaluación:} \texttt{modulos\_curso}, \texttt{materiales\_curso}, \texttt{actividades}, \texttt{entregas}, \texttt{evaluaciones}, \texttt{asistencias} y \texttt{constancias}.
-\end{enumerate}
+En \texttt{app/Models} se contaron \textbf{33 clases}: 27 derivadas de \texttt{Model}, cinco de \texttt{Pivot} y la clase \texttt{User}, derivada de \texttt{Authenticatable}. El nuevo modelo \texttt{UsuarioRolGlobal} representa la asignación de alcance global. El conteo incluye asociaciones entre entidades. Las tablas técnicas de caché, sesiones o colas no requieren un modelo de dominio por cada tabla.
+
+El recuento describe el esquema declarado en el código. Excluye la tabla de control de migraciones que administra Laravel. Para determinar cuántas tablas existen físicamente en una instalación concreta se requiere un inventario de esa base y de las migraciones aplicadas. El PR \#56 documenta la verificación de las 39 migraciones en un entorno aislado. Su aplicación en el entorno principal quedó pendiente.
 
 \subsection{Relaciones, cardinalidades e integridad referencial}
 \label{sec:relaciones_cardinalidades}
 
-El diseño relacional satisface rigurosamente los principios de normalización (Tercera Forma Normal, 3FN). En el cuadro \ref{tabla:relaciones_bd} se detallan las principales asociaciones entre entidades del sistema, especificando sus cardinalidades y las políticas de integridad referencial adoptadas.
+El modelo relaciona la institución con los cursos y sus ediciones. Cada grupo pertenece a una edición y la inscripción vincula el grupo con el participante. La tabla~\ref{tabla:relaciones_bd} resume las relaciones y las restricciones observadas en las migraciones.
 
 \begin{table}[htbp]
 \centering
 \caption{Principales relaciones, cardinalidades y restricciones del esquema de datos.}
 \label{tabla:relaciones_bd}
 \small
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{3.0cm}|p{2.6cm}|X|}
+\begin{tabularx}{\textwidth}{|L{3.2cm}|L{3.0cm}|L{2.6cm}|>{\raggedright\arraybackslash}X|}
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Entidad Origen} & \textbf{Entidad Destino} & \textbf{Cardinalidad} & \textbf{Restricción / Tabla Intermedia} \\
@@ -388,6 +315,8 @@ El diseño relacional satisface rigurosamente los principios de normalización (
 \texttt{instituciones} & \texttt{cursos} & $1:N$ & Clave foránea \texttt{institucion\_id} con \texttt{restrictOnDelete}. \\
 \hline
 \texttt{users} & \texttt{roles} & $N:M$ & Tabla intermedia asociativa \texttt{usuario\_rol} con \texttt{institucion\_id}. \\
+\hline
+\texttt{users} & \texttt{roles} & $N:M$ & Asignación global en \texttt{usuario\_rol\_global}, sin institución. \\
 \hline
 \texttt{roles} & \texttt{permisos} & $N:M$ & Tabla intermedia \texttt{rol\_permiso}. \\
 \hline
@@ -409,45 +338,43 @@ El diseño relacional satisface rigurosamente los principios de normalización (
 \hline
 \texttt{cursos} & \texttt{modulos\_curso} & $1:N$ & Clave foránea \texttt{curso\_id} para secuenciación temaria. \\
 \hline
-\texttt{modulos\_curso} & \texttt{actividades} & $1:N$ & Clave foránea \texttt{modulo\_id} con puntajes máximos e intentos. \\
+\texttt{modulos\_curso} & \texttt{actividades} & $1:N$ & El módulo es opcional. La actividad requiere un curso. \\
 \hline
 \texttt{actividades} & \texttt{entregas} & $1:N$ & Clave foránea \texttt{actividad\_id} e \texttt{inscripcion\_id}. \\
 \hline
-\texttt{entregas} & \texttt{evaluaciones} & $1:1$ & Asociación unívoca con calificación y retroalimentación. \\
+\texttt{entregas} & \texttt{evaluaciones} & $1:0..1$ & Clave única sobre la entrega evaluada. \\
 \hline
-\texttt{inscripciones} & \texttt{constancias} & $1:1$ & Asociación unívoca con identificador único de folio digital. \\
+\texttt{inscripciones} & \texttt{constancias} & $1:0..1$ & Inscripción, folio y código de verificación con restricciones de unicidad. \\
 \hline
 \end{tabularx}
 \end{table}
 
-Para salvaguardar la integridad de los datos institucionales, las claves foráneas aplican de manera generalizada la restricción \texttt{restrictOnDelete()} en lugar de eliminaciones en cascada (\texttt{cascadeOnDelete()}). Esto impide que la supresión accidental de una entidad superior (por ejemplo, una edición o un curso) provoque la destrucción silenciosa de registros históricos de alumnos, calificaciones o pagos.
+La clave primaria compuesta de \texttt{grupo\_instructor} identifica cada par de grupo e instructor. En \texttt{usuario\_rol}, la combinación de usuario, rol e institución es única. La restricción sobre participante y grupo evita duplicar la misma inscripción. No equivale a una restricción de unicidad por edición.
+
+Las referencias al grupo y al participante en una inscripción utilizan \texttt{restrictOnDelete}. En cambio, la referencia al usuario que verificó un pago admite \texttt{nullOnDelete}. Por ello, la conservación del historial debe revisarse relación por relación.
 
 \subsection{Evolución del esquema y vigencias de acceso}
 \label{sec:evolucion_esquema}
 
-Un aspecto crucial en el desarrollo del esquema fue el modelado de la temporalidad en los procesos de inscripción. En la migración \texttt{2026\_\allowbreak{}10\_\allowbreak{}26\_\allowbreak{}100023\_\allowbreak{}create\_\allowbreak{}inscripciones\_\allowbreak{}table.\allowbreak{}php}, el equipo incorporó los siguientes atributos temporales:
+La migración de vigencia del 10 de noviembre de 2026 añadió parámetros a las ediciones y campos de seguimiento a las inscripciones. La migración del 7 de diciembre incorporó controles de recuperación de contraseña. Son cambios posteriores a la base inicial de octubre.
+
+El 14 de diciembre se incorporaron dos migraciones. La primera añadió la marca de inicialización global a los roles y creó \texttt{usuario\_rol\_global}. La combinación de usuario y rol es única y la fecha de revocación permite distinguir una asignación vigente de una retirada. La segunda agregó \texttt{version\_acceso} a \texttt{users} para detectar sesiones anteriores a una revocación.
+
 \begin{itemize}
-    \item \texttt{reserva\_vence\_at}: Marca de tiempo (\textit{timestamp}) que delimita el plazo máximo en el que una plaza en estado \texttt{pendiente\_pago} queda reservada para el solicitante. Si el pago no se registra antes de dicho vencimiento, la reserva se considera caducada y no genera derechos sobre el cupo.
-    \item \texttt{fecha\_inscripcion}: Momento exacto en que la inscripción pasa al estado \texttt{confirmada}.
-    \item \texttt{fecha\_cancelacion}: Momento en que la inscripción queda cancelada.
+    \item \textbf{Reserva de cupo.} El campo \texttt{reserva\_vence\_at} indica hasta cuándo se aparta una plaza pendiente de pago. Su vencimiento afecta el cálculo de ocupación.
+    \item \textbf{Acceso académico.} Al activar el acceso, \texttt{VigenciaAccesoService} comprueba que la inscripción esté confirmada y registra \texttt{acceso\_inicia\_at} con la hora del servidor. La política de la edición determina si se calcula \texttt{acceso\_vence\_at} o si el acceso carece de vencimiento. Una nueva activación no reinicia el plazo.
+    \item \textbf{Prórroga.} Cuando existe un vencimiento y la política habilita días adicionales, el servicio permite una prórroga gratuita explícita por única vez. Suma los días a la fecha posterior entre el vencimiento anterior y el momento de aplicación. Registra el nuevo plazo, la fecha de uso y el evento de auditoría.
 \end{itemize}
 
-Respecto a las \textbf{políticas de vigencia de acceso a los cursos y prórrogas configurables} (por ejemplo, el periodo base propuesto de 30 días de acceso para cursos autogestionados), es indispensable precisar técnicamente que:
-\begin{enumerate}
-    \item El campo \texttt{reserva\_vence\_at} existe en el esquema y se encuentra completamente validado para la reserva transaccional de cupos de pago.
-    \item La vigencia de acceso pedagógico al curso y las extensiones voluntarias de plazo constituyen reglas de negocio definidas en la especificación del sistema, pero \textbf{no cuentan todavía con una tabla dedicada de prórrogas en las migraciones actuales del repositorio}. Su persistencia se encuentra planificada como un incremento futuro dentro del esquema relacional.
-\end{enumerate}
+El vencimiento limita el inicio de nuevas acciones sin borrar resultados ni generar cargos automáticos. El plazo de 30 días que aparece en una opción de configuración no es una duración universal. La persistencia de la prórroga se resuelve en la inscripción sin exigir una tabla independiente.
 
-\subsection{Motores de base de datos: MariaDB, SQLite y PostgreSQL}
+\subsection{Motores de datos de operación y prueba}
+
 \label{sec:motores_bd}
 
-El proyecto contempla una diferenciación rigurosa respecto al rol desempeñado por distintos motores de bases de datos a lo largo de su ciclo de vida:
+MariaDB es el gestor relacional aprobado y el servicio de datos definido en la configuración vigente de Docker. SQLite en memoria se utiliza para aislar la suite general de pruebas del entorno de desarrollo. La validación de bloqueos con conexiones independientes exige un motor que reproduzca las condiciones de operación. La sección~\ref{sec:resultados_limites_pruebas} describe los escenarios ejecutados por el equipo en MariaDB.
 
-\begin{itemize}
-    \item \textbf{MariaDB (Motor Oficial Aprobado):} MariaDB, operando con tablas transaccionales InnoDB, constituye el sistema gestor de bases de datos seleccionado, aprobado en los objetivos de la Memoria y destinado al entorno de desarrollo principal y eventual producción. Provee soporte completo para restricciones foráneas, índices relacionales avanzados y bloqueos pesimistas de concurrencia a nivel de fila (\texttt{FOR UPDATE}).
-    \item \textbf{SQLite en memoria (Entorno de Pruebas Automatizadas):} Se utiliza de forma exclusiva dentro del arnés de pruebas automatizadas con PHPUnit (\texttt{DB\_DATABASE=:memory:}). Su propósito es proveer una validación determinista, ultrarrápida y completamente aislada de la lógica de negocio y las migraciones, sin requerir dependencias de red ni alterar bases de datos de desarrollo.
-    \item \textbf{PostgreSQL (Propuesta en Contenedorización):} Durante las fases de exploración de infraestructura reproducible para Docker, surgieron configuraciones preliminares que incorporaban imágenes de PostgreSQL. No obstante, se aclara formalmente que \textbf{la adopción de PostgreSQL constituye únicamente una alternativa técnica preliminar de infraestructura}, sin que se haya modificado el objetivo general del proyecto ni se cuente con evidencia empírica de una migración y validación integral del esquema en dicho motor. MariaDB permanece como la base de datos oficial del proyecto.
-\end{itemize}
+Las referencias anteriores a PostgreSQL pertenecen a la transición de configuraciones documentada en el proyecto. No se identificó como motor operativo en la composición revisada.
 
 \section{Desarrollo del backend}
 \label{sec:desarrollo_backend}
@@ -455,69 +382,44 @@ El proyecto contempla una diferenciación rigurosa respecto al rol desempeñado 
 \subsection{Modelos Eloquent y lógica de relaciones}
 \label{sec:modelos_eloquent}
 
-Los modelos Eloquent representan la capa objeto-relacional del sistema. Cada modelo define rigurosamente sus asociaciones mediante métodos expresivos y tipados estrictos. Por ejemplo, el modelo \texttt{Inscripcion} articula las relaciones clave hacia \texttt{Participante}, \texttt{Grupo}, \texttt{Pago}, \texttt{Entrega}, \texttt{Asistencia} y \texttt{Constancia}, incorporando casts nativos para el manejo determinista de fechas e importes monetarios.
+El modelo \texttt{User} vincula la cuenta con el perfil de participante y con las asignaciones institucionales. La relación de roles usa la tabla intermedia \texttt{usuario\_rol} y filtra las asignaciones retiradas. Los modelos de curso, edición y grupo permiten recorrer la oferta y verificar a qué institución pertenece una solicitud.
 
-Asimismo, los modelos de usuarios y actores educativos (\texttt{User}, \texttt{Participante}, \texttt{Instructor}) incorporan métodos para consultar roles y permisos en el ámbito institucional (\texttt{rolesEnInstitucion()}, \texttt{permisosEnInstitucion()}), impidiendo que una consulta acceda accidentalmente a privilegios asignados en otra institución adscrita.
+El modelo \texttt{Inscripcion} relaciona al participante con el grupo. Sus datos de estado, precio acordado y vigencia permiten distinguir una reserva de una inscripción confirmada. La asociación con pagos, entregas y constancias conserva el contexto de cada operación.
 
 \subsection{Implementación de la capa de servicios de negocio}
 \label{sec:servicios_negocio}
 
-Las operaciones transaccionales críticas residen en la capa de servicios, donde se ejecutan dentro de bloques de transacción con manejo de reintentos ante posibles interbloqueos:
+El alta pública utiliza \texttt{RegistroParticipanteService}. En una transacción crea la cuenta activa con el correo pendiente de verificación y guarda el perfil de Participante. El alta no asigna automáticamente una institución. En la inscripción gratuita, el servicio comprueba la vinculación y puede asociar el rol de Participante a la institución del curso. Esta operación no concede privilegios de personal. Si existe una asignación global vigente y falta la vinculación institucional, la inscripción gratuita exige una asignación explícita.
 
-\begin{lstlisting}[language=PHP, caption={Fragmento real de la lógica de inscripción en \texttt{InscripcionService.php}.}, label={lst:inscripcion_service}]
-public function inscribir(User $actor, int $institucionId, int $participanteId, int $grupoId): Inscripcion
-{
-    try {
-        return DB::transaction(function () use ($actor, $institucionId, $participanteId, $grupoId): Inscripcion {
-            $actor = $this->acceso->usuario($actor, $institucionId);
-            $grupo = $this->acceso->grupo($institucionId, $grupoId, true);
-            $participante = $this->acceso->participante($institucionId, $participanteId);
-            $this->acceso->exigirPropietarioOPermiso($actor, $institucionId, $participante, 'inscripciones.gestionar');
-            $this->exigirApertura($grupo);
-            $this->exigirRequisitos($grupo, $participante, $institucionId);
+El servicio \texttt{InscripcionService} solicita a la capa de autorización la carga de la edición y del grupo con bloqueo de actualización. El listado~\ref{lst:inscripcion_service} reproduce dos comprobaciones consecutivas del método \texttt{inscribir}, antes de la búsqueda de duplicados y el control del cupo.
 
-            if ($grupo->inscripciones()->where('participante_id', $participanteId)->lockForUpdate()->first()) {
-                throw ValidationException::withMessages(['inscripcion' => 'Ya existe una inscripcion de este participante al grupo, incluso si fue cancelada.']);
-            }
-            $this->exigirCupo($grupo);
-            $precio = Importes::centavos($grupo->edicion->precio, 'precio');
-            
-            $inscripcion = new Inscripcion;
-            $inscripcion->participante_id = $participanteId;
-            $inscripcion->grupo_id = $grupoId;
-            $inscripcion->precio_acordado = Importes::decimal($precio);
-            if ($precio === 0) {
-                $inscripcion->estado = $this->reglas->estado('inscripcion.confirmada');
-                $inscripcion->fecha_inscripcion = now();
-            } else {
-                $inscripcion->estado = $this->reglas->estado('inscripcion.pendiente_pago');
-                $inscripcion->reserva_vence_at = now()->addMinutes($this->reglas->minutosDeReserva());
-            }
-            $inscripcion->save();
-            $this->auditoria->registrar($actor, $institucionId, 'inscripciones.crear', $inscripcion, ['estado' => $inscripcion->estado]);
-
-            return $inscripcion;
-        }, 3);
-    } catch (UniqueConstraintViolationException) {
-        throw ValidationException::withMessages(['inscripcion' => 'La inscripcion ya fue registrada por otra operacion.']);
-    }
-}
+\begin{lstlisting}[language=PHP,caption={Validaciones de apertura y requisitos en InscripcionService.},label={lst:inscripcion_service}]
+$this->exigirApertura($grupo);
+$this->exigirRequisitos($grupo, $participante, $institucionId);
 \end{lstlisting}
 
-En el código del listado \ref{lst:inscripcion_service} se aprecian las siguientes decisiones de ingeniería de software:
-\begin{enumerate}
-    \item \textbf{Aislamiento y autorización en el servidor:} Se invoca \texttt{Autorizacion\allowbreak{}Institucional} para recargar al actor y verificar que posea permisos dentro de la institución específica antes de realizar cualquier consulta de negocio.
-    \item \textbf{Protección contra carreras de cupo:} Se ejecuta una lectura bloqueante (\texttt{lockForUpdate()}) al comprobar si ya existía una inscripción previa y al verificar la disponibilidad de plazas mediante el método privado \texttt{exigirCupo()}.
-    \item \textbf{Cálculo aritmético seguro:} El precio de la edición se procesa mediante \texttt{Importes::centavos()}, transformando el valor monetario a enteros para prevenir discrepancias por redondeo de coma flotante.
-    \item \textbf{Trazabilidad obligatoria:} Toda alta de inscripción dispara inmediatamente el registro en la bitácora mediante \texttt{AuditoriaService}, garantizando que si el registro de auditoría falla, la transacción completa se revierta (\textit{rollback}).
-\end{enumerate}
+La consulta de requisitos comprueba las validaciones registradas para el participante. En los cursos básicos se admite que no existan requisitos obligatorios. Para cursos avanzados, el diseño aprobado contempla la acreditación previa dentro de Aula Verde y, cuando el responsable autorizado lo habilite, un examen diagnóstico con cantidad de preguntas, intentos, tiempo límite y calificación mínima configurables. Aprobar el diagnóstico satisface el prerrequisito sin acreditar el curso anterior. La consulta actual de validaciones no demuestra la resolución automática de estas dos vías.
+
+El cálculo del cupo excluye las cancelaciones y las reservas de pago vencidas. Una reserva pendiente sin fecha de vencimiento sigue ocupando un lugar. El servicio comprueba el cupo dentro de la transacción, convierte los importes a centavos y conserva el precio acordado. Si el importe requiere pago, la reserva queda pendiente. El método \texttt{verificarManual} de \texttt{PagoService} exige el permiso \texttt{pagos.verificar} y registra evidencia de revisión. La confirmación posterior vuelve a comprobar requisitos, disponibilidad y pagos verificados.
+
+Antes de registrar una cancelación y su motivo se comprueba si existen pagos revisados, entregas, asistencias o una constancia. Cualquiera de estos antecedentes impide cancelar. El registro de una lista de espera en el esquema no acredita que se produzcan ofertas automáticas de lugares liberados.
+
+Para la administración de cuentas, el servicio \texttt{AdministracionUsuariosService} comprueba la institución, el rol y los permisos del actor. Permite crear personal con funciones de Coordinador o Instructor. El controlador de gestión de usuarios ofrece acciones de asignación y revocación de roles, suspensión y reactivación del acceso institucional. Reactivar el acceso no restituye automáticamente un rol revocado. Las operaciones de gestión y los servicios de inscripción utilizan registros de auditoría para relacionar al actor con la acción y el recurso.
+
+En el ámbito global, \texttt{AdministracionGlobalService} coordina las altas y modificaciones de instituciones y cuentas, la designación de administradores y los cambios de roles de terceros. La asignación de un rol concede los permisos que ya tiene asociados en \texttt{rol\_permiso}. El servicio registra la operación y su contexto de auditoría dentro de la transacción.
+
+El proyecto incorpora un comando interactivo de Artisan para crear el primer Superusuario. Una marca de inicialización impide reutilizar este procedimiento como vía de recuperación. El PR \#56 deja pendientes la creación y verificación de la primera cuenta real y la definición del procedimiento para recuperar el acceso global.
 
 \subsection{Subsistema de evaluación académica y seguimiento}
 \label{sec:backend_evaluaciones}
 
-El backend de evaluaciones se encuentra gobernado por la clase \texttt{EvaluacionService.php}. El servicio recibe una entrega realizada por un participante, valida que la inscripción se encuentre en estado confirmada, corrobora que el instructor que califica esté formalmente asignado al grupo mediante \texttt{exigirGrupoInstructor()}, y comprueba que la calificación no exceda el puntaje máximo configurado para la actividad en la base de datos.
+El método \texttt{registrar} de \texttt{EvaluacionService} comprueba la entrega, el ámbito de actuación del Instructor, el número de intento y el puntaje máximo. Registra la calificación manual y la retroalimentación. El desglose identifica aspectos pendientes para el cálculo final, entre ellos la selección de intentos, las ponderaciones y el redondeo.
 
-En concordancia con los principios pedagógicos de aprendizaje para el dominio, el servicio valida que el número de intento de la entrega sea consistente (\texttt{\$entrega->numero\_intento <= \$actividad->intentos\_maximos}), sentando la base para la ejecución de los ciclos de reforzamiento académico.
+La clase \texttt{PoliticaEvaluacion} separa la práctica formativa, con intentos ilimitados, de la evaluación final, con intentos por ciclo y duración configurables. Al agotarse los intentos sin aprobación, la política identifica el reforzamiento pendiente. Para abrir otro ciclo comprueba que las actividades obligatorias se completaron después del cierre anterior. Los módulos acreditados deben conservarse.
+
+Estas reglas se calculan sin persistencia propia. La valoración manual de entregas sigue comprobando el máximo de intentos de cada actividad. Falta demostrar la integración completa de la práctica ilimitada, la calificación mínima, el reforzamiento y la conservación del avance en un recorrido de evaluación de principio a fin.
+
+El servicio \texttt{ConstanciaService} permite recuperar una constancia existente. Su método \texttt{comprobarElegibilidad} revisa la inscripción, las evaluaciones y las asistencias, pero devuelve \texttt{elegible = false} en todos los casos. Informa los criterios pendientes de finalización y asistencia. Aunque el esquema exige un folio y un código de verificación únicos, quedan por completar la decisión de elegibilidad, la emisión del PDF y la validación pública de la constancia interna.
 
 \section{Desarrollo del frontend}
 \label{sec:desarrollo_frontend}
@@ -525,14 +427,14 @@ En concordancia con los principios pedagógicos de aprendizaje para el dominio, 
 \subsection{Identidad visual y principios de diseño}
 \label{sec:identidad_visual}
 
-El diseño de la interfaz de usuario de Aula Verde se concibió bajo una estética sobria, moderna y orientada a la accesibilidad. Se adoptó una paleta cromática basada en cinco tonos de verde institucionales complementados con fondos neutros de alto contraste, tal como se especifica en el cuadro \ref{tabla:paleta_colores}.
+La tabla~\ref{tabla:paleta_colores} conserva los cinco tonos base de la identidad visual. Las hojas de estilo utilizan variables para compartir colores entre controles, encabezados y superficies. La función de cada tono puede variar según el tema.
 
 \begin{table}[htbp]
 \centering
 \caption{Paleta cromática institucional de Aula Verde.}
 \label{tabla:paleta_colores}
 \small
-\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.2cm}|p{2.8cm}|X|}
+\begin{tabularx}{\textwidth}{|L{3.2cm}|L{2.2cm}|L{2.8cm}|>{\raggedright\arraybackslash}X|}
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Nombre del Token} & \textbf{Código HEX} & \textbf{Muestra Visual} & \textbf{Aplicación en la Interfaz} \\
@@ -550,30 +452,25 @@ El diseño de la interfaz de usuario de Aula Verde se concibió bajo una estéti
 \end{tabularx}
 \end{table}
 
-En el ámbito tipográfico, se seleccionó la fuente \textbf{Manrope} como familia tipográfica principal para el cuerpo de texto, formularios, botones y paneles de control debido a su legibilidad en pantallas digitales, complementada selectivamente con \textbf{Noto Serif} para titulares de jerarquía superior en el sitio público.
-
-Asimismo, se estableció una restricción estricta de diseño: \textbf{se prohíbe el uso de emojis en código, textos de interfaz o comentarios}. En su lugar, el sistema emplea exclusivamente iconos vectoriales limpios en formato SVG mediante el componente Blade reutilizable \texttt{<x-icon>}. Adicionalmente, la interfaz incorpora soporte para modo claro y modo oscuro (\textit{dark mode}), integrando un control de alternancia visible directamente en la barra de navegación pública y privada.
+La interfaz utiliza Manrope en las reglas tipográficas del portal y componentes de iconografía vectorial. Los estilos de foco visible facilitan localizar el control activo al navegar con teclado. Las reglas de presentación adaptan los componentes a distintos anchos y contemplan temas claro y oscuro. Las comprobaciones disponibles se limitan a las pantallas y tamaños señalados en la sección~\ref{sec:resultados_limites_pruebas}.
 
 \subsection{Estructura de vistas Blade y componentes modulares}
 \label{sec:vistas_blade}
 
-El frontend se organiza siguiendo el principio de no duplicación de código mediante componentes y plantillas maestras reutilizables en la carpeta \texttt{resources/views/}:
+Las vistas Blade se organizan en plantillas de página, componentes y fragmentos de navegación. Los componentes reutilizables muestran cursos, precios, fechas y avisos. Los formularios de acceso comparten estilos y mensajes de validación, mientras que el portal institucional dispone de vistas para el panel, la gestión de contenidos y el historial de usuarios.
 
-\begin{itemize}
-    \item \textbf{Plantillas maestras (\texttt{layouts/}):} \texttt{app-base.blade.php} provee la estructura HTML5 básica con metadatos de accesibilidad; \texttt{sitio-publico.blade.php} gobierna la presentación de la página principal; \texttt{portal-estudiante.blade.php} define el entorno de navegación del participante; y \texttt{portal-privado.blade.php} centraliza la interfaz de gestión administrativa compartida por los cuatro roles operativos (Administrador, Coordinador, Recepción, Instructor), adaptando las opciones visibles según los permisos efectivos del usuario.
-    \item \textbf{Secciones parciales (\texttt{partials/\allowbreak{}}):} \texttt{navegacion-\allowbreak{}publica.\allowbreak{}blade.\allowbreak{}php}, \texttt{navegacion-\allowbreak{}privada.\allowbreak{}blade.\allowbreak{}php} y \texttt{pie-\allowbreak{}publico.\allowbreak{}blade.\allowbreak{}php}.
-    \item \textbf{Componentes reutilizables (\texttt{components/}):} \texttt{icon.blade.php} para la inserción de gráficos SVG paramétricos, \texttt{beneficio.blade.php} para destacar características de los cursos y \texttt{catalogo-pendiente.blade.php} para indicar estados transitorios de oferta curricular.
-\end{itemize}
+El catálogo utiliza las acciones de consulta y detalle de \texttt{CatalogoCursosController}. La ficha presenta la oferta por grupo y permite confirmar una inscripción gratuita. Las vistas de Mis cursos y del aula recuperan el contexto de la inscripción seleccionada.
 
 \subsection{Estado de las interfaces de usuario}
 \label{sec:estado_interfaces}
 
-Es necesario distinguir con precisión el grado de madurez de las distintas vistas del sistema:
-\begin{enumerate}
-    \item \textbf{Landing page pública (\texttt{publico/inicio.blade.php}):} Completamente desarrollada, funcional y responsiva. Presenta la oferta de formación 100\,\% virtual, las dos modalidades de aprendizaje (autogestionada y acompañada por instructor), los beneficios pedagógicos y el flujo paso a paso de acceso.
-    \item \textbf{Prototipos de portales privados (\texttt{tesis/estudiante/} y \texttt{tesis/privado/}):} Creados como prototipos Blade enlazados a través de las rutas demo \texttt{\_demo-tesis/}. Permiten verificar la coherencia visual, el contraste y la estructura modular de los paneles.
-    \item \textbf{Formularios interactivos finales de autenticación y carga de evidencias:} Definidos en diseño y especificación, encontrándose en proceso de vinculación interactiva con las rutas productivas del backend.
-\end{enumerate}
+\begin{itemize}
+    \item \textbf{Sitio público.} Hay rutas y vistas para el inicio, la privacidad, el catálogo, las fichas de cursos y la consulta de condiciones de acceso.
+    \item \textbf{Cuenta y aprendizaje.} Se identificaron formularios de registro, inicio de sesión, verificación y recuperación de contraseña, además de la cuenta, Mis cursos, el aula y la confirmación de cancelaciones.
+    \item \textbf{Gestión institucional.} Existen vistas para seleccionar institución, consultar paneles, gestionar usuarios y oferta, organizar módulos y materiales y revisar inscripciones de grupo.
+    \item \textbf{Administración global.} Desde Mi cuenta, el Superusuario puede abrir el panel de indicadores, consultar el directorio de cuentas, buscar y filtrar registros, gestionar instituciones y revisar la bitácora. Las vistas Blade incluyen paginación y formularios de confirmación. El alta web de personal se limita a los entornos local y de pruebas con recuperación configurada. Para producción falta completar el flujo de invitación.
+    \item \textbf{Demostraciones y límites.} Las pantallas agrupadas bajo \texttt{\_demo-tesis} permanecen separadas de los flujos anteriores. No se acreditaron recorridos completos de diagnóstico, exámenes finales y expedición de constancias.
+\end{itemize}
 
 \section{Implementación de mecanismos de seguridad}
 \label{sec:seguridad}
@@ -581,46 +478,43 @@ Es necesario distinguir con precisión el grado de madurez de las distintas vist
 \subsection{Autenticación y ciclo de vida de credenciales}
 \label{sec:seguridad_autenticacion}
 
-La seguridad de las cuentas de usuario se fundamenta en las recomendaciones internacionales de OWASP \cite{owasp2026password}. Las contraseñas se almacenan mediante el algoritmo adaptativo \textbf{Bcrypt}, el cual genera una sal aleatoria individual y aplica factores de trabajo computacionalmente costosos que neutralizan ataques por fuerza bruta y diccionarios precalculados.
+El controlador de sesión recibe las credenciales validadas y regenera la sesión al iniciar el acceso. Al cerrarlo invalida la sesión y regenera el token CSRF. El estado activo de la cuenta y la verificación del correo se evalúan por separado. En la recuperación de contraseña, el servicio utiliza un token específico, actualiza el resumen de la contraseña y revoca el acceso anterior. El almacenamiento de credenciales requiere funciones de derivación adecuadas \cite{owasp2026password}.
 
-El ciclo de vida de la cuenta se encuentra gobernado por el atributo \texttt{users.\allowbreak{}estado\_\allowbreak{}cuenta}, cuyos valores permitidos son \texttt{pendiente}, \texttt{activa} e \texttt{inactiva}. Para acceder a cualquier recurso protegido, el usuario debe poseer su cuenta en estado \texttt{activa}, condición que se comprueba en el middleware de seguridad del servidor.
+\paragraph{Requisito aprobado.}
+La verificación del correo electrónico es obligatoria para todas las cuentas creadas mediante registro público antes de utilizar las operaciones que exigen correo verificado. El enlace comprueba el acceso al buzón y no sustituye la autenticación ni la autorización sobre cada recurso.
+
+\paragraph{Implementación observada.}
+El modelo \texttt{User} implementa \texttt{MustVerifyEmail}. El alta deja el campo \texttt{email\_verified\_at} sin fecha. Con el mecanismo habilitado, Laravel envía un enlace firmado con vigencia de 60 minutos. La ruta de confirmación comprueba la firma y el controlador procesa la solicitud para registrar la fecha de verificación. La confirmación y el reenvío están sujetos a un límite de tres solicitudes por minuto por usuario. Las pruebas definidas comprueban enlaces vencidos, alterados o ajenos y la repetición de una confirmación ya registrada.
+
+\paragraph{Diferencia pendiente.}
+El alias \texttt{verified} se aplica a la inscripción gratuita, Mis cursos, el aula y las cancelaciones del participante. Sin embargo, \texttt{config/auth.php} admite deshabilitar el control mediante \texttt{EMAIL\_VERIFICATION\_ENABLED}. Su valor predeterminado y el ejemplo de producción son \texttt{false}. El acceso a Mi cuenta requiere autenticación y cuenta activa. Los grupos de gestión institucional revisados tampoco incluyen de forma general el filtro de correo. Falta armonizar la configuración, delimitar las rutas sujetas a confirmación y actualizar las pruebas que permiten omitirla. El ejemplo de producción no demuestra la configuración de un servidor en servicio. El panel global exige sesión, cuenta activa y autorización global. Esos controles no sustituyen la aplicación de la política de correo a las cuentas de origen público.
 
 \subsection{Middleware de autorización y contexto institucional}
 \label{sec:middleware_seguridad}
 
-El control de acceso descansa en una serie de clases de middleware registradas formalmente en el archivo \texttt{bootstrap/app.php}:
-\begin{itemize}
-    \item \texttt{cuenta.activa} (\texttt{CuentaActivaMiddleware}): Verifica que el usuario se encuentre autenticado y que su cuenta no esté suspendida ni eliminada lógicamente (\texttt{SoftDeletes}).
-    \item \texttt{rol} (\texttt{RolMiddleware}): Comprueba que el usuario posea al menos uno de los roles institucionales requeridos para la ruta solicitada.
-    \item \texttt{permiso} (\texttt{PermisoMiddleware}): Evalúa privilegios atómicos específicos concedidos a través de la tabla intermedia \texttt{rol\_permiso}.
-    \item Middleware por perfil: \texttt{administrador}, \texttt{coordinador}, \texttt{recepcion}, \texttt{instructor} y \texttt{participante}.
-\end{itemize}
+Para comprobar que la cuenta está activa, el filtro \texttt{CuentaActivaMiddleware} invoca el método \texttt{usuarioActivo} de su clase base. Para las solicitudes que requieren confirmación, el listado~\ref{lst:cuenta_activa_mw} reproduce la decisión del método \texttt{handle} de \texttt{VerificarCorreoSiHabilitado}. El primer retorno delega la verificación en Laravel. Con la opción desactivada, la petición continúa sin esa comprobación.
 
-En el listado \ref{lst:cuenta_activa_mw} se presenta la implementación del filtrado de acceso en la clase base abstracta de middleware.
-
-\begin{lstlisting}[language=PHP, caption={Filtrado de sesión y estado de cuenta en \texttt{AccesoMiddleware.php}.}, label={lst:cuenta_activa_mw}]
-protected function usuarioActivo(Request $request): User
-{
-    $usuario = $request->user();
-
-    if (! $usuario instanceof User || ! $usuario->exists || $usuario->trashed()) {
-        throw new HttpException(401, 'Debes iniciar sesion para acceder.');
-    }
-
-    if ($usuario->estado_cuenta !== 'activa') {
-        throw new HttpException(403, 'Tu cuenta no esta activa.');
-    }
-
-    return $usuario;
+\begin{lstlisting}[language=PHP,caption={Filtro condicional de correo en el código revisado.},label={lst:cuenta_activa_mw}]
+if (config('auth.verification.enabled')) {
+    return app(EnsureEmailIsVerified::class)->handle($request, $next, $redirectToRoute);
 }
+
+return $next($request);
 \end{lstlisting}
 
-Un principio cardinal de seguridad aplicado en Aula Verde es que \textbf{ocultar elementos gráficos en las vistas Blade no constituye una medida de autorización válida}. Si un participante manipula el DOM o emite peticiones HTTP artesanales hacia un punto final administrativo, el servidor intercepta la petición en el middleware y en la capa de servicios mediante \texttt{AutorizacionInstitucional}, retornando códigos de error HTTP 401 (No autenticado) o HTTP 403 (No autorizado).
+Los filtros de rol y permiso complementan el control de sesión. Para gestionar contenidos, por ejemplo, se exige un perfil de Administrador o Coordinador y el permiso \texttt{cursos.gestionar}. En los servicios, las consultas verifican la institución del recurso, la titularidad o el permiso de gestión y, cuando corresponde, la asignación docente.
+
+\paragraph{Operaciones del Superusuario.}
+Las rutas de \texttt{/administracion-global} comprueban la capacidad de acceso al panel. Para modificar datos se exige confirmación y una reautenticación con antigüedad inferior a cinco minutos, vinculada al usuario y a su versión de acceso. La confirmación de identidad regenera la sesión. Las operaciones sobre privilegios impiden que el responsable modifique sus propios privilegios o desactive su cuenta. Dentro de la transacción se bloquean y comprueban las asignaciones para conservar al menos un Superusuario activo.
+
+Al revocar el acceso, el servicio \texttt{RevocacionAcceso} incrementa la versión de la cuenta, renueva el token de sesión persistente y, cuando las sesiones se almacenan en la base de datos, elimina las correspondientes al usuario. El filtro de solicitudes web compara la versión de acceso con la vigente. De esta forma, reactivar una cuenta no restablece sus sesiones anteriores. Los cambios de privilegios globales también invalidan los tokens de recuperación. Para producción se requiere comprobar la conexión compartida de usuarios y sesiones, HTTPS, las cookies seguras y el servicio definitivo de correo.
 
 \subsection{Protección CSRF y validación de entradas}
 \label{sec:csrf_validacion}
 
-El sistema implementa de forma nativa la protección contra la falsificación de peticiones en sitios cruzados (CSRF) mediante tokens criptográficos verificados en cada solicitud POST, PUT o DELETE. Asimismo, todos los datos entrantes se validan estrictamente mediante reglas de tipado, rango, existencia de claves foráneas y expresiones regulares en la capa de servicios (\texttt{Validator::make()}), asegurando que ningún dato malformado alcance la persistencia.
+Los formularios web incorporan protección CSRF y el servidor valida las entradas. En la inscripción gratuita se admite la confirmación junto con el token del formulario y se rechazan campos adicionales. Los límites de solicitudes se aplican a operaciones como el registro, el inicio de sesión y el reenvío de correo. La recuperación de contraseña incorpora controles de frecuencia propios.
+
+El servicio \texttt{AuditoriaService} registra el contexto de operaciones como altas, cancelaciones y revisiones de pago. Las vistas de error incluyen los estados HTTP 403, 404, 405, 419, 422, 429 y 500. El tratamiento de respuestas JSON cuenta con pruebas diferenciadas de las páginas HTML. Estos controles deben evaluarse por operación y tipo de respuesta.
 
 \section{Pruebas y validación durante el desarrollo}
 \label{sec:pruebas_validacion}
@@ -628,60 +522,62 @@ El sistema implementa de forma nativa la protección contra la falsificación de
 \subsection{Estrategia de pruebas con PHPUnit y entorno aislado}
 \label{sec:estrategia_pruebas}
 
-El aseguramiento de la calidad del software durante el desarrollo se sustentó en la construcción sistemática de una suite de pruebas automatizadas ejecutadas mediante el framework \textbf{PHPUnit 12.5}. La suite se concibió para verificar rigurosamente el cumplimiento de las reglas de negocio, los límites aritméticos, los flujos de autorización y las transiciones de estado de las entidades.
+La suite general utiliza PHPUnit 12 y las migraciones de Laravel sobre SQLite en memoria. El archivo \texttt{phpunit.xml} y las comprobaciones del entorno de prueba buscan impedir el uso accidental de datos de desarrollo. Las pruebas unitarias aíslan reglas de cálculo y políticas. Las de integración comprueban servicios y persistencia. Las funcionales recorren solicitudes HTTP y comprueban respuestas, permisos y efectos en los registros.
 
-Para garantizar que la ejecución de pruebas fuera determinista, reproducible y no contaminara los datos de desarrollo ni dependiera de conexiones de red volátiles, el archivo \texttt{phpunit.xml} fuerza un \textbf{entorno de pruebas completamente aislado}:
-\begin{itemize}
-    \item \texttt{APP\_ENV=testing}
-    \item \texttt{DB\_CONNECTION=sqlite}
-    \item \texttt{DB\_DATABASE=:memory:}
-\end{itemize}
+El inventario de pruebas de \texttt{c0f0861} contiene 48 archivos cuyo nombre termina en \texttt{Test.php}. Un archivo puede definir varios métodos y conjuntos de datos. Por ello, el inventario no determina el número de pruebas ejecutadas ni las aserciones realizadas.
 
-La clase base \texttt{Tests\textbackslash TestCase} verifica activamente que estas variables coincidan exactamente antes de permitir la ejecución del trait \texttt{RefreshDatabase}, eliminando de la configuración en memoria cualquier conexión externa residual hacia MariaDB o MySQL. En cada ejecución, la base de datos en memoria se crea, migra mediante las 35 migraciones reales del proyecto, ejecuta los casos de prueba y se destruye al concluir, garantizando total inocuidad sobre el sistema.
-
+\newpage
 \subsection{Cobertura funcional de la suite de pruebas}
 \label{sec:cobertura_pruebas}
 
-La suite de pruebas comprende pruebas unitarias y de integración que abarcan la totalidad de los servicios y componentes críticos. En el cuadro \ref{tabla:cobertura_pruebas} se sintetiza la distribución de las pruebas construidas.
+La tabla~\ref{tabla:cobertura_pruebas} agrupa clases de prueba existentes por proceso. Los nombres corresponden a archivos de \texttt{tests} sin la extensión PHP. La selección muestra qué se intenta comprobar, sin atribuir a cada clase un resultado de ejecución.
 
 \begingroup
 \setstretch{1}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{|L{4.45cm}|L{2.35cm}|L{8.9cm}|}
-\caption{Distribución y casos de verificación de la suite de pruebas automatizadas.}\label{tabla:cobertura_pruebas}\\
+\begin{longtable}{|L{3.15cm}|L{6.6cm}|L{5.95cm}|}
+\caption{Pruebas definidas por proceso y alcance de comprobación.}\label{tabla:cobertura_pruebas}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Archivo de Prueba} & \textbf{Tipo} & \textbf{Casos de Verificación Principales} \\
+\textbf{Proceso} & \textbf{Clases de prueba seleccionadas} & \textbf{Comprobaciones definidas} \\
 \hline
 \endfirsthead
 \multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Archivo de Prueba} & \textbf{Tipo} & \textbf{Casos de Verificación Principales} \\
+\textbf{Proceso} & \textbf{Clases de prueba seleccionadas} & \textbf{Comprobaciones definidas} \\
 \hline
 \endhead
-\texttt{Solicitud\allowbreak{}Registro\allowbreak{}Service\allowbreak{}Test} & Integración & Solicitud pública sin privilegios, validación de correo, duplicados en misma institución, aprobación autorizada e idempotente, y reversión transaccional (\textit{rollback}) ante fallo de auditoría. \\
+Entorno & TestingEnvironmentTest & Aislamiento de SQLite en memoria y configuración de prueba. \\
 \hline
-\texttt{Inscripcion\allowbreak{}Service\allowbreak{}Test} & Integración & Inscripciones gratuitas y de costo, cálculo de precio real, rechazo de duplicados, control de último cupo, vencimiento de reservas temporales y validación de requisitos obligatorios. \\
+Alta y acceso & RegistroPublicoTest, RegistroSinVerificacionTest, AutenticacionTest & Registro, firma y vigencia del enlace, acceso con el filtro desactivado y sesión. \\
 \hline
-\texttt{Pago\allowbreak{}Service\allowbreak{}Test} & Integración & Registro de comprobantes pendientes, unicidad de referencias bancarias, precisión de montos, verificación por personal autorizado y rechazo de pagos extemporáneos. \\
+Recuperación & RecuperacionContrasenaTest, InfraestructuraCorreoTest & Recuperación de credenciales y condiciones del servicio de correo. \\
 \hline
-\texttt{Evaluacion\allowbreak{}Service\allowbreak{}Test} & Integración & Evaluación manual por instructor asignado, validación de puntaje máximo dentro de \texttt{DECIMAL(8,2)}, idempotencia, inmutabilidad tras calificación y privacidad institucional. \\
+Administración & GestionUsuariosHttpTest, AdministracionUsuariosServiceTest & Acciones de cuentas y límites de la gestión institucional. \\
 \hline
-\texttt{Constancia\allowbreak{}Service\allowbreak{}Test} & Integración & Diagnóstico de elegibilidad, detección de evaluaciones pendientes, rechazo de asistencias de otros grupos y comprobación de permisos de emisión. \\
+Gestión global & AdministracionGlobalTest, PanelGlobalTest y pruebas del Superusuario & Acceso al panel, privilegios propios, última cuenta activa, reautenticación y revocación de sesiones. \\
 \hline
-\texttt{Autorizacion\allowbreak{}Institucional\allowbreak{}Test} & Integración & Recarga de cuentas, bloqueo de usuarios inactivos o eliminados, control estricto de roles por institución y ausencia de excepciones arbitrarias. \\
+Permisos & AutorizacionInstitucionalTest, AuditoriaServiceTest & Contexto institucional, permisos y registro de acciones. \\
 \hline
-\texttt{Auditoria\allowbreak{}Service\allowbreak{}Test} & Integración & Registro atómico de eventos, actores reales o anónimos en esquemas públicos y comprobación de reversión de cambios si la bitácora falla. \\
+Oferta & CatalogoCursosTest, GestionOfertaTest, ContenidoCursoTest & Consulta y administración de cursos y contenidos. \\
 \hline
-\texttt{Importes\allowbreak{}Test} & Unitaria & Transformación exacta a centavos enteros, validación de límites numéricos y rechazo estricto de valores de coma flotante (\textit{float}), negativos o cadenas inválidas. \\
+Inscripción & InscripcionServiceTest, InscripcionGratuitaTest & Requisitos, cupos, duplicados y solicitud gratuita. \\
 \hline
-\texttt{Reglas\allowbreak{}Operacion\allowbreak{}Test} & Unitaria & Coherencia de estados del esquema, exclusión de decisiones ausentes, verificación de duraciones y detección de estados duplicados. \\
+Cancelación & CancelacionInscripcionTest, CancelacionInscripcionHttpTest & Transiciones válidas, conservación del historial y respuestas HTTP. \\
 \hline
-\texttt{Inicio\allowbreak{}Publico\allowbreak{}Test} & Funcional & Verificación de la respuesta HTTP 200 en la landing page pública, contenido semántico y presencia de elementos de navegación. \\
+Pago & PagoServiceTest, ImportesTest & Referencias, validación de pagos y precisión monetaria. \\
 \hline
-\texttt{Testing\allowbreak{}Environment\allowbreak{}Test} & Integración & Comprobación del motor SQLite en memoria y verificación de ausencia de conexiones a bases de datos de desarrollo. \\
+Vigencia & VigenciaAccesoServiceTest, VigenciaMigrationTest & Activación, vencimiento, prórroga y persistencia. \\
+\hline
+Evaluación & EvaluacionServiceTest, PoliticasAcademicasTest & Puntajes, intentos y reglas de reforzamiento. \\
+\hline
+Aula y constancias & AulaVirtualTest, ConstanciaServiceTest & Acceso a contenidos y comprobación de elegibilidad. \\
+\hline
+Errores & PaginasErrorTest, RespuestasJsonDeErrorTest & Presentación de errores y respuestas JSON. \\
+\hline
+Infraestructura & DockerInitializationTest, DockerMariaDbCheckTest, ProductionEnvironmentTest & Inicialización y comprobaciones de configuración. \\
 \hline
 \end{longtable}
 \endgroup
@@ -689,37 +585,56 @@ La suite de pruebas comprende pruebas unitarias y de integración que abarcan la
 \subsection{Resultados comprobados y límites de verificación}
 \label{sec:resultados_limites_pruebas}
 
-La ejecución integral de la suite de pruebas construida arrojó un resultado de \textbf{113 pruebas aprobadas y 353 aserciones satisfactorias (0 fallos y 0 errores)}, documentado formalmente en el registro técnico del proyecto (\texttt{tests/README.md}).
+Las cifras proceden de informes del equipo. Los identificadores siguientes corresponden a las revisiones que incorporaron la evidencia documental. No se ejecutaron pruebas del sistema durante la actualización de la memoria.
 
-No obstante, desde la perspectiva del rigor metodológico de la ingeniería de software, es imprescindible señalar las \textbf{limitaciones inherentes a este entorno de validación}:
-\begin{enumerate}
-    \item Las pruebas sobre SQLite en memoria evalúan secuencialmente la lógica de negocio, las validaciones y la coherencia de las migraciones; sin embargo, SQLite no soporta ni procesa cláusulas de bloqueo pesimista \texttt{FOR UPDATE}.
-    \item Por tanto, estos resultados prueban que las reglas de negocio están correctamente programadas, pero \textbf{no demuestran empíricamente el comportamiento de MariaDB bajo concurrencia masiva real, contención de transacciones, bloqueos a nivel de fila ni prevención de interbloqueos (\textit{deadlocks})}.
-    \item La verificación exhaustiva de concurrencia requerirá en fases posteriores una suite específica ejecutada contra una instancia aislada del motor MariaDB.
-\end{enumerate}
+\begin{itemize}
+    \item \textbf{27 de octubre de 2026.} La versión de \texttt{tests/README.md} conservada en \texttt{63b609d} registra 113 pruebas aprobadas y 353 aserciones en SQLite. Incluye dos pruebas de ejemplo preexistentes.
+    \item \textbf{10 de noviembre de 2026.} La auditoría de fase 00, incorporada en \texttt{9e76a0c}, registra 148 pruebas y 543 aserciones.
+    \item \textbf{19 de noviembre de 2026.} La guía de inicialización institucional local, incorporada en \texttt{15a5cd2}, registra una ejecución general con 234 pruebas y 1\,511 aserciones.
+    \item \textbf{21 de noviembre de 2026.} La documentación de Docker en \texttt{24a79c3} registra 149 pruebas y 550 aserciones con SQLite en memoria dentro del contenedor de la aplicación.
+    \item \textbf{10 de diciembre de 2026.} La bitácora \texttt{tests/README.md}, incorporada en la revisión \texttt{0b1bc69} para la incidencia \#39, registra \textbf{495 pruebas y 4\,183 aserciones} satisfactorias en SQLite en memoria.
+    \item \textbf{14 de diciembre de 2026.} La \href{https://github.com/AzaMoras/tesis-sistema-gestor-cursos/pull/56}{solicitud de integración \#56}, incorporada en \texttt{c0f0861}, informa de \textbf{553 pruebas y 4\,901 aserciones aprobadas} en SQLite. La configuración de PHPUnit establece una base en memoria. La fecha corresponde a la integración del informe.
+\end{itemize}
+
+Los informes proceden de distintas ramas y configuraciones. Sus totales no son acumulativos ni permiten deducir por sí solos la evolución de la cobertura.
+
+\paragraph{Concurrencia en MariaDB.}
+SQLite permite examinar solicitudes sucesivas, pero no reproduce el bloqueo de filas de MariaDB. La bitácora de la incidencia \#39 registra dos escenarios satisfactorios con MariaDB 11.8.9 en un contenedor efímero y conexiones independientes. El programa de prueba comprueba el aislamiento \texttt{REPEATABLE READ} antes de coordinar las operaciones.
+
+En el primer escenario se rechazó una cancelación duplicada y solo una de dos solicitudes obtuvo el último lugar liberado. En el segundo, una entrega concurrente impidió la cancelación posterior y se conservaron el historial y la ocupación. Estos resultados se limitan a esas secuencias y no establecen la capacidad máxima del sistema bajo carga.
+
+\paragraph{Interfaz y límites de la evidencia.}
+La misma bitácora documenta una revisión en Chrome sin interfaz gráfica de Mis cursos, la confirmación de cancelación y el detalle del grupo a 390 y 1\,440 píxeles, en temas claro y oscuro. En esas pantallas se registraron controles visibles y ausencia de desbordamiento horizontal.
+
+\paragraph{Validación de la administración global.}
+El PR \#56 informa de pruebas de seguridad y concurrencia en MariaDB 11.8.9 y de la verificación de 39 migraciones en un entorno aislado. También registra compatibilidad con 62 registros existentes, 52 relaciones sin registros huérfanos y conservación de los disparadores de recuperación. Estas cifras describen comprobaciones diferentes del recuento de tablas y de las aserciones de SQLite.
+
+El programa de integración incluye escenarios de inicialización simultánea, baja y revocación concurrentes, y rechazo de una sesión anterior a la reactivación de una cuenta. El informe menciona además 28 capturas de validación visual. Estas evidencias proceden del equipo y no acreditan la actualización del entorno principal ni la creación del primer Superusuario real.
+
+Queda por validar la aplicación uniforme del correo obligatorio y el recorrido completo de diagnósticos, reforzamiento y constancias.
 
 \section{Contenedorización y preparación para el despliegue}
 \label{sec:despliegue_docker}
 
-\subsection{Estrategia de virtualización y arquitectura proyectada}
+\subsection{Contenedorización y distribución de servicios}
+
 \label{sec:estrategia_docker}
 
-Para garantizar la reproducibilidad del entorno de ejecución de Aula Verde e independizar el software de las particularidades del sistema operativo anfitrión, se formuló una estrategia de virtualización ligera basada en contenedores Docker \cite{docker2024overview}. El objetivo consiste en estandarizar las versiones exactas del intérprete PHP, las extensiones compiladas necesarias para Laravel (tales como \texttt{pdo\_mysql}, \texttt{mbstring}, \texttt{openssl}, \texttt{tokenizer}, \texttt{xml} y \texttt{ctype}) y la configuración del servidor web.
+El equipo utiliza PHP y Composer en desarrollo local. Para reproducir el entorno, el \texttt{Dockerfile} instala dependencias, compila recursos y prepara imágenes por etapas \cite{docker2024overview}.
 
-La arquitectura de contenedores prevista comprende tres servicios coordinados mediante Docker Compose:
-\begin{enumerate}
-    \item \textbf{Servidor Web (Nginx):} Contenedor basado en una imagen ligera de Nginx, configurado como proxy inverso para gestionar la terminación de solicitudes HTTP/HTTPS, despachar de forma estandarizada los archivos estáticos (CSS, JavaScript, fuentes tipográficas e imágenes) y delegar el procesamiento dinámico al backend.
-    \item \textbf{Servidor de Aplicación (PHP-FPM):} Contenedor con PHP 8.4 configurado con el gestor de procesos FastCGI (PHP-FPM), encargado de ejecutar el código fuente de Laravel, procesar las peticiones delegadas por Nginx y coordinar las tareas en cola.
-    \item \textbf{Servidor de Base de Datos (MariaDB):} Contenedor dedicado al motor relacional MariaDB, provisto de volúmenes persistentes montados en el sistema anfitrión para asegurar que los datos no se destruyan ante el reinicio o actualización de los contenedores.
-\end{enumerate}
+\begin{itemize}
+    \item \textbf{Aplicación.} PHP 8.4 y PHP-FPM ejecutan Laravel con ajustes en \texttt{docker/php.ini}. El script \texttt{docker/entrypoint.sh} comprueba requisitos y prepara directorios sin migraciones ni cargas de datos automáticas.
+    \item \textbf{Servidor web.} Nginx sirve archivos estáticos y delega las solicitudes PHP mediante FastCGI a \texttt{app:9000} en desarrollo. La configuración de producción contempla TLS.
+    \item \textbf{Datos y correo.} La composición local define MariaDB 11.8.9, volúmenes persistentes y Mailpit para capturar mensajes de desarrollo.
+\end{itemize}
 
 \subsection{Estado real de los artefactos de despliegue}
 \label{sec:estado_despliegue}
 
-En estricto apego a la transparencia académica, se documenta que la estrategia de contenedorización representa un diseño de arquitectura e infraestructura planificado:
-\begin{itemize}
-    \item En la copia actual del repositorio de código, los archivos específicos de despliegue (\texttt{Dockerfile}, \texttt{compose.yaml}, configuraciones personalizadas de Nginx y scripts de entrada \texttt{entrypoint.sh}) se encuentran en fase de especificación y preparación técnica, no habiéndose ejecutado aún en un entorno de producción en la nube.
-    \item El sistema ha sido probado y ejecutado en entornos locales de desarrollo con PHP y Composer, manteniéndose la preparación de contenedores como el entregable final previo a la puesta en marcha institucional.
-\end{itemize}
+El archivo \texttt{compose.yaml} define el entorno local. Existen scripts de inicialización y comprobación de MariaDB. La composición \texttt{compose.test.yaml} utiliza una base de compatibilidad separada de la suite general en SQLite.
 
-Asimismo, en lo relativo a las propuestas preliminares que sugerían el uso de PostgreSQL en entornos de contenedores, se reitera que el motor de base de datos oficial, formalmente aprobado en los objetivos específicos del proyecto y documentado en la arquitectura del sistema, continúa siendo \textbf{MariaDB}. Cualquier migración o compatibilidad multiplataforma futura deberá evaluarse mediante pruebas de regresión antes de considerarse una decisión definitiva.
+La guía de Docker del 21 de noviembre (\texttt{24a79c3}) documenta el arranque local de los tres servicios, una respuesta HTTP 200 del portal y 36 migraciones en PostgreSQL 17. La revisión \texttt{93f4851} del 27 de noviembre incorporó MariaDB. La ejecución anterior corresponde exclusivamente al entorno histórico.
+
+Para la incidencia \#16, \texttt{docs/DOCKER.md} registra tres validaciones estáticas de Compose con Docker Desktop cerrado. La incidencia \#39 documenta la ejecución posterior de MariaDB en un contenedor aislado para probar concurrencia, según la sección~\ref{sec:resultados_limites_pruebas}.
+
+La preparación para producción incluye \texttt{compose.prod.yaml}, variables de ejemplo, Nginx y servicios de correo. Queda por comprobar en destino el arranque conjunto, la persistencia tras reinicio, la restauración, el envío de correo y el acceso por HTTPS. Amazon Web Services (AWS) es una alternativa prevista. No se acreditó una publicación externa de Aula Verde.
