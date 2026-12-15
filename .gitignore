@@ -13,3 +13,10 @@
 *.fls
 *.xdv
 /Proeycto.pdf
+/.miktex/
+/tesis.pdf
+*.synctex(busy)
+*.synctex.gz(busy)
+*.bcf-SAVE-ERROR
+*.bbl-SAVE-ERROR
+*.lol
