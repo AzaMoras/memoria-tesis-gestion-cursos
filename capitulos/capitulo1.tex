@@ -89,15 +89,15 @@ Desarrollar un sistema web de gestión de cursos e inscripciones en línea para 
 \section{Alcance}
 \label{sec:alcance}
 
-El alcance corresponde a la versión publicada de Aula Verde y comprende los siguientes módulos:
+El alcance corresponde a la línea base de la entrega descrita en la sección~\ref{sec:linea_base}, es decir, a la revisión \texttt{d73659d} del repositorio del sistema, y comprende los siguientes módulos:
 
 \begin{itemize}
     \item \textbf{Portal público.} Inicio, catálogo con búsqueda y filtros, ficha de cada curso, información de contacto y horario de atención, y aviso de privacidad.
-    \item \textbf{Cuentas y acceso.} Autorregistro de participantes, inicio y cierre de sesión con límite de intentos, verificación del correo y recuperación de la contraseña mediante códigos temporales enviados por correo, y alta del personal mediante invitaciones de un solo uso. Las cuentas administrativas no se crean mediante el registro público.
+    \item \textbf{Cuentas y acceso.} Autorregistro de participantes, inicio y cierre de sesión con límite de intentos, verificación del correo, activable por configuración, y recuperación de la contraseña mediante códigos temporales enviados por correo, y alta del personal mediante invitaciones de un solo uso. Las cuentas administrativas no se crean mediante el registro público.
     \item \textbf{Roles y permisos.} Superadministrador, Administrador, Coordinador, Instructor y Participante. La autorización combina el rol, el permiso, la institución y la titularidad del registro, y se comprueba en el servidor.
     \item \textbf{Oferta educativa.} Categorías, cursos, ediciones y grupos con estados de publicación, cupo y fechas, y módulos con materiales por enlace.
     \item \textbf{Inscripción.} Inscripción gratuita con control transaccional del cupo, reserva con pago administrativo simulado, requisitos con entrega y revisión de evidencias, lista de espera con oferta de lugares y cancelación con conservación del historial.
-    \item \textbf{Aula y seguimiento.} Acceso a materiales, prácticas formativas sin límite de intentos, actividades evaluables con entrega y calificación, evaluaciones finales por módulo con intentos y tiempo configurables, ciclos de reforzamiento al agotar los intentos, examen diagnóstico para acreditar prerrequisitos, sesiones virtuales con registro de asistencia, avisos internos, vigencia del acceso con prórroga única y constancias internas en PDF.
+    \item \textbf{Aula y seguimiento.} Acceso a materiales, prácticas formativas sin límite de intentos, actividades evaluables con entrega y calificación, evaluaciones finales por módulo con intentos y tiempo configurables, ciclos de reforzamiento al agotar los intentos, sesiones virtuales con registro de asistencia, avisos internos, vigencia del acceso con prórroga única y constancias internas en PDF.
     \item \textbf{Reportes.} Tablero de reportes por institución, exportación a CSV y un endpoint JSON de ocupación que el tablero consulta mediante \texttt{fetch}.
     \item \textbf{Infraestructura.} Contenedores Docker para la aplicación, Nginx y MariaDB con volumen persistente, publicación en un servidor privado virtual con HTTPS, y guía de respaldo y actualización.
 \end{itemize}
@@ -108,8 +108,10 @@ El alcance corresponde a la versión publicada de Aula Verde y comprende los sig
 \begin{itemize}
     \item \textbf{Modalidad.} La formación es exclusivamente virtual. Quedan fuera la administración de aulas físicas, la asistencia presencial y los inventarios o préstamos de equipo.
     \item \textbf{Pagos.} Los pagos son simulados o administrativos. El sistema registra referencias y comprobantes y permite su revisión manual, pero no se conecta con una pasarela de pago ni realiza cobros automáticos.
-    \item \textbf{Funciones configurables.} El pago simulado, la lista de espera y los requisitos documentales se activan mediante opciones de configuración, de modo que cada instalación puede habilitar solo los procesos que utiliza. La instalación pública los mantiene habilitados.
+    \item \textbf{Funciones configurables.} El pago simulado, la lista de espera y los requisitos documentales se activan mediante opciones de configuración, de modo que cada instalación habilita solo los procesos que utiliza. Las tres funciones están implementadas y se validaron con pruebas automatizadas y en la demostración local. En la instalación pública está habilitado el pago simulado y permanecen desactivados la lista de espera y los requisitos documentales, según la comprobación interna del servidor del 19 de diciembre de 2026 (Anexo~\ref{anexo:infraestructura}, E.4).
+    \item \textbf{Prerrequisitos.} Los requisitos de ingreso se acreditan con evidencias revisadas por la institución. La acreditación de prerrequisitos mediante un examen diagnóstico no forma parte de la versión entregada y se registra como trabajo futuro.
     \item \textbf{Constancias.} Las constancias son internas de la institución que imparte el curso y no tienen validez oficial ante autoridades educativas.
     \item \textbf{Identidad.} La verificación del correo confirma el acceso al buzón, pero no acredita la identidad civil. El registro general no solicita INE ni CURP.
     \item \textbf{Datos y capacidad.} El catálogo publicado contiene cursos ficticios para demostración. No se realizaron pruebas de carga ni evaluaciones con usuarios, por lo que la memoria no afirma tiempos de respuesta, capacidad de usuarios simultáneos ni mejoras medidas en la operación de una institución.
+    \item \textbf{Disponibilidad y seguridad perimetral.} La aplicación se ejecuta en un solo servidor privado virtual, sin balanceo de carga ni escalado horizontal. Los límites de peticiones de Nginx se publicaron en modo de observación, por lo que registran los excesos sin rechazarlos, y no constituyen una mitigación de ataques de denegación de servicio. La autenticación de múltiples factores no está incluida.
 \end{itemize}

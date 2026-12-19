@@ -614,6 +614,67 @@ def resolver_refs(texto, etiquetas):
     return texto
 
 
+# ---------------------------------------------------------------- autorización
+
+def autorizacion_xml(raiz):
+    """Construye en OpenXML la hoja de autorización a partir de sus fuentes LaTeX."""
+    from xml.sax.saxutils import escape
+    src = quitar_comentarios(leer(os.path.join(raiz, 'capitulos', '_autorizacion.tex')))
+    integ = quitar_comentarios(leer(os.path.join(raiz, 'capitulos', '_integrantes.tex')))
+    firmas = quitar_comentarios(leer(os.path.join(raiz, 'capitulos', '_firmas.tex')))
+    titulo = re.search(r'\\chapter\*\{\\centering\s*([^}]*)\}', src).group(1).strip()
+    aprobacion = re.search(r'\\noindent\s+(Memoria realizada.*?)\n\s*\n', src, re.S).group(1)
+    grado = re.search(r'\\bfseries\s+([^}]*)\}', src).group(1).strip()
+    mencion = re.search(r'\\medskip\s*\n\s*([^\n\\]+)\n\\end\{center\}', src).group(1).strip()
+    memoria = re.search(r'\\textbf\{Memoria:\}\s*([^\n]*)', src).group(1).strip()
+    lugar = re.search(r'\\noindent\s+(Texcoco[^\n]*)', src).group(1)
+    personas = [re.sub(r'\\\\(\[[^\]]*\])?|\\par', '', l).split('\\quad')
+                for l in integ.strip().splitlines() if l.strip()]
+    bloques = re.findall(r'\\rule\{\\linewidth\}\{0.4pt\}\\\\\[2mm\]\s*(.*?)\\\\\s*(.*?)\s*\\end\{minipage\}', firmas, re.S)
+
+    def limpio(t):
+        return re.sub(r'\s+', ' ', t).strip()
+
+    def run(t, extra=''):
+        return '<w:r><w:rPr>%s</w:rPr><w:t xml:space="preserve">%s</w:t></w:r>' % (extra, escape(t))
+
+    def par(contenido, jc='both', antes=0, despues=120, extra_ppr=''):
+        return ('<w:p><w:pPr><w:spacing w:before="%d" w:after="%d" w:line="276" w:lineRule="auto"/>'
+                '<w:ind w:firstLine="0"/><w:jc w:val="%s"/>%s</w:pPr>%s</w:p>') % (antes, despues, jc, extra_ppr, contenido)
+
+    x = [par(run(titulo, '<w:b/><w:sz w:val="40"/>'), 'center', 1600, 600)]
+    x.append(par(run(limpio(aprobacion)), 'both', 0, 360))
+    x.append(par(run(grado, '<w:b/><w:sz w:val="28"/>'), 'center', 120, 60))
+    x.append(par(run(mencion), 'center', 0, 360))
+    x.append(par(run('Memoria:', '<w:b/>') + run(' ' + limpio(memoria)), 'left', 0, 240))
+    for p in personas:
+        x.append(par(run(limpio(p[0]) + '     ' + limpio(p[1])), 'center', 0, 80))
+    # Fecha en blanco: los espacios subrayados sustituyen a las líneas del PDF.
+    partes = re.split(r'\\rule\{[^}]*\}\{[^}]*\}', lugar)
+    anchos = [8, 22, 12]
+    fecha = ''
+    for i, t in enumerate(partes):
+        fecha += run(t)
+        if i < len(anchos) and i < len(partes) - 1:
+            fecha += run('\u00a0' * anchos[i], '<w:u w:val="single"/>')
+    x.append(par(fecha, 'left', 360, 1400))
+    celdas = ''
+    for nombre, cargo in bloques:
+        celdas += ('<w:tc><w:tcPr><w:tcW w:w="4500" w:type="dxa"/></w:tcPr>'
+                   + par(run(limpio(nombre)), 'center', 120, 0,
+                         '<w:pBdr><w:top w:val="single" w:sz="6" w:space="6" w:color="000000"/></w:pBdr>')
+                   + par(run(limpio(cargo)), 'center', 0, 0) + '</w:tc>')
+        if len(celdas) and celdas.count('<w:tc>') == 1:
+            celdas += '<w:tc><w:tcPr><w:tcW w:w="400" w:type="dxa"/></w:tcPr><w:p/></w:tc>'
+    x.append('<w:tbl><w:tblPr><w:tblW w:w="9400" w:type="dxa"/><w:jc w:val="center"/>'
+             '<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/>'
+             '<w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>'
+             '<w:tblLayout w:type="fixed"/><w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" '
+             'w:firstColumn="0" w:lastColumn="0" w:noHBand="1" w:noVBand="1"/></w:tblPr><w:tblGrid><w:gridCol w:w="4500"/>'
+             '<w:gridCol w:w="400"/><w:gridCol w:w="4500"/></w:tblGrid><w:tr>' + celdas + '</w:tr></w:tbl>')
+    return ''.join(x)
+
+
 # ---------------------------------------------------------------- etapas
 
 def etapa_prep(raiz):
@@ -661,8 +722,8 @@ def etapa_prep(raiz):
     cuerpo = cuerpo.replace('\\listoffigures', lista('Índice de figuras', lof, 'Figura'))
     cuerpo = cuerpo.replace('\\listoftables', lista('Índice de tablas', lot, 'Tabla'))
     cuerpo = re.sub(r'\\printbibliography(\[[^\]]*\])?', '\n\n\\\\chapter*{Referencias}\n\nZZREFSZZ\n\n', cuerpo)
-    cuerpo = cuerpo.replace('ZZAUTORIZACIONZZ',
-                            '\\includegraphics[width=ZZANCHO-autorizacion]{build/word-src/figs/autorizacion.png}\n\nZZSALTOZZ')
+    escribir(os.path.join(salida_dir, 'autorizacion.xml'), autorizacion_xml(raiz))
+    cuerpo = cuerpo.replace('ZZAUTORIZACIONZZ', 'ZZAUTORIZACIONZZ\n\nZZSALTOZZ')
     cuerpo = limpieza_general(cuerpo)
     cuerpo = re.sub(r'\n{3,}', '\n\n', cuerpo)
 

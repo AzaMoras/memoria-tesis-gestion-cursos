@@ -24,6 +24,7 @@
 \usepackage{dirtytalk}
 \usepackage{array}
 \usepackage{tabularx}
+\usepackage{placeins}
 \usepackage{textcomp}
 \usepackage[utf8]{inputenc}
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
@@ -42,7 +43,8 @@
   showspaces=false,
   showstringspaces=false,
   showtabs=false,
-  tabsize=1
+  tabsize=1,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
 }\lstset{style=mystyle}
 
 
@@ -110,8 +112,10 @@ TEXCOCO, EDO. MÉX.\hfill DICIEMBRE 2026
 \input{capitulos/_abstract_aula_verde}
 \input{capitulos/_glosario}
 \tableofcontents
+\begingroup\setstretch{1.0}\makeatletter\renewcommand{\addvspace}[1]{\vspace{2pt}}\makeatother
 \listoffigures
-\listoftables
+{\let\clearpage\relax\listoftables}
+\endgroup
 \clearpage
 \pagenumbering{arabic}
 \input{capitulos/introduccion}
@@ -125,4 +129,6 @@ TEXCOCO, EDO. MÉX.\hfill DICIEMBRE 2026
 \input{capitulos/anexos}
 \input{capitulos/anexo-trazabilidad-manuales}
 \input{capitulos/anexo-entrega}
+\input{capitulos/anexo-infraestructura}
+\input{capitulos/anexo-diccionario}
 \end{document}

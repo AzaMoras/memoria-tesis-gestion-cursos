@@ -1,0 +1,163 @@
+\chapter{Evidencia de infraestructura}
+\label{anexo:infraestructura}
+
+Este anexo reúne la evidencia que respalda las afirmaciones técnicas de la memoria sobre la línea base \texttt{d73659d} (sección~\ref{sec:linea_base}). Se distinguen cuatro orígenes: E.1, ejecuciones en un entorno aislado sobre una copia exacta de la revisión; E.2 y E.3, consultas de solo lectura a la instalación pública desde el exterior; E.4, la comprobación interna fechada del servidor; y E.5, los elementos que no se verificaron. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo y las claves públicas DKIM se sustituyeron por marcadores entre ángulos. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
+
+\section*{E.1 Ejecuciones en entorno aislado}
+\addcontentsline{toc}{section}{E.1 Ejecuciones en entorno aislado}
+
+Se obtuvo una copia de la revisión \texttt{d73659d} y se comprobó que sus 512 archivos versionados coinciden byte a byte con el árbol de esa revisión. Sobre ella se ejecutaron la suite completa con SQLite en memoria, las auditorías de dependencias, las migraciones y el Seeder de demostración en un contenedor desechable de MariaDB 11.8.9, el script de integridad referencial y el ensayo de concurrencia del repositorio. Ninguna de estas ejecuciones se realizó en el servidor de producción.
+
+\lstinputlisting[caption={Contexto de ejecución.},label={lst:e1_contexto}]{evidencias/linea-base-d73659d/00-contexto.txt}
+
+\begin{lstlisting}[caption={Resultado de la suite completa (extracto de 01-phpunit.log).},label={lst:e1_phpunit}]
+PHPUnit 12.5.39 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.4.25
+OK (619 tests, 5873 assertions)
+\end{lstlisting}
+
+\lstinputlisting[caption={Auditoría de dependencias de Composer.},label={lst:e1_composer}]{evidencias/linea-base-d73659d/02-composer-audit.log}
+
+\lstinputlisting[caption={Auditoría de dependencias de npm.},label={lst:e1_npm}]{evidencias/linea-base-d73659d/07-npm-audit.log}
+
+\lstinputlisting[caption={Integridad del esquema y datos de demostración en MariaDB 11.8.9.},label={lst:e1_integridad}]{evidencias/linea-base-d73659d/05-integridad-mariadb.log}
+
+\lstinputlisting[caption={Ensayo de concurrencia en MariaDB 11.8.9.},label={lst:e1_concurrencia}]{evidencias/linea-base-d73659d/10-concurrencia-mariadb.log}
+
+Las 46 migraciones se aplicaron sin errores sobre una base vacía (registro \texttt{03-\allowbreak{}migraciones-\allowbreak{}mariadb.log}). El registro completo de cada ejecución se conserva en la carpeta \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}d73659d} de las fuentes de la memoria.
+
+\section*{E.2 Consultas HTTP y TLS a la instalación pública}
+\addcontentsline{toc}{section}{E.2 Consultas HTTP y TLS a la instalación pública}
+
+Las consultas se realizaron el 19 de diciembre de 2026 a las 05:39 (UTC) con \texttt{curl -I} y \texttt{openssl s\_client}, una por comprobación.
+
+\begin{lstlisting}[caption={Respuestas HTTP y cabeceras de seguridad.},label={lst:e2_http}]
+http://aulaverde.tech        -> 308 Location: https://aulaverde.tech/
+https://www.aulaverde.tech   -> 308 Location: https://aulaverde.tech/
+https://aulaverde.tech       -> 200
+Server: nginx
+Set-Cookie: XSRF-TOKEN=<valor>; path=/; secure; samesite=lax
+Set-Cookie: aula-verde-session=<valor>; path=/; secure; httponly;
+            samesite=lax
+Strict-Transport-Security: max-age=86400
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: base-uri 'self'; object-src 'none';
+                         frame-ancestors 'none'
+/up 200 | /login 200 | /cursos 200 | /register 200 | /_demo-tesis 404
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Certificado y negociación TLS.},label={lst:e2_tls}]
+issuer=C=US, O=Let's Encrypt, CN=YE1
+subject=CN=aulaverde.tech
+notBefore=Dec 18 04:13:17 2026 GMT
+notAfter=Mar 18 04:13:16 2027 GMT
+Subject Alternative Name: DNS:aulaverde.tech, DNS:www.aulaverde.tech
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Signature type: ecdsa_secp384r1_sha384
+Verification: OK
+\end{lstlisting}
+
+La cabecera HSTS tiene una vigencia de un día (\texttt{max-age=86400}), valor inicial que la guía de despliegue prevé ampliar una vez estabilizado el servicio.
+
+\section*{E.3 Registros DNS}
+\addcontentsline{toc}{section}{E.3 Registros DNS}
+
+\begin{lstlisting}[caption={Registros DNS del dominio (consulta del 19 de diciembre de 2026).},label={lst:e3_dns}]
+A      aulaverde.tech -> <ipv4>
+AAAA   aulaverde.tech -> <ipv6>
+MX     aulaverde.tech preference 10 -> aulaverde.tech
+TXT    aulaverde.tech "brevo-code:<oculto>"     (sin registro SPF)
+TXT    _dmarc.aulaverde.tech
+       "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com"
+CNAME  brevo1._domainkey -> b1.aulaverde-tech.dkim.brevo.com
+       -> brevo21.dkim.brevo.com  TXT "k=rsa;p=<clave pública>"
+CNAME  brevo2._domainkey -> b2.aulaverde-tech.dkim.brevo.com
+       -> brevo22.dkim.brevo.com  TXT "k=rsa;p=<clave pública>"
+\end{lstlisting}
+
+\section*{E.4 Comprobación interna del servidor}
+\addcontentsline{toc}{section}{E.4 Comprobación interna del servidor}
+
+El 19 de diciembre de 2026 a las 06:56:12 UTC (00:56:12, hora del centro de México), después de desplegar el parche correspondiente a \texttt{d73659d}, el equipo realizó por SSH en el servidor de Hostinger las comprobaciones de solo lectura de la tabla~\ref{tabla:comprobacion_interna} y proporcionó su resultado saneado. Durante esta comprobación no se realizaron una nueva restauración, auditorías de dependencias, pruebas de carga ni recorridos autenticados. Sus resultados describen el estado del servidor en esa fecha y no constituyen una garantía absoluta de seguridad.
+
+\begingroup
+\setstretch{1}
+\small
+\begin{longtable}{|L{5.6cm}|L{4.6cm}|L{4.8cm}|}
+\caption{Comprobación interna del servidor (19 de diciembre de 2026, 06:56:12 UTC).}\label{tabla:comprobacion_interna}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Resultado} & \textbf{Comprobación} & \textbf{Qué demuestra} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Resultado} & \textbf{Comprobación} & \textbf{Qué demuestra} \\
+\hline
+\endhead
+UFW activo; entradas y enrutamiento denegados por omisión, salidas permitidas; TCP 22, 80 y 443 permitidos en IPv4 e IPv6. & \texttt{ufw status verbose} & El cortafuegos solo admite SSH, HTTP y HTTPS. \\ \hline
+Únicos puertos TCP en escucha en todas las interfaces: 22, 80 y 443. & \texttt{ss -lntp} & MariaDB y PHP-FPM no están expuestos al exterior. \\ \hline
+\texttt{port 22}, \texttt{permitrootlogin no}, \texttt{pubkeyauthentication yes}, \texttt{passwordauthentication no}. & \texttt{sshd -T} & SSH solo admite llaves y no permite el acceso directo como root. \\ \hline
+Cinco contenedores en ejecución (aplicación, Nginx, MariaDB, trabajador de correo y planificador); aplicación, Nginx y MariaDB en estado \emph{healthy}. & \texttt{docker compose ps} & Los servicios de \texttt{compose.prod.yaml} están en ejecución. \\ \hline
+Imágenes de aplicación y Nginx con la etiqueta \texttt{seguridad-d73659d75573}; MariaDB con \texttt{11.8.9-noble}. & Inspección de imágenes & Las imágenes desplegadas llevan la etiqueta de la línea base. No se comparó su contenido con el repositorio. \\ \hline
+Red \texttt{database} con \texttt{internal=true} y \texttt{web} con \texttt{internal=false}; MariaDB y planificador solo en \texttt{database}, Nginx solo en \texttt{web}, aplicación y trabajador en ambas. & \texttt{docker network inspect} & El aislamiento de la base descrito en la sección~\ref{sec:produccion} es el efectivo. \\ \hline
+46 migraciones aplicadas, ninguna pendiente. & \texttt{php artisan migrate:status} & El esquema de producción coincide en número de migraciones con la línea base. \\ \hline
+\texttt{app.env=production}, \texttt{app.debug=false}, \texttt{auth.\allowbreak{}verification.\allowbreak{}enabled=true}. & Configuración efectiva de Laravel & La depuración está desactivada y la verificación del correo está habilitada. \\ \hline
+Pagos simulados activos; lista de espera y requisitos documentales desactivados. & Configuración efectiva de Laravel & Estado de las funciones configurables en producción. \\ \hline
+Sesiones: \texttt{secure=true}, \texttt{http\_only=true}, \texttt{same\_site=lax}, \texttt{encrypt=false}, \texttt{driver=database}. & Configuración efectiva de Laravel & Confirma las cookies observadas en E.2; la sesión no se cifra en reposo. \\ \hline
+Límites de 30, 90 y 20 solicitudes por segundo y 150 conexiones; \texttt{limit\_req\_dry\_run} y \texttt{limit\_conn\_dry\_run} activos. Cuerpo máximo de 22 MB. & Configuración efectiva de Nginx & Los límites están en modo de observación: registran, no rechazan, y no protegen contra DDoS. \\ \hline
+\texttt{database.sql: OK} y \texttt{storage.tar.gz: OK}. & \texttt{sha256sum -c SHA256SUMS} del respaldo previo a la actualización & La integridad de los archivos del respaldo. No demuestra que el respaldo se haya restaurado. \\ \hline
+\texttt{/up}, \texttt{/login}, \texttt{/cursos} y \texttt{/register} responden 200; \texttt{/\_demo-tesis} responde 404. & Solicitudes HTTPS & Coincide con la consulta externa de E.2. \\ \hline
+\end{longtable}
+\endgroup
+
+\section*{E.5 Elementos no verificados}
+\addcontentsline{toc}{section}{E.5 Elementos no verificados}
+
+Los siguientes elementos no se verificaron ni desde el exterior (E.2 y E.3) ni en la comprobación interna (E.4), por lo que se consignan como \emph{no verificados}.
+
+\begingroup
+\setstretch{1}
+\small
+\begin{longtable}{|L{5.4cm}|L{4.6cm}|L{5cm}|}
+\caption{Elementos sin verificar.}\label{tabla:no_verificado}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Elemento} & \textbf{Fuente disponible} & \textbf{Estado} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Elemento} & \textbf{Fuente disponible} & \textbf{Estado} \\
+\hline
+\endhead
+Versión PHP 8.4.29 en producción & Informe del equipo & No verificado \\ \hline
+Ensayo de restauración aislada (43 tablas y 350 filas) & Informe del equipo & No verificado; no se incorporó registro \\ \hline
+Copia del respaldo fuera del servidor & Guía de despliegue & No verificado \\ \hline
+Recorridos autenticados en producción (inscripción, aula, pagos, constancias) & --- & No verificados; solo se ejecutaron en la demostración local \\ \hline
+Aviso de privacidad & Configuración del servidor & No verificado; pendiente de los datos institucionales aprobados \\ \hline
+\end{longtable}
+\endgroup
+
+El Código~\ref{lst:e4_nginx} reproduce, sin valores sensibles, la parte de \texttt{nginx/production.conf} que define las cabeceras y los límites de peticiones de la línea base.
+
+\begin{lstlisting}[caption={Extracto de nginx/production.conf.},label={lst:e4_nginx}]
+server_tokens off;
+ssl_protocols TLSv1.2 TLSv1.3;
+limit_req_zone $aula_dynamic_ip   zone=aula_dynamic:10m   rate=30r/s;
+limit_req_zone $aula_static_ip    zone=aula_static:10m    rate=90r/s;
+limit_req_zone $aula_sensitive_ip zone=aula_sensitive:10m rate=20r/s;
+limit_conn_zone $binary_remote_addr zone=aula_connections:10m;
+limit_req_dry_run on;     # modo de observación
+limit_conn_dry_run on;    # modo de observación
+client_max_body_size 22m;
+add_header Strict-Transport-Security "max-age=86400" always;
+add_header X-Content-Type-Options nosniff always;
+add_header X-Frame-Options DENY always;
+add_header Content-Security-Policy "base-uri 'self'; object-src 'none';
+           frame-ancestors 'none'" always;
+location = /_demo-tesis { return 404; }
+\end{lstlisting}

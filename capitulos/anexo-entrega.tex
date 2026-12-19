@@ -3,26 +3,26 @@
 
 Las figuras siguientes muestran las páginas públicas de Aula Verde en \url{https://aulaverde.tech}, capturadas el 18 de diciembre de 2026 sin iniciar sesión ni enviar formularios. Los recorridos autenticados se muestran en la sección~\ref{sec:evidencias_funcionamiento} y en el capítulo~\ref{cap:resultados}.
 
-\newcommand{\capturaprod}[3]{%
-  \begin{figure}[!htbp]\centering
-  \includegraphics[width=0.94\linewidth]{imagenes/evidencias/produccion-20261218/#1.png}
-  \caption{#2}\label{fig:prod-#1}
-  \smallskip\par\footnotesize Fuente: Aula Verde en Hostinger, 18 de diciembre de 2026. #3
+\newcommand{\capturaprod}[4][!htbp]{%
+  \begin{figure}[#1]\centering
+  \includegraphics[width=0.94\linewidth,height=.31\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261218/#2.png}
+  \caption{#3.}\label{fig:prod-#2}
+  \smallskip\par\footnotesize Fuente: Aula Verde en Hostinger, 18 de diciembre de 2026. #4
   \end{figure}}
 \capturaprod{inicio}{Página de inicio de Aula Verde en producción}{Portada pública consultada mediante HTTPS.}
 \capturaprod{catalogo}{Catálogo público en producción}{Consulta de la oferta educativa ficticia incorporada.}
 \capturaprod{ficha}{Ficha pública de un curso ficticio en producción}{Consulta del detalle y de sus condiciones de oferta.}
-\capturaprod{registro}{Formulario de registro público en producción}{Pantalla consultada sin enviar datos.}
+\capturaprod{registro}{Formulario de registro público en producción}{Pantalla consultada sin enviar datos. La captura muestra la parte del formulario visible en la ventana, hasta el campo de confirmación de la contraseña.}
 \capturaprod{ingreso}{Formulario de autenticación en producción}{Pantalla consultada sin iniciar sesión.}
-\capturaprod{recuperacion}{Formulario público de solicitud de recuperación}{Pantalla consultada sin solicitar un código.}
-\clearpage
+\capturaprod[!ht]{recuperacion}{Formulario público de solicitud de recuperación}{Pantalla consultada sin solicitar un código.}
 
 \section{Correspondencia con la rúbrica de sexto cuatrimestre}
 
 La tabla~\ref{tab:rubrica} indica dónde se atiende cada frente de la rúbrica de sexto cuatrimestre~\cite{uptexReq6}.
 
 \begingroup
-\small
+\small\setstretch{1.05}
+\enlargethispage{5\baselineskip}
 \begin{longtable}{|L{3.6cm}|L{11.4cm}|}
 \caption{Correspondencia de la memoria con la rúbrica de sexto cuatrimestre.}\label{tab:rubrica}\\
 \hline

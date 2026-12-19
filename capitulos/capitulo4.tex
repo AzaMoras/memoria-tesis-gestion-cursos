@@ -9,14 +9,14 @@ Este capítulo presenta los resultados obtenidos al verificar Aula Verde contra 
 Cada resultado se interpreta según el entorno en el que se obtuvo. Se distinguen cinco fuentes:
 
 \begin{itemize}
-    \item \textbf{Pruebas automatizadas.} PHPUnit 12 con SQLite en memoria, descritas en la sección~\ref{sec:pruebas_validacion}. Comprueban reglas, permisos y respuestas HTTP de forma repetible.
+    \item \textbf{Pruebas automatizadas.} PHPUnit 12 con SQLite en memoria, descritas en la sección~\ref{sec:pruebas_validacion} y ejecutadas en un entorno aislado sobre la línea base \texttt{d73659d} (sección~\ref{sec:linea_base}). Comprueban reglas, permisos y respuestas HTTP de forma repetible.
     \item \textbf{Ensayos en MariaDB.} Contenedores efímeros de MariaDB 11.8.9 con conexiones independientes. Se usaron para la concurrencia, la integridad referencial y la compatibilidad de las migraciones, que SQLite no reproduce.
-    \item \textbf{Demostración local.} Una composición Docker aislada, ejecutada el 17 de diciembre de 2026 con MariaDB, Nginx, PHP 8.4 y Mailpit, cargada con instituciones, cursos y cuentas ficticias. Los recorridos se hicieron mediante el navegador y solicitudes HTTP.
-    \item \textbf{Instalación pública.} La versión publicada en \url{https://aulaverde.tech}, consultada el 18 de diciembre de 2026 sin iniciar sesión ni enviar formularios.
-    \item \textbf{Verificación en el servidor.} Comprobaciones hechas por el equipo en el servidor de producción: servicios, migraciones, correo y respaldo. Esta memoria no incorpora credenciales, direcciones privadas ni archivos de respaldo.
+    \item \textbf{Demostración local.} Una composición Docker aislada, ejecutada el 17 de diciembre de 2026 sobre la revisión \texttt{929e117}, anterior a la línea base, con MariaDB, Nginx, PHP 8.4 y Mailpit, cargada con instituciones, cursos y cuentas ficticias. Los recorridos se hicieron mediante el navegador y solicitudes HTTP.
+    \item \textbf{Instalación pública.} La versión publicada en \url{https://aulaverde.tech}, consultada con solicitudes de solo lectura el 18 y el 19 de diciembre de 2026, sin iniciar sesión ni enviar formularios (Anexo~\ref{anexo:infraestructura}, E.2 y E.3).
+    \item \textbf{Comprobación interna del servidor.} Comprobaciones de solo lectura realizadas por el equipo por SSH en el servidor de producción el 19 de diciembre de 2026 a las 06:56:12 UTC: cortafuegos, puertos, SSH, contenedores, redes, migraciones, configuración efectiva e integridad del respaldo (Anexo~\ref{anexo:infraestructura}, E.4). Lo que no cubrió esa comprobación se consigna como no verificado (E.5). Esta memoria no incorpora credenciales, direcciones privadas ni archivos de respaldo.
 \end{itemize}
 
-Ninguna fuente sustituye a las otras. Una prueba automatizada demuestra que una regla se cumple en un caso definido; la demostración muestra que el recorrido completo funciona con datos persistentes; y la instalación pública acredita disponibilidad, no uso por participantes reales.
+En producción se distinguen así tres niveles: las comprobaciones externas (E.2 y E.3), las comprobaciones internas fechadas (E.4) y los recorridos autenticados, que no se verificaron en producción. Ninguna fuente sustituye a las otras. Una prueba automatizada demuestra que una regla se cumple en un caso definido; la demostración muestra que el recorrido completo funciona con datos persistentes; y la instalación pública acredita disponibilidad, no uso por participantes reales.
 
 \section{Resultados funcionales}
 \label{sec:resultados_funcionales}
@@ -46,8 +46,9 @@ En la demostración se reservó un lugar en un grupo con costo, con un plazo de 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\linewidth]{imagenes/demostracion/inscripcion-confirmada.png}
-\caption{Inscripción confirmada tras la revisión de un pago simulado. Fuente: demostración local con datos ficticios.}
+\caption{Inscripción confirmada tras la revisión de un pago simulado.}
 \label{fig:res_pago}
+\par\smallskip{\footnotesize Fuente: demostración local con datos ficticios.\par}
 \end{figure}
 
 \subsection{Lista de espera y requisitos de ingreso}
@@ -65,20 +66,24 @@ En la demostración, la coordinación programó una sesión virtual para un grup
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\linewidth]{imagenes/demostracion/agenda-instructor.png}
-\caption{Agenda del instructor con la sesión del grupo asignado. Fuente: demostración local con datos ficticios.}
+\caption{Agenda del instructor con la sesión del grupo asignado.}
 \label{fig:res_agenda}
+\par\smallskip{\footnotesize Fuente: demostración local con datos ficticios.\par}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\linewidth]{imagenes/demostracion/avisos-academicos.png}
-\caption{Avisos de la cuenta participante después de la emisión de la constancia. Fuente: demostración local con datos ficticios.}
+\caption{Avisos de la cuenta participante después de la emisión de la constancia.}
 \label{fig:res_avisos}
+\par\smallskip{\footnotesize Fuente: demostración local con datos ficticios.\par}
 \end{figure}
 
-\subsection{Reforzamiento y diagnóstico}
+\subsection{Reforzamiento}
 
-Las pruebas de \texttt{PoliticasAcademicasTest} comprueban que la política de evaluación asigna el estado \emph{reforzamiento pendiente} cuando se agotan los intentos de un ciclo sin aprobar, y que solo permite abrir un nuevo ciclo cuando todas las actividades obligatorias se completaron después del cierre y antes de la hora actual del servidor. Un módulo aprobado no admite nuevos intentos finales.
+\begin{sloppypar}
+La prueba \texttt{test\_\allowbreak{}caducidad\_\allowbreak{}y\_\allowbreak{}reforzamiento\_\allowbreak{}conservan\_\allowbreak{}los\_\allowbreak{}intentos} de \texttt{RecorridoAcademicoTest} recorre el ciclo completo en el servicio \texttt{Actividades\allowbreak{}Academicas}: agota los intentos, rechaza un nuevo ciclo mientras falta el reforzamiento y lo abre una vez acreditado, conservando los intentos previos. Las pruebas de \texttt{PoliticasAcademicasTest} comprueban que la política de evaluación asigna el estado \emph{reforzamiento pendiente} cuando se agotan los intentos de un ciclo sin aprobar, y que solo permite abrir un nuevo ciclo cuando todas las actividades obligatorias se completaron después del cierre y antes de la hora actual del servidor. Un módulo aprobado no admite nuevos intentos finales.
+\end{sloppypar}
 
 \subsection{Vigencia y prórroga}
 
@@ -91,8 +96,9 @@ El tablero, la exportación CSV y la respuesta JSON que la vista consulta median
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\linewidth]{imagenes/demostracion/ocupacion-json.png}
-\caption{Indicadores de ocupación obtenidos del endpoint JSON. Fuente: demostración local con datos ficticios.}
+\caption{Indicadores de ocupación obtenidos del endpoint JSON.}
 \label{fig:res_ocupacion}
+\par\smallskip{\footnotesize Fuente: demostración local con datos ficticios.\par}
 \end{figure}
 
 \section{Resultados de seguridad y control de acceso}
@@ -108,18 +114,18 @@ El tablero, la exportación CSV y la respuesta JSON que la vista consulta median
 
 \paragraph{Trazabilidad.} Las pruebas de \texttt{AuditoriaServiceTest} vinculan cada operación con el actor, la institución y la entidad afectada. Cuando la transacción se revierte, el asiento de bitácora también se revierte, por lo que la bitácora solo registra operaciones confirmadas.
 
-\paragraph{Dependencias y cabeceras.} La auditoría de dependencias y las cabeceras de la instalación pública se describen en la sección~\ref{sec:csrf_validacion}. El servidor redirige HTTP a HTTPS con el código 308, envía HSTS y \texttt{X-Frame-Options: DENY} y aplica una política de seguridad de contenido básica.
+\paragraph{Dependencias y cabeceras.} Sobre la línea base, \texttt{composer audit} y \texttt{npm audit} terminaron sin avisos (E.1). La instalación pública redirige HTTP a HTTPS con el código 308, envía HSTS y \texttt{X-Frame-Options: DENY} y aplica una política de seguridad de contenido básica (E.2). La tabla~\ref{tabla:amenazas} relaciona cada amenaza con su control, su evidencia y su límite.
 
 \section{Resultados de pruebas y validación}
 \label{sec:resultados_pruebas}
 
-La suite completa terminó con \texttt{OK (614 tests, 5844 assertions)} el 18 de diciembre de 2026 sobre la versión publicada. La tabla~\ref{tabla:evolucion_pruebas} muestra su crecimiento. Cada fila corresponde a una ejecución distinta y las suites comparten casos, por lo que las cifras no se suman. El número de aserciones indica cuántas comprobaciones se ejecutaron, no qué porcentaje del código cubren.
+La suite completa terminó con \texttt{OK (619 tests, 5873 assertions)} sobre la línea base \texttt{d73659d}, en un entorno aislado y no en el servidor de producción (Anexo~\ref{anexo:infraestructura}, E.1). La tabla~\ref{tabla:evolucion_pruebas} muestra su crecimiento. Cada fila corresponde a una ejecución distinta y las suites comparten casos, por lo que las cifras no se suman. El número de aserciones indica cuántas comprobaciones se ejecutaron, no qué porcentaje del código cubren.
 
-\paragraph{Competencia por el último lugar.} En MariaDB 11.8.9 se ejecutaron dos escenarios con conexiones independientes. En el primero, tras una cancelación se rechazó su repetición y solo una de dos altas simultáneas obtuvo el lugar liberado. En el segundo, una entrega quedó registrada antes de resolverse la cancelación; al detectarla, el sistema impidió la baja y conservó el historial y el lugar ocupado.
+\paragraph{Competencia por el último lugar.} Sobre la línea base, en un contenedor desechable de MariaDB 11.8.9, se ejecutaron dos escenarios con conexiones independientes (E.1). En el primero, tras una cancelación se rechazó su repetición y solo una de dos altas simultáneas obtuvo el lugar liberado. En el segundo, una entrega quedó registrada antes de resolverse la cancelación; al detectarla, el sistema impidió la baja y conservó el historial y el lugar ocupado.
 
-\paragraph{Integridad y compatibilidad del esquema.} En la base de demostración se comprobaron 57 relaciones de clave foránea sin filas huérfanas. En un ensayo de restauración se aplicaron seis migraciones sobre una copia de datos previa y se compararon 43 tablas: las 350 filas anteriores se conservaron. El esquema final registra 46 migraciones.
+\paragraph{Integridad y compatibilidad del esquema.} Tras aplicar las 46 migraciones de la línea base y el Seeder de demostración en MariaDB 11.8.9, se comprobaron 45 tablas y 63 relaciones de clave foránea (46 con \texttt{RESTRICT}, 14 con \texttt{SET NULL} y 3 con \texttt{CASCADE}) sin filas huérfanas (E.1). En una revisión anterior, la demostración del 17 de diciembre había registrado 57 relaciones; la diferencia corresponde a las migraciones incorporadas después. Además, el equipo informó, sin registro incorporado (E.5), un ensayo de restauración en el que se aplicaron seis migraciones sobre una copia de datos del esquema anterior: se compararon las 43 tablas que existían en esa copia y sus 350 filas se conservaron. Las dos tablas restantes de las 45 actuales no existían en la copia y por eso no forman parte de la comparación. El registro de ese ensayo no se incorporó a esta memoria.
 
-\paragraph{Cuota de correo.} En el ensayo de la cuota compartida de envío, el sistema admitió tres de ocho solicitudes de reserva simultáneas, conforme al límite configurado. La cifra mide la admisión de solicitudes, no la entrega al destinatario.
+\paragraph{Cuota de correo.} En el ensayo de la cuota compartida de envío, realizado en entorno aislado, el sistema admitió tres de ocho solicitudes de reserva simultáneas, conforme al límite configurado. La cifra mide la admisión de solicitudes, no la entrega al destinatario.
 
 \paragraph{Datos de demostración.} El seeder de demostración creó dos instituciones, nueve cuentas ficticias, siete cursos, siete ediciones, siete grupos, veintiún módulos y veintiún materiales. Una segunda ejecución conservó el escenario sin duplicarlo, y el seeder se negó a ejecutarse con la configuración de producción sin la autorización explícita del entorno ficticio.
 
@@ -135,29 +141,36 @@ Los formularios muestran junto a cada campo el motivo del rechazo. No se evaluó
 \section{Resultados de despliegue}
 \label{sec:resultados_despliegue}
 
-La demostración local del 17 de diciembre mostró los cinco servicios de la composición en ejecución, las migraciones aplicadas y respuestas HTTP 200 de la portada, el catálogo, \texttt{/up} y Mailpit. Los registros persistieron al reiniciar los contenedores gracias a los volúmenes dedicados.
+La demostración local del 17 de diciembre (revisión \texttt{929e117}) mostró los cinco servicios de la composición en ejecución, las migraciones aplicadas y respuestas HTTP 200 de la portada, el catálogo, \texttt{/up} y Mailpit. Los registros persistieron al reiniciar los contenedores gracias a los volúmenes dedicados.
 
 La tabla~\ref{tab:resultados_produccion} resume la verificación de la instalación pública descrita en la sección~\ref{sec:produccion}.
 
-\begin{table}[htbp]
-\centering
+\begingroup
+\setstretch{1}
 \small
-\caption{Verificación de la instalación pública.}
-\label{tab:resultados_produccion}
-\begin{tabularx}{\linewidth}{|L{3.6cm}|X|}
+\begin{longtable}{|L{2.6cm}|L{7.6cm}|L{4.6cm}|}
+\caption{Verificación de la instalación pública y origen de la evidencia.}\label{tab:resultados_produccion}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Aspecto} & \textbf{Resultado} \\ \hline
-Esquema & 46 migraciones aplicadas. \\ \hline
-Servicios & Aplicación, trabajador de correo, planificador, Nginx y MariaDB en ejecución. \\ \hline
-HTTPS & Certificado de Let's Encrypt, redirección 308 de HTTP a HTTPS y del subdominio \texttt{www} al dominio principal. \\ \hline
-Correo & Relay SMTP de Brevo; verificación y recuperación por código confirmadas con mensajes reales. \\ \hline
-Cuentas & Registro público habilitado y cuenta de Superadministrador conservada tras la actualización. \\ \hline
-Respaldo & Respaldo de base de datos y archivos verificado antes de la actualización. \\ \hline
-Contenido & Una institución, tres categorías, siete cursos, siete ediciones, siete grupos, veintiún módulos y veintiún materiales ficticios. No se trasladaron cuentas, inscripciones ni actividad de la demostración. \\ \hline
-Páginas públicas & Inicio, catálogo, ficha, registro, ingreso y recuperación disponibles (anexo~\ref{anexo:entrega}). \\ \hline
-\end{tabularx}
-\end{table}
+\textbf{Aspecto} & \textbf{Resultado} & \textbf{Evidencia} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Aspecto} & \textbf{Resultado} & \textbf{Evidencia} \\ \hline
+\endhead
+HTTPS & Certificado de Let's Encrypt vigente hasta el 18 de marzo de 2027; TLS 1.3; redirección 308 de HTTP y del subdominio \texttt{www} al dominio canónico. & Verificado desde el exterior (E.2). \\ \hline
+Cabeceras y cookies & HSTS, \texttt{nosniff}, \texttt{X-Frame-Options: DENY}, \texttt{Referrer-Policy} y CSP básica; cookies \texttt{Secure}, \texttt{HttpOnly} y \texttt{SameSite=Lax}. & Verificado desde el exterior (E.2). \\ \hline
+Páginas públicas & Inicio, catálogo, registro, ingreso y \texttt{/up} responden 200; las rutas de demostración responden 404. & Verificado desde el exterior (E.2); capturas en el anexo~\ref{anexo:entrega}. \\ \hline
+DNS y correo & Registros A, AAAA y MX; DKIM delegado a Brevo y DMARC en modo de supervisión; sin SPF. & Verificado desde el exterior (E.3). \\ \hline
+Revisión y esquema & Imágenes de aplicación y Nginx con la etiqueta \texttt{seguridad-d73659d75573}; 46 migraciones aplicadas y ninguna pendiente. & Verificado en la comprobación interna (E.4). La versión PHP 8.4.29 no se verificó (E.5). \\ \hline
+Red y acceso & UFW con solo TCP 22, 80 y 443; únicos puertos en escucha 22, 80 y 443; SSH solo con llave y sin acceso de root; red \texttt{database} interna. & Verificado en la comprobación interna (E.4). \\ \hline
+Servicios & Aplicación, trabajador de correo, planificador, Nginx y MariaDB en ejecución; aplicación, Nginx y MariaDB en estado \emph{healthy}. & Verificado en la comprobación interna (E.4). \\ \hline
+Configuración & \texttt{app.debug=false}; verificación del correo habilitada; pago simulado habilitado; lista de espera y requisitos documentales desactivados; límites de Nginx en modo de observación. & Verificado en la comprobación interna (E.4). \\ \hline
+Respaldo & Integridad SHA-256 del respaldo previo a la actualización (\texttt{database.sql} y \texttt{storage.tar.gz}: \texttt{OK}). & Verificado en la comprobación interna (E.4). El ensayo de restauración y la copia fuera del servidor no se verificaron (E.5). \\ \hline
+Recorridos autenticados & Inscripción, aula, pagos y constancias con cuentas en producción. & No verificados; solo en la demostración local (E.5). \\ \hline
+Contenido & Oferta ficticia de demostración, sin cuentas, inscripciones ni actividad trasladadas desde la demostración local. & Catálogo observado en el anexo~\ref{anexo:entrega}. \\ \hline
+\end{longtable}
+\endgroup
 
 \section{Balance del cumplimiento de objetivos}
 \label{sec:balance_objetivos}
@@ -180,29 +193,30 @@ La tabla~\ref{tab:balance_av} reproduce los objetivos específicos del capítulo
 \hline
 \endhead
 \multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{1.} \textbf{Analizar} los requerimientos funcionales y no funcionales del sistema para la definición de las reglas de negocio relacionadas con usuarios, cursos, inscripciones, pagos y seguimiento académico, mediante la identificación y clasificación de las necesidades de los distintos tipos de usuarios.}\\*[3pt]
-Se clasificaron cinco actores y se definieron 23 requisitos funcionales, los requisitos no funcionales y doce familias de reglas de negocio. & Sección~\ref{sec:requisitos}, tablas~\ref{tabla:requisitos_funcionales} y~\ref{tabla:reglas_negocio}. \textbf{Cumplido.} \\[4pt]
+Se clasificaron cinco actores y se definieron 22 requisitos funcionales con criterios de aceptación en los no funcionales, los requisitos no funcionales y doce familias de reglas de negocio. & Sección~\ref{sec:requisitos}, tablas~\ref{tabla:requisitos_funcionales} y~\ref{tabla:reglas_negocio}. \textbf{Cumplido.} \\[4pt]
 \hline
 \multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{2.} \textbf{Diseñar} la arquitectura MVC del sistema, el modelo entidad-relación de la base de datos y las interfaces de usuario para la organización de la información y la estructura de los procesos, mediante diagramas, prototipos y la definición de relaciones entre entidades.}\\*[3pt]
 Se documentaron la arquitectura MVC con capa de servicios, el modelo entidad-relación, el diccionario de datos, la normalización y los bocetos de interfaz contrastados con las pantallas finales. & Secciones~\ref{sec:modelado}, \ref{sec:arquitectura_sistema}, \ref{sec:base_datos} y~\ref{sec:bocetos}. \textbf{Cumplido.} \\[4pt]
 \hline
 \multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{3.} \textbf{Implementar} los módulos funcionales del sistema para la automatización y validación de los procesos académicos y administrativos, mediante Laravel, MariaDB, una capa de servicios, middleware de autorización y pruebas automatizadas.}\\*[3pt]
-Se implementaron los módulos de cuentas, oferta, inscripción, pagos simulados, lista de espera, requisitos documentales, diagnóstico, aula, evaluaciones con reforzamiento, sesiones, constancias y reportes. & Secciones~\ref{sec:desarrollo_backend} y~\ref{sec:resultados_funcionales}; anexo~\ref{anexo:verificacion-demo}. \textbf{Cumplido.} \\[4pt]
+Se implementaron los módulos de cuentas, oferta, inscripción, pagos simulados, lista de espera, requisitos documentales, aula, evaluaciones con reforzamiento, sesiones, constancias y reportes. Los procesos quedan automatizados y validados en el servidor; no se cuantificó una optimización frente al proceso previo. & Secciones~\ref{sec:desarrollo_backend} y~\ref{sec:resultados_funcionales}; anexo~\ref{anexo:verificacion-demo}; pruebas de E.1. \textbf{Cumplido.} \\[4pt]
 \hline
 \multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{4.} \textbf{Verificar} el funcionamiento de los módulos del sistema y el cumplimiento de las reglas de negocio para la detección de errores y la comprobación de su correcto comportamiento, mediante pruebas unitarias, de integración y funcionales.}\\*[3pt]
-Se ejecutaron pruebas unitarias, de integración y funcionales (614 pruebas y 5844 aserciones) y ensayos de concurrencia e integridad en MariaDB. & Secciones~\ref{sec:pruebas_validacion} y~\ref{sec:resultados_pruebas}. \textbf{Cumplido.} \\[4pt]
+Se ejecutaron pruebas unitarias, de integración y funcionales (619 pruebas y 5\,873 aserciones sobre la línea base) y ensayos de concurrencia e integridad en MariaDB, todos en entorno aislado. & Secciones~\ref{sec:pruebas_validacion} y~\ref{sec:resultados_pruebas}; anexo~\ref{anexo:infraestructura}, E.1. \textbf{Cumplido.} \\[4pt]
 \hline
 \multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{5.} \textbf{Documentar} la estructura técnica y los procedimientos de operación del sistema para facilitar su comprensión, mantenimiento y utilización, mediante la elaboración de manuales, diagramas y registros de las funcionalidades implementadas.}\\*[3pt]
-Se elaboraron el manual técnico, los manuales por rol, los diagramas, el diccionario de datos, la matriz de trazabilidad y los registros de evidencia. & Capítulo~\ref{cap:desarrollo}; anexos~\ref{anexo:verificacion-demo} y~\ref{anexo:manuales-demo}. \textbf{Cumplido.} \\[4pt]
+Se elaboraron los manuales por rol y de operación, los diagramas, el diccionario completo de las 45 tablas, la matriz de trazabilidad y los registros de evidencia. & Capítulo~\ref{cap:desarrollo}; anexos~\ref{anexo:verificacion-demo}, \ref{anexo:manuales-demo}, \ref{anexo:infraestructura} y~\ref{anexo:diccionario}. \textbf{Cumplido.} \\[4pt]
 \hline
 \multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{6.} \textbf{Desplegar} el sistema web en un entorno de ejecución controlado para la comprobación de su disponibilidad y funcionamiento integral, mediante la configuración del servidor, la base de datos y los servicios necesarios para su operación.}\\*[3pt]
-El sistema opera en un servidor privado virtual con Docker, HTTPS, MariaDB persistente y correo transaccional. & Sección~\ref{sec:produccion}, tabla~\ref{tab:resultados_produccion} y anexo~\ref{anexo:entrega}. \textbf{Cumplido.} \\[4pt]
+El sistema está publicado en un servidor privado virtual con Docker, HTTPS y MariaDB. La disponibilidad, el certificado, las cabeceras y las páginas públicas se verificaron desde el exterior, y el cortafuegos, SSH, los contenedores, las redes, las migraciones, la configuración y la integridad del respaldo, en la comprobación interna del 19 de diciembre. No se verificaron los recorridos autenticados en producción, el ensayo de restauración ni la copia del respaldo fuera del servidor, por lo que el funcionamiento integral en producción queda acreditado solo en parte. & Sección~\ref{sec:produccion}, tabla~\ref{tab:resultados_produccion}; anexo~\ref{anexo:infraestructura}, E.2 a E.5. \textbf{Cumplido parcialmente.} \\[4pt]
 \hline
 \end{longtable}
 \endgroup
 
-Respecto del objetivo general, la evidencia permite seguir una inscripción desde la oferta pública hasta el aula, con control de cupo, revisión de pago simulado, seguimiento académico y constancia, y comprobar que cada decisión queda registrada. La magnitud de la mejora administrativa no se cuantificó: para medirla se necesitarían tiempos, errores o incidencias comparables antes y después de que una institución adopte el sistema.
+Respecto del objetivo general, la evidencia de las pruebas automatizadas y de la demostración local permite seguir una inscripción desde la oferta pública hasta el aula, con control de cupo, revisión de pago simulado, seguimiento académico y constancia, y comprobar que cada decisión queda registrada. En producción, la disponibilidad y la configuración del servidor están verificadas (E.2 a E.4), pero ese recorrido autenticado no se ejecutó (E.5). La magnitud de la mejora administrativa no se cuantificó: para medirla se necesitarían tiempos, errores o incidencias comparables antes y después de que una institución adopte el sistema.
 
+\newpage
 \section{Límites de la evidencia}
 \label{sec:limites_evidencia}
 
-Los resultados corresponden a la versión publicada. No se realizaron pruebas de carga, de penetración ni con usuarios reales, y no se midió la cobertura de código por líneas. Los recorridos autenticados se ejecutaron con datos ficticios en la demostración local, no con participantes de una institución. La entrega del correo se confirmó en los recorridos de verificación y recuperación; la autenticación del dominio remitente (DKIM y DMARC) y el contenido final de los mensajes recibidos no se inspeccionaron de forma independiente.
+Los resultados corresponden a la línea base \texttt{d73659d}, salvo las capturas de interfaz de la demostración local, obtenidas sobre la revisión \texttt{929e117}. No se realizaron pruebas de carga, de penetración ni con usuarios reales, y no se midió la cobertura de código por líneas. Los recorridos autenticados se ejecutaron con datos ficticios en la demostración local, no con participantes de una institución, y no se verificaron en producción. La publicación de los registros DKIM y DMARC del dominio se comprobó desde el exterior y se constató la ausencia de SPF y que DMARC está en modo de supervisión (\texttt{p=none}) (E.3); la entrega efectiva de los mensajes en producción y su contenido final no se inspeccionaron de forma independiente. Los límites de peticiones de Nginx funcionan en modo de observación y no constituyen una mitigación de ataques de denegación de servicio.

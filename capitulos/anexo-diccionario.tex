@@ -1,0 +1,690 @@
+\chapter{Diccionario de datos}
+\label{anexo:diccionario}
+
+Este anexo presenta el diccionario completo de las 45 tablas de la línea base \texttt{d73659d}. Se generó consultando \texttt{information\_schema} de una base MariaDB 11.8.9 vacía tras aplicar las 46 migraciones (Anexo~\ref{anexo:infraestructura}, E.1); no se transcribió a mano. Para cada columna se indican su tipo, si admite nulos, su tipo de clave (PRI: primaria; UNI: única; MUL: parte de un índice no único) y, en las claves foráneas, la tabla y columna referidas con su regla \texttt{ON DELETE}. Al final de cada tabla se listan sus índices únicos. Las tablas técnicas de Laravel se marcan como tales. Los precios e importes usan \texttt{DECIMAL(12,2)} y se convierten a centavos enteros en memoria antes de operar con ellos.
+
+\begingroup
+\setstretch{1}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.1}\ \ \textbf{actividades}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.1}\ \ \textbf{actividades} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+curso\_\allowbreak{}id & bigint(20) unsigned & No & MUL & cursos.id (RESTRICT)\\ \hline
+modulo\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & modulos\_\allowbreak{}curso.id (RESTRICT)\\ \hline
+grupo\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & grupos.id (RESTRICT)\\ \hline
+titulo & varchar(180) & No &  & ---\\ \hline
+tipo & varchar(25) & No &  & ---\\ \hline
+puntaje\_\allowbreak{}maximo & decimal(8,\allowbreak{}2) & No &  & ---\\ \hline
+ponderacion & decimal(5,\allowbreak{}2) & No &  & ---\\ \hline
+intentos\_\allowbreak{}maximos & smallint(5) unsigned & No &  & ---\\ \hline
+plazo\_\allowbreak{}dias & smallint(5) unsigned & Sí &  & ---\\ \hline
+configuracion\_\allowbreak{}json & longtext & Sí &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.2}\ \ \textbf{asistencias}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.2}\ \ \textbf{asistencias} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+sesion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & sesiones.id (RESTRICT)\\ \hline
+inscripcion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & inscripciones.id (RESTRICT)\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+registrado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+fecha\_\allowbreak{}registro & timestamp & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: asis\_\allowbreak{}sesion\_\allowbreak{}insc\_\allowbreak{}uq (sesion\_\allowbreak{}id,\allowbreak{}inscripcion\_\allowbreak{}id)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.3}\ \ \textbf{bitacora}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.3}\ \ \textbf{bitacora} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+institucion\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & instituciones.id (SET NULL)\\ \hline
+usuario\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+accion & varchar(120) & No &  & ---\\ \hline
+entidad & varchar(100) & No & MUL & ---\\ \hline
+registro\_\allowbreak{}id & bigint(20) unsigned & Sí &  & ---\\ \hline
+detalles\_\allowbreak{}json & longtext & Sí &  & ---\\ \hline
+fecha\_\allowbreak{}accion & timestamp & No & MUL & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.4}\ \ \textbf{cache (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.4}\ \ \textbf{cache (técnica de Laravel)} (continuación)}\\ \hline\endhead
+key & varchar(255) & No & PRI & ---\\ \hline
+value & mediumtext & No &  & ---\\ \hline
+expiration & bigint(20) & No & MUL & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.5}\ \ \textbf{cache\_\allowbreak{}locks (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.5}\ \ \textbf{cache\_\allowbreak{}locks (técnica de Laravel)} (continuación)}\\ \hline\endhead
+key & varchar(255) & No & PRI & ---\\ \hline
+owner & varchar(255) & No &  & ---\\ \hline
+expiration & bigint(20) & No & MUL & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.6}\ \ \textbf{categorias\_\allowbreak{}curso}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.6}\ \ \textbf{categorias\_\allowbreak{}curso} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+institucion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & instituciones.id (RESTRICT)\\ \hline
+nombre & varchar(120) & No &  & ---\\ \hline
+slug & varchar(150) & No &  & ---\\ \hline
+descripcion & text & Sí &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: cat\_\allowbreak{}inst\_\allowbreak{}slug\_\allowbreak{}uq (institucion\_\allowbreak{}id,\allowbreak{}slug)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.7}\ \ \textbf{constancias}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.7}\ \ \textbf{constancias} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+inscripcion\_\allowbreak{}id & bigint(20) unsigned & No & UNI & inscripciones.id (RESTRICT)\\ \hline
+folio & varchar(100) & No & UNI & ---\\ \hline
+codigo\_\allowbreak{}verificacion & varchar(100) & No & UNI & ---\\ \hline
+calificacion\_\allowbreak{}final & decimal(5,\allowbreak{}2) & No &  & ---\\ \hline
+porcentaje\_\allowbreak{}asistencia & decimal(5,\allowbreak{}2) & No &  & ---\\ \hline
+ruta\_\allowbreak{}pdf & varchar(500) & No &  & ---\\ \hline
+fecha\_\allowbreak{}emision & timestamp & No &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: constancias\_\allowbreak{}codigo\_\allowbreak{}verificacion\_\allowbreak{}unique (codigo\_\allowbreak{}verificacion); constancias\_\allowbreak{}folio\_\allowbreak{}unique (folio); constancias\_\allowbreak{}inscripcion\_\allowbreak{}id\_\allowbreak{}unique (inscripcion\_\allowbreak{}id)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.8}\ \ \textbf{cuotas\_\allowbreak{}recuperacion}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.8}\ \ \textbf{cuotas\_\allowbreak{}recuperacion} (continuación)}\\ \hline\endhead
+clave & varchar(64) & No & PRI & ---\\ \hline
+intentos & text & No &  & ---\\ \hline
+vence & bigint(20) unsigned & Sí & MUL & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.9}\ \ \textbf{cursos}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.9}\ \ \textbf{cursos} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+institucion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & instituciones.id (RESTRICT)\\ \hline
+categoria\_\allowbreak{}id & bigint(20) unsigned & No & MUL & categorias\_\allowbreak{}curso.id (RESTRICT)\\ \hline
+titulo & varchar(180) & No &  & ---\\ \hline
+descripcion & longtext & No &  & ---\\ \hline
+objetivos & text & Sí &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.10}\ \ \textbf{curso\_\allowbreak{}requisito}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.10}\ \ \textbf{curso\_\allowbreak{}requisito} (continuación)}\\ \hline\endhead
+curso\_\allowbreak{}id & bigint(20) unsigned & No & PRI & cursos.id (RESTRICT)\\ \hline
+requisito\_\allowbreak{}id & bigint(20) unsigned & No & PRI & requisitos.id (RESTRICT)\\ \hline
+obligatorio & tinyint(1) & No &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.11}\ \ \textbf{documentos\_\allowbreak{}solicitud}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.11}\ \ \textbf{documentos\_\allowbreak{}solicitud} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+solicitud\_\allowbreak{}registro\_\allowbreak{}id & bigint(20) unsigned & No & MUL & solicitudes\_\allowbreak{}registro.id (RESTRICT)\\ \hline
+tipo\_\allowbreak{}documento & varchar(60) & No &  & ---\\ \hline
+ruta\_\allowbreak{}archivo & varchar(500) & No &  & ---\\ \hline
+nombre\_\allowbreak{}original & varchar(255) & No &  & ---\\ \hline
+tipo\_\allowbreak{}mime & varchar(100) & No &  & ---\\ \hline
+tamano\_\allowbreak{}bytes & bigint(20) unsigned & No &  & ---\\ \hline
+estado\_\allowbreak{}revision & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.12}\ \ \textbf{ediciones}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.12}\ \ \textbf{ediciones} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+curso\_\allowbreak{}id & bigint(20) unsigned & No & MUL & cursos.id (RESTRICT)\\ \hline
+clave & varchar(60) & No &  & ---\\ \hline
+modalidad & varchar(25) & No &  & ---\\ \hline
+fecha\_\allowbreak{}inicio & date & No &  & ---\\ \hline
+fecha\_\allowbreak{}fin & date & No &  & ---\\ \hline
+cierre\_\allowbreak{}inscripciones\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+precio & decimal(12,\allowbreak{}2) & No &  & ---\\ \hline
+moneda & char(3) & No &  & ---\\ \hline
+asistencia\_\allowbreak{}minima & decimal(5,\allowbreak{}2) & No &  & ---\\ \hline
+calificacion\_\allowbreak{}minima & decimal(5,\allowbreak{}2) & No &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+tipo\_\allowbreak{}vigencia & varchar(25) & Sí &  & ---\\ \hline
+duracion\_\allowbreak{}acceso\_\allowbreak{}dias & smallint(5) unsigned & Sí &  & ---\\ \hline
+prorroga\_\allowbreak{}gratuita\_\allowbreak{}dias & smallint(5) unsigned & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: ediciones\_\allowbreak{}curso\_\allowbreak{}id\_\allowbreak{}clave\_\allowbreak{}unique (curso\_\allowbreak{}id,\allowbreak{}clave)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.13}\ \ \textbf{entregas}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.13}\ \ \textbf{entregas} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+actividad\_\allowbreak{}id & bigint(20) unsigned & No & MUL & actividades.id (RESTRICT)\\ \hline
+inscripcion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & inscripciones.id (RESTRICT)\\ \hline
+numero\_\allowbreak{}intento & smallint(5) unsigned & No &  & ---\\ \hline
+ruta\_\allowbreak{}evidencia & varchar(500) & Sí &  & ---\\ \hline
+respuestas\_\allowbreak{}json & longtext & Sí &  & ---\\ \hline
+fecha\_\allowbreak{}entrega & timestamp & No &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: entrega\_\allowbreak{}act\_\allowbreak{}ins\_\allowbreak{}int\_\allowbreak{}uq (actividad\_\allowbreak{}id,\allowbreak{}inscripcion\_\allowbreak{}id,\allowbreak{}numero\_\allowbreak{}intento)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.14}\ \ \textbf{evaluaciones}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.14}\ \ \textbf{evaluaciones} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+entrega\_\allowbreak{}id & bigint(20) unsigned & No & UNI & entregas.id (RESTRICT)\\ \hline
+calificado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+calificacion & decimal(8,\allowbreak{}2) & No &  & ---\\ \hline
+retroalimentacion & text & Sí &  & ---\\ \hline
+tipo\_\allowbreak{}calificacion & varchar(25) & No &  & ---\\ \hline
+fecha\_\allowbreak{}evaluacion & timestamp & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: evaluaciones\_\allowbreak{}entrega\_\allowbreak{}id\_\allowbreak{}unique (entrega\_\allowbreak{}id)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.15}\ \ \textbf{evidencias\_\allowbreak{}requisito}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.15}\ \ \textbf{evidencias\_\allowbreak{}requisito} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+participante\_\allowbreak{}id & bigint(20) unsigned & No & MUL & participantes.id (RESTRICT)\\ \hline
+requisito\_\allowbreak{}id & bigint(20) unsigned & No & MUL & requisitos.id (RESTRICT)\\ \hline
+curso\_\allowbreak{}id & bigint(20) unsigned & No & MUL & cursos.id (RESTRICT)\\ \hline
+ruta & varchar(250) & No & UNI & ---\\ \hline
+formato & varchar(5) & No &  & ---\\ \hline
+bytes & int(10) unsigned & No &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+revisado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+motivo\_\allowbreak{}revision & text & Sí &  & ---\\ \hline
+revisado\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: evidencias\_\allowbreak{}requisito\_\allowbreak{}ruta\_\allowbreak{}unique (ruta)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.16}\ \ \textbf{failed\_\allowbreak{}jobs (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.16}\ \ \textbf{failed\_\allowbreak{}jobs (técnica de Laravel)} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+uuid & varchar(255) & No & UNI & ---\\ \hline
+connection & text & No &  & ---\\ \hline
+queue & text & No &  & ---\\ \hline
+payload & longtext & No &  & ---\\ \hline
+exception & longtext & No &  & ---\\ \hline
+failed\_\allowbreak{}at & timestamp & No &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: failed\_\allowbreak{}jobs\_\allowbreak{}uuid\_\allowbreak{}unique (uuid)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.17}\ \ \textbf{grupos}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.17}\ \ \textbf{grupos} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+edicion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & ediciones.id (RESTRICT)\\ \hline
+codigo & varchar(60) & No &  & ---\\ \hline
+cupo\_\allowbreak{}maximo & int(10) unsigned & Sí &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: grupos\_\allowbreak{}edicion\_\allowbreak{}id\_\allowbreak{}codigo\_\allowbreak{}unique (edicion\_\allowbreak{}id,\allowbreak{}codigo)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.18}\ \ \textbf{grupo\_\allowbreak{}instructor}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.18}\ \ \textbf{grupo\_\allowbreak{}instructor} (continuación)}\\ \hline\endhead
+grupo\_\allowbreak{}id & bigint(20) unsigned & No & MUL & grupos.id (RESTRICT)\\ \hline
+instructor\_\allowbreak{}id & bigint(20) unsigned & No & MUL & instructores.id (RESTRICT)\\ \hline
+funcion & varchar(40) & No &  & ---\\ \hline
+fecha\_\allowbreak{}asignacion & timestamp & No &  & ---\\ \hline
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+finalizada\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+finalizada\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (RESTRICT)\\ \hline
+motivo\_\allowbreak{}finalizacion & varchar(500) & Sí &  & ---\\ \hline
+vigente\_\allowbreak{}unico & tinyint(4) & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: gi\_\allowbreak{}periodo\_\allowbreak{}vigente\_\allowbreak{}uq (grupo\_\allowbreak{}id,\allowbreak{}instructor\_\allowbreak{}id,\allowbreak{}vigente\_\allowbreak{}unico)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.19}\ \ \textbf{inactivos}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.19}\ \ \textbf{inactivos} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+institucion\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & instituciones.id (SET NULL)\\ \hline
+entidad & varchar(100) & No & MUL & ---\\ \hline
+registro\_\allowbreak{}id & bigint(20) unsigned & No &  & ---\\ \hline
+motivo & text & No &  & ---\\ \hline
+desactivado\_\allowbreak{}por & bigint(20) unsigned & No & MUL & users.id (RESTRICT)\\ \hline
+desactivado\_\allowbreak{}en & timestamp & No &  & ---\\ \hline
+restaurado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+restaurado\_\allowbreak{}en & timestamp & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.20}\ \ \textbf{inscripciones}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.20}\ \ \textbf{inscripciones} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+participante\_\allowbreak{}id & bigint(20) unsigned & No & MUL & participantes.id (RESTRICT)\\ \hline
+grupo\_\allowbreak{}id & bigint(20) unsigned & No & MUL & grupos.id (RESTRICT)\\ \hline
+estado & varchar(30) & No &  & ---\\ \hline
+precio\_\allowbreak{}acordado & decimal(12,\allowbreak{}2) & No &  & ---\\ \hline
+reserva\_\allowbreak{}vence\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+fecha\_\allowbreak{}inscripcion & timestamp & Sí &  & ---\\ \hline
+fecha\_\allowbreak{}cancelacion & timestamp & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+acceso\_\allowbreak{}inicia\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+acceso\_\allowbreak{}vence\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+prorroga\_\allowbreak{}gratuita\_\allowbreak{}dias & smallint(5) unsigned & Sí &  & ---\\ \hline
+prorroga\_\allowbreak{}gratuita\_\allowbreak{}aplicada\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: insc\_\allowbreak{}part\_\allowbreak{}grupo\_\allowbreak{}uq (participante\_\allowbreak{}id,\allowbreak{}grupo\_\allowbreak{}id)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.21}\ \ \textbf{instituciones}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.21}\ \ \textbf{instituciones} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+sede\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & sedes.id (SET NULL)\\ \hline
+nombre & varchar(180) & No &  & ---\\ \hline
+slug & varchar(150) & No & UNI & ---\\ \hline
+correo\_\allowbreak{}contacto & varchar(190) & Sí &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: instituciones\_\allowbreak{}slug\_\allowbreak{}unique (slug)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.22}\ \ \textbf{instructores}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.22}\ \ \textbf{instructores} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+user\_\allowbreak{}id & bigint(20) unsigned & No & UNI & users.id (RESTRICT)\\ \hline
+especialidad & varchar(180) & No &  & ---\\ \hline
+biografia & text & Sí &  & ---\\ \hline
+estado\_\allowbreak{}validacion & varchar(25) & No &  & ---\\ \hline
+validado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: instructores\_\allowbreak{}user\_\allowbreak{}id\_\allowbreak{}unique (user\_\allowbreak{}id)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.23}\ \ \textbf{invitaciones\_\allowbreak{}cuenta}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.23}\ \ \textbf{invitaciones\_\allowbreak{}cuenta} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+user\_\allowbreak{}id & bigint(20) unsigned & No & MUL & users.id (CASCADE)\\ \hline
+asignacion\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & usuario\_\allowbreak{}rol.id (RESTRICT)\\ \hline
+token\_\allowbreak{}hash & char(64) & No & UNI & ---\\ \hline
+correo\_\allowbreak{}hash & char(64) & No &  & ---\\ \hline
+emitida\_\allowbreak{}en & bigint(20) unsigned & No &  & ---\\ \hline
+expira\_\allowbreak{}en & bigint(20) unsigned & No &  & ---\\ \hline
+aceptada\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+revocada\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+enviada\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: invitaciones\_\allowbreak{}cuenta\_\allowbreak{}token\_\allowbreak{}hash\_\allowbreak{}unique (token\_\allowbreak{}hash)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.24}\ \ \textbf{jobs (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.24}\ \ \textbf{jobs (técnica de Laravel)} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+queue & varchar(255) & No & MUL & ---\\ \hline
+payload & longtext & No &  & ---\\ \hline
+attempts & tinyint(3) unsigned & No &  & ---\\ \hline
+reserved\_\allowbreak{}at & int(10) unsigned & Sí &  & ---\\ \hline
+available\_\allowbreak{}at & int(10) unsigned & No &  & ---\\ \hline
+created\_\allowbreak{}at & int(10) unsigned & No &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.25}\ \ \textbf{job\_\allowbreak{}batches (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.25}\ \ \textbf{job\_\allowbreak{}batches (técnica de Laravel)} (continuación)}\\ \hline\endhead
+id & varchar(255) & No & PRI & ---\\ \hline
+name & varchar(255) & No &  & ---\\ \hline
+total\_\allowbreak{}jobs & int(11) & No &  & ---\\ \hline
+pending\_\allowbreak{}jobs & int(11) & No &  & ---\\ \hline
+failed\_\allowbreak{}jobs & int(11) & No &  & ---\\ \hline
+failed\_\allowbreak{}job\_\allowbreak{}ids & longtext & No &  & ---\\ \hline
+options & mediumtext & Sí &  & ---\\ \hline
+cancelled\_\allowbreak{}at & int(11) & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & int(11) & No &  & ---\\ \hline
+finished\_\allowbreak{}at & int(11) & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.26}\ \ \textbf{lista\_\allowbreak{}espera}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.26}\ \ \textbf{lista\_\allowbreak{}espera} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+grupo\_\allowbreak{}id & bigint(20) unsigned & No & MUL & grupos.id (RESTRICT)\\ \hline
+participante\_\allowbreak{}id & bigint(20) unsigned & No & MUL & participantes.id (RESTRICT)\\ \hline
+posicion & int(10) unsigned & No &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+fecha\_\allowbreak{}solicitud & timestamp & No &  & ---\\ \hline
+oferta\_\allowbreak{}enviada\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+oferta\_\allowbreak{}vence\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: espera\_\allowbreak{}grupo\_\allowbreak{}part\_\allowbreak{}uq (grupo\_\allowbreak{}id,\allowbreak{}participante\_\allowbreak{}id); espera\_\allowbreak{}grupo\_\allowbreak{}pos\_\allowbreak{}uq (grupo\_\allowbreak{}id,\allowbreak{}posicion)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.27}\ \ \textbf{materiales\_\allowbreak{}curso}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.27}\ \ \textbf{materiales\_\allowbreak{}curso} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+modulo\_\allowbreak{}id & bigint(20) unsigned & No & MUL & modulos\_\allowbreak{}curso.id (RESTRICT)\\ \hline
+titulo & varchar(180) & No &  & ---\\ \hline
+tipo & varchar(25) & No &  & ---\\ \hline
+ruta\_\allowbreak{}archivo & varchar(500) & Sí &  & ---\\ \hline
+url\_\allowbreak{}externa & varchar(1000) & Sí &  & ---\\ \hline
+orden & smallint(5) unsigned & No &  & ---\\ \hline
+publicado & tinyint(1) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: materiales\_\allowbreak{}curso\_\allowbreak{}modulo\_\allowbreak{}id\_\allowbreak{}orden\_\allowbreak{}unique (modulo\_\allowbreak{}id,\allowbreak{}orden)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.28}\ \ \textbf{migrations (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.28}\ \ \textbf{migrations (técnica de Laravel)} (continuación)}\\ \hline\endhead
+id & int(10) unsigned & No & PRI & ---\\ \hline
+migration & varchar(255) & No &  & ---\\ \hline
+batch & int(11) & No &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.29}\ \ \textbf{modulos\_\allowbreak{}curso}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.29}\ \ \textbf{modulos\_\allowbreak{}curso} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+curso\_\allowbreak{}id & bigint(20) unsigned & No & MUL & cursos.id (RESTRICT)\\ \hline
+titulo & varchar(180) & No &  & ---\\ \hline
+descripcion & text & Sí &  & ---\\ \hline
+orden & smallint(5) unsigned & No &  & ---\\ \hline
+obligatorio & tinyint(1) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: modulos\_\allowbreak{}curso\_\allowbreak{}curso\_\allowbreak{}id\_\allowbreak{}orden\_\allowbreak{}unique (curso\_\allowbreak{}id,\allowbreak{}orden)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.30}\ \ \textbf{notifications (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.30}\ \ \textbf{notifications (técnica de Laravel)} (continuación)}\\ \hline\endhead
+id & uuid & No & PRI & ---\\ \hline
+type & varchar(255) & No &  & ---\\ \hline
+notifiable\_\allowbreak{}type & varchar(255) & No & MUL & ---\\ \hline
+notifiable\_\allowbreak{}id & bigint(20) unsigned & No &  & ---\\ \hline
+data & text & No &  & ---\\ \hline
+read\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.31}\ \ \textbf{pagos}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.31}\ \ \textbf{pagos} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+inscripcion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & inscripciones.id (RESTRICT)\\ \hline
+referencia\_\allowbreak{}interna & varchar(120) & No & UNI & ---\\ \hline
+referencia\_\allowbreak{}externa & varchar(180) & Sí & UNI & ---\\ \hline
+monto & decimal(12,\allowbreak{}2) & No &  & ---\\ \hline
+moneda & char(3) & No &  & ---\\ \hline
+metodo & varchar(40) & No &  & ---\\ \hline
+proveedor & varchar(80) & Sí &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+ruta\_\allowbreak{}comprobante & varchar(500) & Sí &  & ---\\ \hline
+monto\_\allowbreak{}reembolsado & decimal(12,\allowbreak{}2) & No &  & ---\\ \hline
+fecha\_\allowbreak{}pago & timestamp & Sí &  & ---\\ \hline
+verificado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: pagos\_\allowbreak{}referencia\_\allowbreak{}externa\_\allowbreak{}unique (referencia\_\allowbreak{}externa); pagos\_\allowbreak{}referencia\_\allowbreak{}interna\_\allowbreak{}unique (referencia\_\allowbreak{}interna)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.32}\ \ \textbf{participantes}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.32}\ \ \textbf{participantes} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+user\_\allowbreak{}id & bigint(20) unsigned & No & UNI & users.id (RESTRICT)\\ \hline
+telefono & varchar(25) & Sí &  & ---\\ \hline
+fecha\_\allowbreak{}alta & date & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: participantes\_\allowbreak{}user\_\allowbreak{}id\_\allowbreak{}unique (user\_\allowbreak{}id)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.33}\ \ \textbf{participante\_\allowbreak{}requisito}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.33}\ \ \textbf{participante\_\allowbreak{}requisito} (continuación)}\\ \hline\endhead
+participante\_\allowbreak{}id & bigint(20) unsigned & No & PRI & participantes.id (RESTRICT)\\ \hline
+requisito\_\allowbreak{}id & bigint(20) unsigned & No & PRI & requisitos.id (RESTRICT)\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+ruta\_\allowbreak{}evidencia & varchar(500) & Sí &  & ---\\ \hline
+revisado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+fecha\_\allowbreak{}validacion & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.34}\ \ \textbf{password\_\allowbreak{}reset\_\allowbreak{}tokens (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.34}\ \ \textbf{password\_\allowbreak{}reset\_\allowbreak{}tokens (técnica de Laravel)} (continuación)}\\ \hline\endhead
+email & varchar(255) & No & PRI & ---\\ \hline
+token & varchar(255) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.35}\ \ \textbf{permisos}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.35}\ \ \textbf{permisos} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+clave & varchar(100) & No & UNI & ---\\ \hline
+descripcion & varchar(255) & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: permisos\_\allowbreak{}clave\_\allowbreak{}unique (clave)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.36}\ \ \textbf{requisitos}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.36}\ \ \textbf{requisitos} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+institucion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & instituciones.id (RESTRICT)\\ \hline
+nombre & varchar(160) & No &  & ---\\ \hline
+descripcion & text & Sí &  & ---\\ \hline
+requiere\_\allowbreak{}documento & tinyint(1) & No &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.37}\ \ \textbf{roles}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.37}\ \ \textbf{roles} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+clave & varchar(60) & No & UNI & ---\\ \hline
+nombre & varchar(100) & No &  & ---\\ \hline
+descripcion & varchar(255) & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+inicializado\_\allowbreak{}global\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: roles\_\allowbreak{}clave\_\allowbreak{}unique (clave)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.38}\ \ \textbf{rol\_\allowbreak{}permiso}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.38}\ \ \textbf{rol\_\allowbreak{}permiso} (continuación)}\\ \hline\endhead
+rol\_\allowbreak{}id & bigint(20) unsigned & No & PRI & roles.id (CASCADE)\\ \hline
+permiso\_\allowbreak{}id & bigint(20) unsigned & No & PRI & permisos.id (CASCADE)\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.39}\ \ \textbf{sedes}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.39}\ \ \textbf{sedes} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+nombre & varchar(150) & No &  & ---\\ \hline
+proveedor & varchar(150) & Sí &  & ---\\ \hline
+region & varchar(150) & Sí &  & ---\\ \hline
+tipo & varchar(40) & No &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.40}\ \ \textbf{sesiones}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.40}\ \ \textbf{sesiones} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+grupo\_\allowbreak{}id & bigint(20) unsigned & No & MUL & grupos.id (RESTRICT)\\ \hline
+titulo & varchar(180) & No &  & ---\\ \hline
+inicio\_\allowbreak{}at & timestamp & No &  & ---\\ \hline
+fin\_\allowbreak{}at & timestamp & No &  & ---\\ \hline
+enlace\_\allowbreak{}virtual & varchar(500) & Sí &  & ---\\ \hline
+estado & varchar(25) & No &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+instructor\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & instructores.id (RESTRICT)\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.41}\ \ \textbf{sessions (técnica de Laravel)}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.41}\ \ \textbf{sessions (técnica de Laravel)} (continuación)}\\ \hline\endhead
+id & varchar(255) & No & PRI & ---\\ \hline
+user\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & ---\\ \hline
+ip\_\allowbreak{}address & varchar(45) & Sí &  & ---\\ \hline
+user\_\allowbreak{}agent & text & Sí &  & ---\\ \hline
+payload & longtext & No &  & ---\\ \hline
+last\_\allowbreak{}activity & int(11) & No & MUL & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.42}\ \ \textbf{solicitudes\_\allowbreak{}registro}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.42}\ \ \textbf{solicitudes\_\allowbreak{}registro} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+institucion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & instituciones.id (RESTRICT)\\ \hline
+nombre & varchar(120) & No &  & ---\\ \hline
+apellidos & varchar(160) & No &  & ---\\ \hline
+correo & varchar(190) & No & MUL & ---\\ \hline
+estado & varchar(25) & No & MUL & ---\\ \hline
+revisado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+usuario\_\allowbreak{}vinculado\_\allowbreak{}id & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+motivo\_\allowbreak{}revision & text & Sí &  & ---\\ \hline
+fecha\_\allowbreak{}revision & timestamp & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.43}\ \ \textbf{users}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.43}\ \ \textbf{users} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+name & varchar(255) & No &  & ---\\ \hline
+email & varchar(255) & No & UNI & ---\\ \hline
+email\_\allowbreak{}verified\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+password & varchar(255) & No &  & ---\\ \hline
+remember\_\allowbreak{}token & varchar(100) & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+estado\_\allowbreak{}cuenta & varchar(25) & No & MUL & ---\\ \hline
+ultimo\_\allowbreak{}acceso\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+deleted\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+version\_\allowbreak{}acceso & bigint(20) unsigned & No &  & ---\\ \hline
+activacion\_\allowbreak{}pendiente & tinyint(1) & No &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: users\_\allowbreak{}email\_\allowbreak{}unique (email)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.44}\ \ \textbf{usuario\_\allowbreak{}rol}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.44}\ \ \textbf{usuario\_\allowbreak{}rol} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+user\_\allowbreak{}id & bigint(20) unsigned & No & MUL & users.id (RESTRICT)\\ \hline
+rol\_\allowbreak{}id & bigint(20) unsigned & No & MUL & roles.id (RESTRICT)\\ \hline
+institucion\_\allowbreak{}id & bigint(20) unsigned & No & MUL & instituciones.id (RESTRICT)\\ \hline
+asignado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (SET NULL)\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: urol\_\allowbreak{}usr\_\allowbreak{}rol\_\allowbreak{}inst\_\allowbreak{}uq (user\_\allowbreak{}id,\allowbreak{}rol\_\allowbreak{}id,\allowbreak{}institucion\_\allowbreak{}id)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
+\hline\multicolumn{5}{|l|}{\textbf{F.45}\ \ \textbf{usuario\_\allowbreak{}rol\_\allowbreak{}global}}\\
+\hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead
+\hline\multicolumn{5}{|l|}{\textbf{F.45}\ \ \textbf{usuario\_\allowbreak{}rol\_\allowbreak{}global} (continuación)}\\ \hline\endhead
+id & bigint(20) unsigned & No & PRI & ---\\ \hline
+user\_\allowbreak{}id & bigint(20) unsigned & No & MUL & users.id (RESTRICT)\\ \hline
+rol\_\allowbreak{}id & bigint(20) unsigned & No & MUL & roles.id (RESTRICT)\\ \hline
+asignado\_\allowbreak{}por & bigint(20) unsigned & Sí & MUL & users.id (RESTRICT)\\ \hline
+revocado\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+created\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+updated\_\allowbreak{}at & timestamp & Sí &  & ---\\ \hline
+\multicolumn{5}{|L{15.2cm}|}{Índices únicos: usuario\_\allowbreak{}rol\_\allowbreak{}global\_\allowbreak{}user\_\allowbreak{}id\_\allowbreak{}rol\_\allowbreak{}id\_\allowbreak{}unique (user\_\allowbreak{}id,\allowbreak{}rol\_\allowbreak{}id)}\\ \hline
+\end{longtable}
+\vspace{-4pt}
+\endgroup

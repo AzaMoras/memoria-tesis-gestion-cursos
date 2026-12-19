@@ -1,7 +1,7 @@
 \chapter{Matriz de trazabilidad}
 \label{anexo:verificacion-demo}
 
-La tabla~\ref{tabla:trazabilidad} relaciona cada requisito funcional del capítulo~\ref{cap:desarrollo} con los componentes que lo implementan, las clases de prueba que lo comprueban y la evidencia que lo muestra. Las rutas de los componentes son relativas al repositorio del sistema.
+La tabla~\ref{tabla:trazabilidad} relaciona cada requisito funcional del capítulo~\ref{cap:desarrollo} con los componentes que lo implementan, las clases de prueba que lo comprueban y la evidencia que lo muestra, sobre la línea base \texttt{d73659d}. Las rutas de los componentes son relativas al repositorio del sistema; las clases de prueba se encuentran en \texttt{tests/}.
 
 \begingroup
 \setstretch{1}
@@ -20,8 +20,8 @@ La tabla~\ref{tabla:trazabilidad} relaciona cada requisito funcional del capítu
 \textbf{Req.} & \textbf{Implementación} & \textbf{Pruebas} & \textbf{Evidencia} \\
 \hline
 \endhead
-RF-01 & \texttt{Registro\allowbreak{}Controller}, \texttt{Registro\allowbreak{}Participante\allowbreak{}Service} & RegistroPublicoTest, Registro\allowbreak{}Sin\allowbreak{}Verificacion\allowbreak{}Test & Figura~\ref{fig:boceto_acceso}; capítulo~\ref{cap:resultados} \\ \hline
-RF-02 & \texttt{Sesion\allowbreak{}Controller}, \texttt{Recuperacion\allowbreak{}Contrasena} & AutenticacionTest, RecuperacionContrasenaTest, MantenimientoRecuperacionTest & Sección~\ref{sec:seguridad_autenticacion}; capítulo~\ref{cap:resultados} \\ \hline
+RF-01 & \texttt{Registro\allowbreak{}Controller}, \texttt{Registro\allowbreak{}Participante\allowbreak{}Service} & RegistroPublicoTest, Registro\allowbreak{}Sin\allowbreak{}Verificacion\allowbreak{}Test & Figura~\ref{fig:boceto_acceso}; anexo~\ref{anexo:entrega} \\ \hline
+RF-02 & \texttt{Sesion\allowbreak{}Controller}, \texttt{Recuperacion\allowbreak{}Contrasena} & AutenticacionTest, RecuperacionContrasenaTest, MantenimientoRecuperacionTest & Sección~\ref{sec:seguridad_autenticacion}; anexo~\ref{anexo:entrega} \\ \hline
 RF-03 & Middleware de rol y permiso, \texttt{Autorizacion\allowbreak{}Institucional} & AutorizacionInstitucionalTest & Sección~\ref{sec:evidencia_rechazos} \\ \hline
 RF-04 & \texttt{Catalogo\allowbreak{}Cursos\allowbreak{}Controller}, \texttt{Catalogo\allowbreak{}Cursos\allowbreak{}Service} & CatalogoCursosTest, InicioPublicoTest & Sección~\ref{sec:evidencia_flujo} \\ \hline
 RF-05 & \texttt{Gestion\allowbreak{}Oferta\allowbreak{}Service} & GestionOfertaTest, Gestion\allowbreak{}Oferta\allowbreak{}Edicion\allowbreak{}Test, Gestion\allowbreak{}Fechas\allowbreak{}Edicion\allowbreak{}Test & Sección~\ref{sec:evidencia_flujo} \\ \hline
@@ -41,62 +41,144 @@ RF-18 & \texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service} & Requis
 RF-19 & \texttt{Vigencia\allowbreak{}Acceso\allowbreak{}Service} & Vigencia\allowbreak{}Acceso\allowbreak{}Service\allowbreak{}Test, VigenciaMigrationTest & Sección~\ref{sec:evolucion_esquema} \\ \hline
 RF-20 & \texttt{Sesion\allowbreak{}Virtual\allowbreak{}Service}, \texttt{Asistencia\allowbreak{}Virtual\allowbreak{}Service}, \texttt{Agenda\allowbreak{}Instructor\allowbreak{}Service} & Gestion\allowbreak{}Sesiones\allowbreak{}Virtuales\allowbreak{}Test, AsistenciaVirtualTest, AgendaInstructorTest & Capítulo~\ref{cap:resultados} \\ \hline
 RF-21 & \texttt{Reportes\allowbreak{}Institucionales}, \texttt{Exportacion\allowbreak{}Reportes\allowbreak{}Controller} & ReportesInstitucionalesTest, ExportacionReportesTest & Capítulo~\ref{cap:resultados} \\ \hline
-RF-22 & \texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service} y evaluación diagnóstica & Requisitos\allowbreak{}Inscripcion\allowbreak{}Http\allowbreak{}Test & Sección~\ref{sec:backend_evaluaciones} \\ \hline
-RF-23 & \texttt{Politica\allowbreak{}Evaluacion} & PoliticasAcademicasTest & Figura~\ref{fig:estados_modulo} \\ \hline
+RF-22 & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Politica\allowbreak{}Evaluacion} & Recorrido\allowbreak{}Academico\allowbreak{}Test, Politicas\allowbreak{}Academicas\allowbreak{}Test & Figura~\ref{fig:estados_modulo} \\ \hline
 \end{longtable}
 \endgroup
 
 \chapter{Manuales de Aula Verde}
 \label{anexo:manuales-demo}
 
+Los manuales siguen la línea base \texttt{d73659d}. Cada procedimiento indica la precondición, la ruta en la interfaz o el comando, el resultado esperado y el error más común con su solución. Los nombres de menú se escriben con mayúscula inicial.
+
 \section{Manual técnico}
+\label{sec:manual_tecnico}
 
-\paragraph{Requisitos.} Para desarrollo se necesitan PHP 8.4 con las extensiones de PDO, Composer, Node.js para compilar los recursos con Vite, y Docker con Docker Compose para levantar el entorno completo.
+\paragraph{Requisitos.} PHP 8.4 con las extensiones de PDO, Composer, Node.js para compilar los recursos con Vite y Tailwind CSS, y Docker con Docker Compose v2.
 
-\paragraph{Instalación local.}
+\paragraph{Instalación local.} \emph{Precondición:} repositorio clonado; PHP 8.4 CLI en el equipo anfitrión; Docker Desktop con motor Linux (Windows) o Docker Engine con el plugin Compose (Linux), con soporte de \texttt{up -{}-wait}; y el puerto 8080 libre. El procedimiento sigue \texttt{docs/DOCKER.md}. Todos los comandos se ejecutan desde la raíz del repositorio.
 \begin{enumerate}
-    \item Clonar el repositorio y copiar el archivo de entorno de ejemplo. Definir claves, credenciales y nombres de volumen propios; el archivo de entorno nunca se versiona.
-    \item Levantar la composición local con \texttt{docker compose up -d}. Se inician la aplicación, el trabajador de correo, Mailpit, Nginx y MariaDB. MariaDB queda en una red interna sin puertos publicados.
-    \item Aplicar las migraciones con \texttt{php artisan migrate} dentro del contenedor de la aplicación y, solo en un entorno de demostración, cargar los datos ficticios con el seeder de demostración.
-    \item Comprobar el servicio con \texttt{docker compose ps}, \texttt{php artisan migrate:status} y una solicitud a \texttt{/up}. Los correos de desarrollo se consultan en la interfaz de Mailpit.
+    \item Crear los archivos privados del entorno local con \texttt{php scripts/docker-init.php}. El inicializador genera \texttt{.docker/\allowbreak{}local/\allowbreak{}app-mariadb.env} y \texttt{.docker/\allowbreak{}local/\allowbreak{}db-mariadb.env}, con una \texttt{APP\_KEY} persistente y contraseñas independientes para la aplicación y MariaDB (base \texttt{aula\_verde}). Estos archivos quedan fuera de Git; deben respaldarse de forma privada. Si ya existen, se omite este paso y se conservan.
+    \item Validar la composición sin imprimir variables: \texttt{docker compose -{}-env-file .env.docker.example config -{}-quiet}.
+    \item Construir e iniciar los servicios: \texttt{docker compose up -d -{}-build -{}-wait}. Se inician la aplicación, Nginx (publicado en \texttt{127.0.0.1:8080}), MariaDB (solo en la red interna \texttt{database}) y Mailpit (interfaz en \texttt{127.0.0.1:8025}). Comprobar con \texttt{docker compose ps}.
+    \item Aplicar las migraciones y comprobar la base: \texttt{docker compose exec -T app php artisan migrate -{}-force}, \texttt{docker compose exec -T app php artisan migrate:status} y \texttt{docker compose exec -T app php scripts/\allowbreak{}check-mariadb.php}.
+    \item Iniciar el trabajador de correo, que pertenece al perfil \texttt{mail}: \texttt{docker compose -{}-profile mail up -d -{}-build -{}-wait mail-worker}.
+    \item \emph{Resultado esperado:} \texttt{migrate:status} lista 46 migraciones aplicadas; \url{http://127.0.0.1:8080/up} y \url{http://127.0.0.1:8080/} responden 200; los correos de desarrollo aparecen en Mailpit.
+    \item \emph{Errores comunes:} el arranque falla porque faltan los archivos de \texttt{.docker/\allowbreak{}local}; solución: ejecutar el paso 1. El código de verificación no llega porque el trabajador de correo no está activo; solución: ejecutar el paso 5.
 \end{enumerate}
 
-\paragraph{Pruebas.} Ejecutar \texttt{php artisan test} o \texttt{vendor/bin/phpunit}. La suite usa SQLite en memoria y se niega a ejecutarse contra otra conexión o con la configuración en caché. Los ensayos de concurrencia se ejecutan por separado en un contenedor desechable de MariaDB.
+\paragraph{Datos de demostración.} Las migraciones y los seeders son explícitos. El Seeder de demostración se ejecuta sobre una base SQLite aislada y exige \texttt{AULA\_VERDE\_DEMO\_SEED=1}; los comandos están en \texttt{docs/DEMO\_SEEDER.md}. No debe ejecutarse sobre una base con datos reales.
 
-\paragraph{Opciones de configuración.} Las variables \texttt{PAGOS\_\allowbreak{}SIMULADOS\_\allowbreak{}ENABLED}, \texttt{LISTA\_\allowbreak{}ESPERA\_\allowbreak{}ENABLED} y \texttt{REQUISITOS\_\allowbreak{}DOCUMENTALES\_\allowbreak{}ENABLED} activan los procesos correspondientes. Los datos del responsable que aparecen en el aviso de privacidad se definen con las variables \texttt{INSTITUCIONAL\_*}.
+\paragraph{Pruebas.} Ejecutar \texttt{php artisan test} o \texttt{vendor/bin/phpunit}. \emph{Resultado esperado:} \texttt{OK (619 tests, 5873 assertions)} en la línea base. \emph{Error común:} la suite se niega a ejecutarse si la configuración está en caché o si la conexión no es SQLite en memoria; solución: \texttt{php artisan config:clear}. El ensayo de concurrencia se ejecuta aparte con \texttt{php scripts/probar-concurrencia-cancelacion.php}, que crea y elimina su propio contenedor de MariaDB.
 
-\paragraph{Producción.} La composición de producción agrega el planificador de tareas y sustituye Mailpit por el relay SMTP. Antes de cada actualización se sigue el procedimiento de la sección~\ref{sec:respaldo_actualizacion}: confirmar destino y versión, respaldar base de datos y archivos, verificar la huella del respaldo y restaurarlo en un entorno aislado, aplicar la actualización y las migraciones, y comprobar el servicio. El trabajador de correo debe permanecer activo para que se envíen los códigos y las invitaciones.
+\paragraph{Opciones de configuración.} \texttt{PAGOS\_\allowbreak{}SIMULADOS\_\allowbreak{}ENABLED}, \texttt{LISTA\_\allowbreak{}ESPERA\_\allowbreak{}ENABLED} y \texttt{REQUISITOS\_\allowbreak{}DOCUMENTALES\_\allowbreak{}ENABLED} activan los procesos correspondientes; \texttt{EMAIL\_\allowbreak{}VERIFICATION\_\allowbreak{}ENABLED}, la verificación del correo; y las variables \texttt{INSTITUCIONAL\_*}, los datos del aviso de privacidad. Tras cambiarlas en producción, regenerar la caché de configuración.
+
+\section{Manual de despliegue}
+\label{sec:manual_despliegue}
+
+\emph{Precondición:} servidor Linux con Docker Engine y Compose v2, dominio con registros A y AAAA hacia el servidor, cortafuegos que solo admita SSH y los puertos 80 y 443, y la configuración privada creada en \texttt{.docker/production} con permisos restringidos. El procedimiento completo está en \texttt{docs/DESPLIEGUE\_PRODUCCION.md}.
+\begin{enumerate}
+    \item Definir el atajo \texttt{dc} y validar la composición:
+\begin{lstlisting}[numbers=none]
+dc() { docker compose --env-file .docker/production/release.env \
+  -f compose.prod.yaml "$@"; }
+dc config --quiet
+\end{lstlisting}
+    \item Construir las imágenes con una etiqueta única de versión: \texttt{dc build app} y \texttt{dc build nginx}.
+    \item Emitir el certificado de Let's Encrypt con Certbot mientras el puerto 80 está libre e instalar el gancho de renovación.
+    \item Iniciar la base y la aplicación: \texttt{dc up -d -{}-no-build -{}-wait db app}; aplicar las migraciones con \texttt{dc exec -T app php artisan migrate -{}-force} y optimizar con \texttt{php artisan optimize}.
+    \item Validar Nginx con \texttt{dc run -{}-rm -{}-no-deps nginx nginx -t} e iniciarlo; iniciar el planificador y, con el relay SMTP configurado, el trabajador: \texttt{dc -{}-profile mail up -d -{}-no-build -{}-wait mail-worker}.
+    \item \emph{Resultado esperado:} \texttt{dc ps} muestra los servicios sanos, \texttt{migrate:status} lista 46 migraciones, HTTP redirige con 308 a HTTPS y \texttt{/up} responde 200.
+    \item \emph{Error común:} Nginx no arranca porque falta el certificado o su ruta no coincide con el dominio configurado. Solución: revisar el resultado de \texttt{nginx -t} y la ruta en \texttt{certs}.
+\end{enumerate}
+
+\section{Manual de respaldo y restauración}
+\label{sec:manual_respaldo}
+
+\emph{Precondición:} ventana de mantenimiento acordada, espacio suficiente para el respaldo y el atajo \texttt{dc} del manual de despliegue.
+
+\paragraph{Respaldo.}
+\begin{enumerate}
+    \item Suspender todos los procesos que escriben datos: \texttt{dc stop nginx mail-worker scheduler}. Sin Nginx, la aplicación deja de recibir solicitudes; su contenedor sigue en ejecución porque el paso 3 se ejecuta dentro de él.
+    \item Respaldar la base con \texttt{mariadb-dump} dentro del contenedor \texttt{db}, con la opción \texttt{-{}-single-transaction}.
+    \item Respaldar los archivos privados con \texttt{dc exec -T app tar -C /var/www/\allowbreak{}html/\allowbreak{}storage -czf - app}.
+    \item Generar las sumas con \texttt{sha256sum database.sql storage.tar.gz > SHA256SUMS}.
+    \item Cifrar la copia y transferirla fuera del servidor; conservar aparte los secretos y la \texttt{APP\_KEY}. Reanudar después los servicios suspendidos.
+    \item \emph{Resultado esperado:} \texttt{database.sql} no está vacío, \texttt{tar -tzf storage.tar.gz} lista los archivos y \texttt{sha256sum -c SHA256SUMS} devuelve \texttt{OK} para ambos.
+\end{enumerate}
+
+\paragraph{Reversión tras una actualización.}
+\begin{enumerate}
+    \item Si la actualización falla y el esquema sigue siendo compatible con el código anterior, volver a las imágenes de la versión anterior (\texttt{AULA\_RELEASE}) \emph{conservando los volúmenes actuales}; recrear primero la aplicación y después Nginx, y repetir las comprobaciones. No se restaura el respaldo, porque se perderían las escrituras posteriores a él.
+    \item Restaurar el respaldo solo ante una falla de datos o una migración parcial o incompatible que impida volver al código anterior.
+\end{enumerate}
+
+\paragraph{Restauración.}
+\begin{enumerate}
+    \item Crear un proyecto Compose con otro nombre (\texttt{-p aula-\allowbreak{}verde-\allowbreak{}restauracion}), volúmenes nuevos y sin Nginx público; comprobar las sumas con \texttt{sha256sum -c SHA256SUMS}; importar la base y los archivos.
+    \item Validar recuentos, relaciones, acceso a los archivos y descifrado con la \texttt{APP\_KEY} del respaldo antes de promover los volúmenes recuperados. Conservar intactos los volúmenes anteriores y acordar cómo conciliar las escrituras posteriores al punto de recuperación.
+    \item \emph{Error común:} la restauración no descifra sesiones ni códigos porque se usó otra \texttt{APP\_KEY}. Solución: restaurar con la clave conservada en el paso 5 del respaldo.
+\end{enumerate}
 
 \section{Manual del visitante y del participante}
 
 \begin{enumerate}
-    \item Abrir Cursos y filtrar por nombre, categoría o modalidad. La ficha muestra objetivos, fechas, costo, cupo y prerrequisitos.
-    \item Usar Crear cuenta con nombre, correo y contraseña. Al iniciar sesión, introducir el código de verificación recibido por correo. Si se olvida la contraseña, solicitar un código desde la recuperación y escribirlo en el formulario «Ya tengo un código».
-    \item Para inscribirse, elegir el grupo en la ficha. Si el curso exige prerrequisitos, presentar el examen diagnóstico o entregar la evidencia documental solicitada. En un curso gratuito, la inscripción se confirma al instante; en uno con costo, se reserva el lugar durante 24 horas y se registra la referencia del pago simulado.
-    \item Si el grupo está lleno, solicitar un lugar en la lista de espera y aceptar la oferta desde los avisos antes de que venza.
-    \item Desde Mis cursos, abrir el aula para consultar materiales, presentar prácticas, entregar actividades y presentar las evaluaciones finales de cada módulo. Si se agotan los intentos sin aprobar, completar las actividades de reforzamiento indicadas para abrir un nuevo ciclo.
-    \item Descargar la constancia desde el aula cuando la inscripción cumpla los criterios del curso. Para cancelar una inscripción elegible, abrir la confirmación y escribir el motivo.
+    \item \textbf{Consultar la oferta.} \emph{Ruta:} Cursos. Filtrar por nombre, categoría o modalidad. \emph{Resultado:} la ficha muestra objetivos, fechas, costo, cupo y requisitos.
+    \item \textbf{Crear la cuenta.} \emph{Ruta:} Crear cuenta. Capturar nombre, correo y una contraseña de al menos 12 caracteres. \emph{Resultado:} la sesión se inicia con perfil de Participante. Si la instalación exige verificar el correo, introducir el código recibido. \emph{Error común:} respuesta de demasiados intentos (HTTP 429) tras varios envíos seguidos; esperar un minuto.
+    \item \textbf{Recuperar la contraseña.} \emph{Ruta:} Iniciar sesión, enlace de recuperación. Solicitar el código y escribirlo en el formulario \say{Ya tengo un código}. \emph{Error común:} el código venció (30 minutos); solicitar otro después de 60 segundos.
+    \item \textbf{Inscribirse.} \emph{Precondición:} sesión iniciada y grupo con plazo abierto. \emph{Ruta:} ficha del curso, botón del grupo, confirmación. Si el curso exige requisitos, entregar la evidencia en PDF, JPG o PNG de hasta 5 MB. \emph{Resultado:} en un curso gratuito la inscripción se confirma; en uno con costo se reserva el lugar y se registra la referencia del pago simulado. \emph{Errores comunes:} \say{El grupo ya no tiene lugares disponibles} (otro participante ocupó el último lugar) y \say{Ya tienes historial de inscripción en este grupo} (no se admite reinscribirse en el mismo grupo).
+    \item \textbf{Lista de espera.} \emph{Precondición:} grupo lleno y función habilitada en la instalación. Solicitar el lugar y aceptar la oferta desde los avisos antes de que venza.
+    \item \textbf{Estudiar.} \emph{Ruta:} Mis cursos, Aula. Consultar materiales, presentar prácticas, entregar actividades y presentar las evaluaciones finales. \emph{Resultado:} si se agotan los intentos sin aprobar, el módulo pasa a reforzamiento; al acreditar las actividades indicadas se abre un nuevo ciclo.
+    \item \textbf{Constancia y cancelación.} Descargar la constancia desde el aula cuando haya sido emitida. Para cancelar, abrir la confirmación y escribir el motivo. \emph{Error común:} \say{Esta inscripción tiene historial académico o pagos revisados y no se puede cancelar}.
 \end{enumerate}
 
 \section{Manual de coordinación académica}
 
-Entrar en Gestión y elegir la institución. Crear la categoría, el curso, la edición y el grupo en ese orden, revisando modalidad, fechas, precio, cupo y prerrequisitos antes de publicar. En Contenido, crear los módulos, registrar los materiales con enlaces HTTPS y configurar las actividades: prácticas, evaluables, evaluación final con intentos y tiempo, actividades obligatorias de reforzamiento y, si el curso tiene prerrequisitos, el examen diagnóstico. Programar las sesiones virtuales del grupo y consultar los reportes de la institución.
+\emph{Precondición:} cuenta con rol de Coordinador y permiso \texttt{cursos.gestionar} en la institución.
+\begin{enumerate}
+    \item \emph{Ruta:} Gestión, elegir la institución. Crear en orden la categoría, el curso, la edición y el grupo, revisando modalidad, fechas, precio y cupo. \emph{Error común:} un grupo sin cupo positivo no admite inscripciones.
+    \item \emph{Ruta:} Contenido. Crear los módulos, registrar materiales con enlaces que empiecen por \texttt{https://} y configurar prácticas, actividades evaluables, evaluación final con intentos y tiempo, y actividades obligatorias de reforzamiento. \emph{Error común:} un enlace \texttt{http} o con usuario y contraseña se rechaza.
+    \item En el detalle del grupo, sección de instructores, asignar un instructor con perfil docente validado.
+    \item Programar las sesiones virtuales del grupo, registrar asistencias y consultar los reportes. \emph{Resultado:} los participantes ven la oferta publicada y sus contenidos.
+\end{enumerate}
 
 \section{Manual de instructor}
 
-Abrir la invitación recibida por correo, establecer la contraseña e iniciar sesión. En la agenda aparecen los grupos asignados y sus sesiones. Desde cada grupo, registrar la asistencia de las sesiones realizadas, revisar las entregas, asignar la calificación con retroalimentación y dar seguimiento a los participantes en reforzamiento.
+\begin{enumerate}
+    \item Abrir la invitación recibida por correo (vigente 12 horas), establecer la contraseña e iniciar sesión. \emph{Error común:} invitación vencida; solicitar una nueva a la administración.
+    \item En la agenda, consultar los grupos asignados y sus sesiones.
+    \item Desde cada grupo, registrar la asistencia, revisar las entregas y asignar la calificación con retroalimentación. \emph{Resultado:} la calificación se refleja en el avance del participante.
+\end{enumerate}
 
 \section{Manual de administración institucional}
 
-Abrir Gestión y seleccionar la institución. En Usuarios y accesos, dar de alta al personal (Coordinador o Instructor) y revisar el estado de cada invitación. En Grupos, revisar las inscripciones, aprobar o rechazar las evidencias de requisitos y los pagos simulados, realizar cancelaciones autorizadas y emitir constancias. En Reportes, filtrar la información, consultar el tablero y exportar el listado en CSV. El historial muestra quién realizó cada operación.
+\emph{Precondición:} cuenta con rol de Administrador en una institución activa.
+\begin{enumerate}
+    \item \emph{Ruta:} Gestión, Usuarios y accesos. Invitar al personal (Coordinador o Instructor) y revisar el estado de cada invitación.
+    \item \emph{Ruta:} Grupos. Revisar inscripciones, aprobar o rechazar evidencias de requisitos y pagos simulados, y realizar cancelaciones autorizadas.
+    \item Emitir la constancia de una inscripción elegible. \emph{Error común:} el sistema enumera las condiciones pendientes (módulos sin acreditar o asistencia insuficiente) y no emite.
+    \item \emph{Ruta:} Reportes. Filtrar, consultar el tablero y exportar el listado en CSV. El historial muestra quién realizó cada operación.
+\end{enumerate}
 
+\newpage
 \section{Manual de superadministración}
 
-Abrir Administración global. En Instituciones, registrar o actualizar cada institución. En Cuentas, invitar a los administradores institucionales y gestionar las asignaciones de roles. Las operaciones sensibles solicitan de nuevo la contraseña. El historial global identifica al responsable y el alcance de cada cambio.
+\begin{enumerate}
+    \item \emph{Ruta:} Administración global, Instituciones. Registrar o actualizar cada institución.
+    \item \emph{Ruta:} Cuentas. Invitar a los administradores institucionales y gestionar los roles globales.
+    \item \emph{Resultado:} las operaciones sensibles solicitan de nuevo la contraseña y quedan en el historial global. \emph{Error común:} el sistema impide retirar los privilegios propios o dejar el sistema sin un Superadministrador activo.
+\end{enumerate}
 
 \chapter{Declaración del uso de inteligencia artificial}
 \label{anexo:declaracion_ia}
 
-Durante el desarrollo del sistema y la elaboración de esta memoria se utilizaron los asistentes de inteligencia artificial Codex, de OpenAI, y Claude, de Anthropic. Se emplearon para consultar y revisar el código del repositorio, proponer y revisar cambios, preparar datos ficticios, automatizar comprobaciones de la demostración, elaborar diagramas y apoyar la redacción y la corrección de estilo del documento.
+Durante el desarrollo del sistema y la elaboración de esta memoria se utilizaron las siguientes herramientas de inteligencia artificial:
+
+\begin{itemize}
+    \item \textbf{Codex, de OpenAI.} Consulta y revisión del código del repositorio, propuesta y revisión de cambios, preparación de datos ficticios y automatización de comprobaciones de la demostración.
+    \item \textbf{Claude, de Anthropic.} Revisión del código y de la documentación, elaboración de diagramas, generación de evidencia técnica reproducible en entorno aislado y apoyo en la redacción y la corrección de estilo de la memoria.
+    \item \textbf{GitHub Copilot, de GitHub.} Apoyo en la actualización de dependencias y en la revisión del código.
+\newpage
+    \item \textbf{Gemini, de Google, y ChatGPT, de OpenAI.} Revisión crítica del borrador de la memoria, cuyos hallazgos se contrastaron con el código y las evidencias antes de incorporarlos.
+\end{itemize}
 
 Las capturas proceden del sistema en ejecución y los resultados, de comandos y solicitudes ejecutados sobre los escenarios descritos. El equipo autor revisó, verificó y aprobó el código y el contenido incorporados, y asume la responsabilidad de la versión final. La validación académica corresponde al director y al asesor de la memoria.

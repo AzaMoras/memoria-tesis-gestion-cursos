@@ -41,6 +41,10 @@ function Pandoc(doc)
       portada:insert(b)
     elseif s == 'ZZSALTOZZ' then
       salida:insert(salto)
+    elseif s == 'ZZAUTORIZACIONZZ' then
+      local f = assert(io.open('build/word-src/autorizacion.xml', 'r'))
+      salida:insert(pandoc.RawBlock('openxml', f:read('a')))
+      f:close()
     elseif s == 'ZZTOCZZ' then
       salida:insert(indice)
     elseif s == 'ZZREFSZZ' then
