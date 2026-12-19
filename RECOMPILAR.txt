@@ -1,0 +1,12 @@
+﻿Fuentes de Aula Verde, 18 de diciembre de 2026
+
+Requisitos: una distribución TeX Live o TinyTeX con latexmk, pdfLaTeX, Biber,
+babel español, biblatex, TikZ, longtable, tabularx, graphicx y pdfpages.
+La memoria usa las rutas relativas de este directorio.
+
+1. latexmk -pdf -interaction=nonstopmode -halt-on-error tesis.tex
+2. pdflatex -interaction=nonstopmode -halt-on-error -jobname=Aula-Verde-Autorizacion-Impresion autorizacion-impresion.tex
+3. pdflatex -interaction=nonstopmode -halt-on-error -jobname=Aula-Verde-Portada-Empastado portada-empastado.tex
+
+El segundo paso extrae la hoja de autorizacion de impresion (pagina II) del PDF principal.
+El interior usa papel Carta. La cubierta separada mide 250 x 290 mm.

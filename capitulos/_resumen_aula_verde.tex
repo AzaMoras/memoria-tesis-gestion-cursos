@@ -1,6 +1,9 @@
 \preliminar{Resumen}
-\emph{Versión provisional pendiente de revisión.}
 
-Aula Verde es un sistema web para gestionar cursos e inscripciones en instituciones de capacitación. Su objetivo es facilitar la coordinación de los procesos académicos y administrativos. La memoria describe los requisitos para administrar usuarios, organizar la oferta de cursos, registrar inscripciones y dar seguimiento a los pagos y al avance académico de los participantes.
+Aula Verde es un sistema web que centraliza la gestión administrativa y académica de cursos completamente virtuales impartidos por distintas instituciones. Responde a un problema frecuente en los centros de capacitación pequeños: la oferta, las solicitudes, los comprobantes, los cupos y el avance de los participantes se registran en herramientas separadas, lo que dificulta asignar lugares sin errores y explicar cada decisión.
 
-El diseño utiliza Laravel y MariaDB. La arquitectura combina el patrón Modelo-Vista-Controlador con una capa de servicios que reúne las reglas de negocio. Los roles y permisos determinan qué operaciones puede realizar cada usuario.
+El sistema se desarrolló con PHP 8.4, Laravel 13 y MariaDB, mediante una arquitectura Modelo-Vista-Controlador complementada con una capa de servicios. Integra un portal público con catálogo, el autorregistro de participantes, cinco roles con permisos comprobados en el servidor según la institución y la titularidad de cada registro, la inscripción con control transaccional del cupo, los requisitos con evidencias, los pagos simulados, la lista de espera, un aula virtual con actividades, asistencia y constancias internas en PDF, y reportes con exportación a CSV y consulta JSON.
+
+El trabajo siguió un desarrollo iterativo organizado con Issues y solicitudes de integración en GitHub, con pruebas automatizadas en cada incremento. La aplicación se distribuye en contenedores Docker y se publicó en un servidor privado virtual con HTTPS. Las evidencias de funcionamiento proceden de la instalación pública y de una demostración local con datos ficticios.
+
+\medskip\noindent\textbf{Palabras clave:} capacitación virtual, inscripciones, Laravel, control de acceso, Docker.

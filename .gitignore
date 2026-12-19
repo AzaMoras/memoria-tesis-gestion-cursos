@@ -20,3 +20,6 @@
 *.bcf-SAVE-ERROR
 *.bbl-SAVE-ERROR
 *.lol
+
+# Compilación local
+build/

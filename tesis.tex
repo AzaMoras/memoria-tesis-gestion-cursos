@@ -1,10 +1,11 @@
-\documentclass[12pt, oneside,openright]{report} %Letter,
+\documentclass[12pt, letterpaper, oneside,openright]{report} %Letter,
 
 \usepackage[left=2.54cm, right=2.54cm, top=2.54cm, bottom=2.54cm]{geometry}
 \usepackage[spanish]{babel}
 \usepackage[table]{xcolor}
 \usepackage{algpseudocode}
 \usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
 \usepackage{algorithm}
 \usepackage{fancyhdr}
 \usepackage{setspace}
@@ -58,32 +59,46 @@
   \chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
 
 \usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
 \IfFileExists{csquotes.sty}{\usepackage{csquotes}}{}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlength{\emergencystretch}{3em}
 \begin{document}
 \renewcommand{\listtablename}{Índice de tablas}
 \renewcommand{\tablename}{Tabla}
-\hypersetup{pageanchor=false}
+\hypersetup{pageanchor=false,pdftitle={Aula Verde: Sistema de Gestión de Cursos e Inscripciones en Línea},pdfauthor={Arturo Azael Morales García; Perla Esmeralda Gonzalez Zavala; Marco Isbén Castañeda García},pdfsubject={Memoria de titulación},pdfkeywords={capacitación virtual, Laravel, redes digitales, inscripciones}}
 \begin{titlepage}
 \centering
-\includegraphics[width=7cm]{imagenes/logo_uptex_nuevo.png}\par
-\vfill
-{\LARGE\bfseries UNIVERSIDAD POLITÉCNICA DE TEXCOCO\par}
-\vfill
+\includegraphics[width=6.5cm]{imagenes/logo_uptex_nuevo.png}\par
+\vspace{1cm}
+{\LARGE\bfseries UNIVERSIDAD POLITÉCNICA\\[2mm] DE TEXCOCO\par}
+\vspace{1.6cm}
 {\Large\bfseries Aula Verde: Sistema de Gestión de Cursos e Inscripciones en Línea\par}
-\vfill
+\vspace{1.2cm}
 {\large\bfseries M E M O R I A\par}
-% Incorporar título y carrera cuando se confirmen.
+\vspace{0.8cm}
+{\bfseries Requisito parcial para obtener el título de:\par}
+\medskip
+{\bfseries TÉCNICO SUPERIOR UNIVERSITARIO EN INFRAESTRUCTURA DE REDES DIGITALES\par}
+\medskip
+{\normalsize Microcredencial en desarrollo web\par}
+\vspace{1cm}
+{\bfseries P R E S E N T A N:\par}
+\medskip
+\input{capitulos/_integrantes}
+\vspace{0.8cm}
+{\bfseries DIRECTOR DE MEMORIA\par}
+\smallskip
+Mtro. Ángel Salazar Álvarez\par
+\vspace{0.5cm}
+{\bfseries ASESOR\par}
+\smallskip
+Ing. Jorge Alfonso Mandujano Moreno\par
 \vfill
-\textbf{P R E S E N T A N}\par\medskip
-Arturo Azael Morales García\\[2mm]
-Perla Esmeralda Gonzalez Zavala\\[2mm]
-Marco Isbén Castañeda García\par
-% Incorporar la dirección de memoria una vez confirmada.
-\vfill
-TEXCOCO, EDO. MÉX.\hfill ENERO 2027
+TEXCOCO, EDO. MÉX.\hfill DICIEMBRE 2026
 \end{titlepage}
+
 
 \pagenumbering{Roman}
 \setcounter{page}{2}
@@ -93,11 +108,13 @@ TEXCOCO, EDO. MÉX.\hfill ENERO 2027
 \input{capitulos/_agradecimientos}
 \input{capitulos/_resumen_aula_verde}
 \input{capitulos/_abstract_aula_verde}
+\input{capitulos/_glosario}
 \tableofcontents
 \listoffigures
 \listoftables
 \clearpage
 \pagenumbering{arabic}
+\input{capitulos/introduccion}
 \input{capitulos/capitulo1}
 \input{capitulos/capitulo2}
 \input{capitulos/capitulo3}
@@ -106,4 +123,6 @@ TEXCOCO, EDO. MÉX.\hfill ENERO 2027
 \printbibliography[heading=bibintoc,title={Referencias}]
 \appendix
 \input{capitulos/anexos}
+\input{capitulos/anexo-trazabilidad-manuales}
+\input{capitulos/anexo-entrega}
 \end{document}

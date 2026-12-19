@@ -1,6 +1,9 @@
 \preliminar{Abstract}
-\emph{Provisional draft pending review.}
 
-Aula Verde is a web application for managing courses and enrollment at training institutions. It aims to help staff coordinate academic and administrative processes. This report describes the requirements for managing user accounts, organizing course offerings, registering participants, and tracking payments and academic progress.
+Aula Verde is a web system that centralizes the administrative and academic management of fully online courses offered by different institutions. It addresses a common problem in small training centers: course offerings, applications, payment receipts, group capacity, and participant progress are recorded in separate tools, which makes it difficult to assign seats without errors and to explain each decision.
 
-The design uses Laravel and MariaDB. It combines the Model-View-Controller pattern with a service layer that centralizes business rules. Roles and permissions determine which operations each user can perform.
+The system was built with PHP 8.4, Laravel 13, and MariaDB, using a Model-View-Controller architecture complemented by a service layer. It includes a public portal with a course catalog, participant self-registration, five roles whose permissions are enforced on the server according to institution and record ownership, enrollment with transactional capacity control, entry requirements with evidence, simulated payments, a waiting list, a virtual classroom with activities, attendance, and internal PDF certificates, and reports with CSV export and a JSON endpoint.
+
+The team followed an iterative process organized through GitHub issues and pull requests, with automated tests for each increment. The application is packaged in Docker containers and was deployed on a virtual private server with HTTPS. The evidence of operation comes from the public installation and from a local demonstration with fictitious data.
+
+\medskip\noindent\textbf{Keywords:} online training, enrollment, Laravel, access control, Docker.
