@@ -1,0 +1,46 @@
+\chapter{Evidencia de la instalación pública y correspondencia con la rúbrica}
+\label{anexo:entrega}
+
+Las figuras siguientes muestran las páginas públicas de Aula Verde en \url{https://aulaverde.tech}, capturadas el 18 de diciembre de 2026 sin iniciar sesión ni enviar formularios. Los recorridos autenticados se muestran en la sección~\ref{sec:evidencias_funcionamiento} y en el capítulo~\ref{cap:resultados}.
+
+\newcommand{\capturaprod}[3]{%
+  \begin{figure}[!htbp]\centering
+  \includegraphics[width=0.94\linewidth]{imagenes/evidencias/produccion-20261218/#1.png}
+  \caption{#2}\label{fig:prod-#1}
+  \smallskip\par\footnotesize Fuente: Aula Verde en Hostinger, 18 de diciembre de 2026. #3
+  \end{figure}}
+\capturaprod{inicio}{Página de inicio de Aula Verde en producción}{Portada pública consultada mediante HTTPS.}
+\capturaprod{catalogo}{Catálogo público en producción}{Consulta de la oferta educativa ficticia incorporada.}
+\capturaprod{ficha}{Ficha pública de un curso ficticio en producción}{Consulta del detalle y de sus condiciones de oferta.}
+\capturaprod{registro}{Formulario de registro público en producción}{Pantalla consultada sin enviar datos.}
+\capturaprod{ingreso}{Formulario de autenticación en producción}{Pantalla consultada sin iniciar sesión.}
+\capturaprod{recuperacion}{Formulario público de solicitud de recuperación}{Pantalla consultada sin solicitar un código.}
+\clearpage
+
+\section{Correspondencia con la rúbrica de sexto cuatrimestre}
+
+La tabla~\ref{tab:rubrica} indica dónde se atiende cada frente de la rúbrica de sexto cuatrimestre~\cite{uptexReq6}.
+
+\begingroup
+\small
+\begin{longtable}{|L{3.6cm}|L{11.4cm}|}
+\caption{Correspondencia de la memoria con la rúbrica de sexto cuatrimestre.}\label{tab:rubrica}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Frente} & \textbf{Dónde se atiende} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Frente} & \textbf{Dónde se atiende} \\ \hline
+\endhead
+Sitio público y cuentas & Portal, catálogo, registro, verificación por código y recuperación: secciones~\ref{sec:seguridad_autenticacion} y~\ref{sec:resultados_funcionales}; figuras~\ref{fig:prod-inicio} a~\ref{fig:prod-recuperacion}. \\ \hline
+Roles y flujo central & Matriz de roles (tabla~\ref{tabla:matriz_roles}), diagramas de actividad y de estados (sección~\ref{sec:modelado}) e inscripción con control de cupo (sección~\ref{sec:desarrollo_backend}). \\ \hline
+Consultas y reportes & Cinco reportes, tablero, exportación CSV y consulta JSON mediante \texttt{fetch} (figura~\ref{fig:res_ocupacion}). \\ \hline
+Base de datos & Modelo entidad-relación, diccionario de datos, normalización e integridad referencial (sección~\ref{sec:base_datos}). \\ \hline
+Seguridad & Autenticación, autorización en el servidor, CSRF, validación, cabeceras y auditoría (sección~\ref{sec:seguridad}). \\ \hline
+Pruebas & Estrategia, cobertura funcional, resultados y concurrencia (sección~\ref{sec:pruebas_validacion}); trazabilidad (anexo~\ref{anexo:verificacion-demo}). \\ \hline
+Contenedores y despliegue & Docker, redes, volúmenes, HTTPS, correo y respaldo (sección~\ref{sec:despliegue_docker}). \\ \hline
+Documentación & Manual técnico y manuales por rol (anexo~\ref{anexo:manuales-demo}); diagramas editables en TikZ dentro de las fuentes LaTeX. \\ \hline
+Colaboración & Organización del equipo, Issues con criterios de aceptación y solicitudes de integración (sección~\ref{sec:metodologia}). \\ \hline
+\end{longtable}
+\endgroup

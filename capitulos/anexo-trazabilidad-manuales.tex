@@ -1,0 +1,102 @@
+\chapter{Matriz de trazabilidad}
+\label{anexo:verificacion-demo}
+
+La tabla~\ref{tabla:trazabilidad} relaciona cada requisito funcional del capítulo~\ref{cap:desarrollo} con los componentes que lo implementan, las clases de prueba que lo comprueban y la evidencia que lo muestra. Las rutas de los componentes son relativas al repositorio del sistema.
+
+\begingroup
+\setstretch{1}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{1.3cm}|L{5.0cm}|L{5.2cm}|L{3.9cm}|}
+\caption{Trazabilidad de requisitos funcionales.}\label{tabla:trazabilidad}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Req.} & \textbf{Implementación} & \textbf{Pruebas} & \textbf{Evidencia} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Req.} & \textbf{Implementación} & \textbf{Pruebas} & \textbf{Evidencia} \\
+\hline
+\endhead
+RF-01 & \texttt{Registro\allowbreak{}Controller}, \texttt{Registro\allowbreak{}Participante\allowbreak{}Service} & RegistroPublicoTest, Registro\allowbreak{}Sin\allowbreak{}Verificacion\allowbreak{}Test & Figura~\ref{fig:boceto_acceso}; capítulo~\ref{cap:resultados} \\ \hline
+RF-02 & \texttt{Sesion\allowbreak{}Controller}, \texttt{Recuperacion\allowbreak{}Contrasena} & AutenticacionTest, RecuperacionContrasenaTest, MantenimientoRecuperacionTest & Sección~\ref{sec:seguridad_autenticacion}; capítulo~\ref{cap:resultados} \\ \hline
+RF-03 & Middleware de rol y permiso, \texttt{Autorizacion\allowbreak{}Institucional} & AutorizacionInstitucionalTest & Sección~\ref{sec:evidencia_rechazos} \\ \hline
+RF-04 & \texttt{Catalogo\allowbreak{}Cursos\allowbreak{}Controller}, \texttt{Catalogo\allowbreak{}Cursos\allowbreak{}Service} & CatalogoCursosTest, InicioPublicoTest & Sección~\ref{sec:evidencia_flujo} \\ \hline
+RF-05 & \texttt{Gestion\allowbreak{}Oferta\allowbreak{}Service} & GestionOfertaTest, Gestion\allowbreak{}Oferta\allowbreak{}Edicion\allowbreak{}Test, Gestion\allowbreak{}Fechas\allowbreak{}Edicion\allowbreak{}Test & Sección~\ref{sec:evidencia_flujo} \\ \hline
+RF-06 & \texttt{Asignacion\allowbreak{}Instructor\allowbreak{}Service}, \texttt{Consulta\allowbreak{}Instructores\allowbreak{}Grupo\allowbreak{}Service} & Consulta\allowbreak{}Instructores\allowbreak{}Grupo\allowbreak{}Test, Periodos\allowbreak{}Instructor\allowbreak{}Migration\allowbreak{}Test & Tabla~\ref{tabla:matriz_roles} \\ \hline
+RF-07 & \texttt{Inscripcion\allowbreak{}Service::inscribir} & InscripcionServiceTest, InscripcionGratuitaTest, Inscripcion\allowbreak{}Gratuita\allowbreak{}Service\allowbreak{}Test & Figura~\ref{fig:actividad_inscripcion}; sección~\ref{sec:evidencia_flujo} \\ \hline
+RF-08 & \texttt{Inscripcion\allowbreak{}Service} con bloqueo de filas & InscripcionServiceTest, CancelacionInscripcionTest; ensayo de concurrencia en MariaDB & Sección~\ref{sec:resultados_limites_pruebas} \\ \hline
+RF-09 & \texttt{Lista\allowbreak{}Espera\allowbreak{}Service} & Lista\allowbreak{}Espera\allowbreak{}Http\allowbreak{}Test & Figura~\ref{fig:actividad_cancelacion} \\ \hline
+RF-10 & \texttt{PagoService}, \texttt{Pago\allowbreak{}Simulado\allowbreak{}Service} & PagoServiceTest, Pagos\allowbreak{}Simulados\allowbreak{}Http\allowbreak{}Test, ImportesTest & Figura~\ref{fig:actividad_pago} \\ \hline
+RF-11 & \texttt{Contenido\allowbreak{}Curso\allowbreak{}Service}, \texttt{Aula\allowbreak{}Virtual\allowbreak{}Service} & ContenidoCursoTest, UrlMaterialTest, AulaVirtualTest & Sección~\ref{sec:evidencia_flujo} \\ \hline
+RF-12 & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Evaluacion\allowbreak{}Service}, \texttt{Politica\allowbreak{}Evaluacion} & RecorridoAcademicoTest, EvaluacionServiceTest, PoliticasAcademicasTest & Figura~\ref{fig:boceto_calificaciones} \\ \hline
+RF-13 & \texttt{Constancia\allowbreak{}Service} & ConstanciaServiceTest, RecorridoAcademicoTest & Capítulo~\ref{cap:resultados} \\ \hline
+RF-14 & \texttt{Auditoria\allowbreak{}Service} & AuditoriaServiceTest & Sección~\ref{sec:servicios_negocio} \\ \hline
+RF-15 & \texttt{Verificacion\allowbreak{}Correo}, \texttt{Verificar\allowbreak{}Correo\allowbreak{}Si\allowbreak{}Habilitado} & Verificacion\allowbreak{}Correo\allowbreak{}Privado\allowbreak{}Test, Registro\allowbreak{}Sin\allowbreak{}Verificacion\allowbreak{}Test & Sección~\ref{sec:seguridad_autenticacion} \\ \hline
+RF-16 & \texttt{Administracion\allowbreak{}Global\allowbreak{}Service}, \texttt{Superadministradores\allowbreak{}Service} & AdministracionGlobalTest, PanelGlobalTest, SuperadministradorTest & Tabla~\ref{tabla:matriz_roles} \\ \hline
+RF-17 & \texttt{Administracion\allowbreak{}Usuarios\allowbreak{}Service}, \texttt{Invitaciones\allowbreak{}Cuenta} & Gestion\allowbreak{}Usuarios\allowbreak{}Http\allowbreak{}Test, Administracion\allowbreak{}Usuarios\allowbreak{}Service\allowbreak{}Test, InvitacionesCuentaTest & Tabla~\ref{tabla:matriz_roles} \\ \hline
+RF-18 & \texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service} & Requisitos\allowbreak{}Inscripcion\allowbreak{}Http\allowbreak{}Test & Sección~\ref{sec:resultados_funcionales} \\ \hline
+RF-19 & \texttt{Vigencia\allowbreak{}Acceso\allowbreak{}Service} & Vigencia\allowbreak{}Acceso\allowbreak{}Service\allowbreak{}Test, VigenciaMigrationTest & Sección~\ref{sec:evolucion_esquema} \\ \hline
+RF-20 & \texttt{Sesion\allowbreak{}Virtual\allowbreak{}Service}, \texttt{Asistencia\allowbreak{}Virtual\allowbreak{}Service}, \texttt{Agenda\allowbreak{}Instructor\allowbreak{}Service} & Gestion\allowbreak{}Sesiones\allowbreak{}Virtuales\allowbreak{}Test, AsistenciaVirtualTest, AgendaInstructorTest & Capítulo~\ref{cap:resultados} \\ \hline
+RF-21 & \texttt{Reportes\allowbreak{}Institucionales}, \texttt{Exportacion\allowbreak{}Reportes\allowbreak{}Controller} & ReportesInstitucionalesTest, ExportacionReportesTest & Capítulo~\ref{cap:resultados} \\ \hline
+RF-22 & \texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service} y evaluación diagnóstica & Requisitos\allowbreak{}Inscripcion\allowbreak{}Http\allowbreak{}Test & Sección~\ref{sec:backend_evaluaciones} \\ \hline
+RF-23 & \texttt{Politica\allowbreak{}Evaluacion} & PoliticasAcademicasTest & Figura~\ref{fig:estados_modulo} \\ \hline
+\end{longtable}
+\endgroup
+
+\chapter{Manuales de Aula Verde}
+\label{anexo:manuales-demo}
+
+\section{Manual técnico}
+
+\paragraph{Requisitos.} Para desarrollo se necesitan PHP 8.4 con las extensiones de PDO, Composer, Node.js para compilar los recursos con Vite, y Docker con Docker Compose para levantar el entorno completo.
+
+\paragraph{Instalación local.}
+\begin{enumerate}
+    \item Clonar el repositorio y copiar el archivo de entorno de ejemplo. Definir claves, credenciales y nombres de volumen propios; el archivo de entorno nunca se versiona.
+    \item Levantar la composición local con \texttt{docker compose up -d}. Se inician la aplicación, el trabajador de correo, Mailpit, Nginx y MariaDB. MariaDB queda en una red interna sin puertos publicados.
+    \item Aplicar las migraciones con \texttt{php artisan migrate} dentro del contenedor de la aplicación y, solo en un entorno de demostración, cargar los datos ficticios con el seeder de demostración.
+    \item Comprobar el servicio con \texttt{docker compose ps}, \texttt{php artisan migrate:status} y una solicitud a \texttt{/up}. Los correos de desarrollo se consultan en la interfaz de Mailpit.
+\end{enumerate}
+
+\paragraph{Pruebas.} Ejecutar \texttt{php artisan test} o \texttt{vendor/bin/phpunit}. La suite usa SQLite en memoria y se niega a ejecutarse contra otra conexión o con la configuración en caché. Los ensayos de concurrencia se ejecutan por separado en un contenedor desechable de MariaDB.
+
+\paragraph{Opciones de configuración.} Las variables \texttt{PAGOS\_\allowbreak{}SIMULADOS\_\allowbreak{}ENABLED}, \texttt{LISTA\_\allowbreak{}ESPERA\_\allowbreak{}ENABLED} y \texttt{REQUISITOS\_\allowbreak{}DOCUMENTALES\_\allowbreak{}ENABLED} activan los procesos correspondientes. Los datos del responsable que aparecen en el aviso de privacidad se definen con las variables \texttt{INSTITUCIONAL\_*}.
+
+\paragraph{Producción.} La composición de producción agrega el planificador de tareas y sustituye Mailpit por el relay SMTP. Antes de cada actualización se sigue el procedimiento de la sección~\ref{sec:respaldo_actualizacion}: confirmar destino y versión, respaldar base de datos y archivos, verificar la huella del respaldo y restaurarlo en un entorno aislado, aplicar la actualización y las migraciones, y comprobar el servicio. El trabajador de correo debe permanecer activo para que se envíen los códigos y las invitaciones.
+
+\section{Manual del visitante y del participante}
+
+\begin{enumerate}
+    \item Abrir Cursos y filtrar por nombre, categoría o modalidad. La ficha muestra objetivos, fechas, costo, cupo y prerrequisitos.
+    \item Usar Crear cuenta con nombre, correo y contraseña. Al iniciar sesión, introducir el código de verificación recibido por correo. Si se olvida la contraseña, solicitar un código desde la recuperación y escribirlo en el formulario «Ya tengo un código».
+    \item Para inscribirse, elegir el grupo en la ficha. Si el curso exige prerrequisitos, presentar el examen diagnóstico o entregar la evidencia documental solicitada. En un curso gratuito, la inscripción se confirma al instante; en uno con costo, se reserva el lugar durante 24 horas y se registra la referencia del pago simulado.
+    \item Si el grupo está lleno, solicitar un lugar en la lista de espera y aceptar la oferta desde los avisos antes de que venza.
+    \item Desde Mis cursos, abrir el aula para consultar materiales, presentar prácticas, entregar actividades y presentar las evaluaciones finales de cada módulo. Si se agotan los intentos sin aprobar, completar las actividades de reforzamiento indicadas para abrir un nuevo ciclo.
+    \item Descargar la constancia desde el aula cuando la inscripción cumpla los criterios del curso. Para cancelar una inscripción elegible, abrir la confirmación y escribir el motivo.
+\end{enumerate}
+
+\section{Manual de coordinación académica}
+
+Entrar en Gestión y elegir la institución. Crear la categoría, el curso, la edición y el grupo en ese orden, revisando modalidad, fechas, precio, cupo y prerrequisitos antes de publicar. En Contenido, crear los módulos, registrar los materiales con enlaces HTTPS y configurar las actividades: prácticas, evaluables, evaluación final con intentos y tiempo, actividades obligatorias de reforzamiento y, si el curso tiene prerrequisitos, el examen diagnóstico. Programar las sesiones virtuales del grupo y consultar los reportes de la institución.
+
+\section{Manual de instructor}
+
+Abrir la invitación recibida por correo, establecer la contraseña e iniciar sesión. En la agenda aparecen los grupos asignados y sus sesiones. Desde cada grupo, registrar la asistencia de las sesiones realizadas, revisar las entregas, asignar la calificación con retroalimentación y dar seguimiento a los participantes en reforzamiento.
+
+\section{Manual de administración institucional}
+
+Abrir Gestión y seleccionar la institución. En Usuarios y accesos, dar de alta al personal (Coordinador o Instructor) y revisar el estado de cada invitación. En Grupos, revisar las inscripciones, aprobar o rechazar las evidencias de requisitos y los pagos simulados, realizar cancelaciones autorizadas y emitir constancias. En Reportes, filtrar la información, consultar el tablero y exportar el listado en CSV. El historial muestra quién realizó cada operación.
+
+\section{Manual de superadministración}
+
+Abrir Administración global. En Instituciones, registrar o actualizar cada institución. En Cuentas, invitar a los administradores institucionales y gestionar las asignaciones de roles. Las operaciones sensibles solicitan de nuevo la contraseña. El historial global identifica al responsable y el alcance de cada cambio.
+
+\chapter{Declaración del uso de inteligencia artificial}
+\label{anexo:declaracion_ia}
+
+Durante el desarrollo del sistema y la elaboración de esta memoria se utilizaron los asistentes de inteligencia artificial Codex, de OpenAI, y Claude, de Anthropic. Se emplearon para consultar y revisar el código del repositorio, proponer y revisar cambios, preparar datos ficticios, automatizar comprobaciones de la demostración, elaborar diagramas y apoyar la redacción y la corrección de estilo del documento.
+
+Las capturas proceden del sistema en ejecución y los resultados, de comandos y solicitudes ejecutados sobre los escenarios descritos. El equipo autor revisó, verificó y aprobó el código y el contenido incorporados, y asume la responsabilidad de la versión final. La validación académica corresponde al director y al asesor de la memoria.

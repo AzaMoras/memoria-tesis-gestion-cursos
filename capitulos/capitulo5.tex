@@ -1,1 +1,54 @@
 \chapter{Conclusiones y recomendaciones}
+\label{cap:conclusiones}
+
+Aula Verde reúne en un solo sistema web la oferta de cursos virtuales, las inscripciones y las decisiones administrativas y académicas que antes se registraban por separado. Con un modelo de datos compartido, el cupo, el pago, el acceso al aula y la acreditación dependen de las mismas reglas, y cada decisión queda registrada con su responsable. La separación entre controladores, servicios y persistencia permitió probar esas reglas de manera aislada y repetible.
+
+\section{Conclusiones por objetivo específico}
+\label{sec:conclusiones_objetivos}
+
+\begin{enumerate}
+    \item \textbf{Análisis.} Los requisitos se organizaron por actor y por proceso. Distinguir identidad, autorización, elegibilidad, pago y acreditación permitió expresar reglas comprobables para cada transición de estado y vincular cada requisito con su implementación y sus pruebas.
+    \item \textbf{Diseño.} La arquitectura MVC con capa de servicios, el modelo relacional en tercera forma normal y la matriz de cinco roles definen cómo se comparte la información sin conceder privilegios fuera de cada institución. Los diagramas, el diccionario de datos y los bocetos documentan esas decisiones.
+    \item \textbf{Implementación.} El sistema cubre el ciclo completo de un curso virtual: publicación, inscripción con control de cupo, requisitos y diagnóstico, pago simulado, lista de espera, aula, evaluaciones con reforzamiento, sesiones, constancias y reportes. Las operaciones que comparten recursos se ejecutan en transacciones con bloqueo de filas.
+    \item \textbf{Verificación.} La suite automatizada y los ensayos en MariaDB comprobaron las reglas de negocio, los casos de error y las decisiones de autorización. Los escenarios de concurrencia confirmaron que dos solicitudes simultáneas no pueden ocupar el mismo lugar.
+    \item \textbf{Documentación.} Los manuales por rol, el manual técnico, los diagramas y la matriz de trazabilidad permiten comprender, operar y mantener el sistema sin depender de quienes lo construyeron.
+    \item \textbf{Despliegue.} El sistema opera en un servidor privado virtual mediante Docker, con HTTPS, una red interna para la base de datos, volúmenes persistentes, correo transaccional y un procedimiento de respaldo y actualización.
+\end{enumerate}
+
+\section{Aprendizajes}
+\label{sec:aprendizajes}
+
+La formación en Infraestructura de Redes Digitales aportó criterios para separar el servicio público de la base de datos, publicar el dominio con HTTPS y planear la continuidad del servicio. La microcredencial en desarrollo web aportó la construcción de la aplicación y la trazabilidad entre reglas, código y pruebas.
+
+El aprendizaje principal fue que un control de acceso útil no se resuelve ocultando botones: exige comprobar en el servidor la relación entre la persona, la institución y el registro solicitado. También se comprobó que un respaldo solo es útil si su restauración se ha ensayado, y que una regla de cupo solo es confiable cuando se prueba con conexiones concurrentes sobre el motor real.
+
+\section{Recomendaciones y trabajo futuro}
+\label{sec:trabajo_futuro}
+
+La tabla~\ref{tab:futuro-aula} resume las líneas de evolución identificadas y la comprobación necesaria antes de incorporarlas.
+
+\begingroup
+\small
+\setstretch{1.1}
+\begin{longtable}{|L{3.4cm}|L{11.6cm}|}
+\caption{Líneas de evolución de Aula Verde.}\label{tab:futuro-aula}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Línea} & \textbf{Propuesta y comprobación previa} \\ \hline
+\endfirsthead
+\multicolumn{2}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Línea} & \textbf{Propuesta y comprobación previa} \\ \hline
+\endhead
+Pagos reales & Integrar una pasarela de pago mediante un adaptador que separe la orden del proveedor, el estado financiero y la confirmación de la inscripción. Antes de operar, ensayar en el modo de pruebas del proveedor la aprobación, el rechazo, la devolución, las notificaciones duplicadas y la conciliación. \\ \hline
+Evaluación con usuarios & Medir con participantes y personal de una institución los tiempos de inscripción y revisión, los errores de captura y la satisfacción, antes y después de adoptar el sistema, para cuantificar la mejora administrativa. \\ \hline
+Capacidad y disponibilidad & Ejecutar pruebas de carga y medir latencia, uso de conexiones y retraso de las colas antes de dimensionar réplicas o aumentar recursos. Definir alertas, responsables y objetivos de recuperación. \\ \hline
+Seguridad & Incorporar un segundo factor de autenticación para los roles privilegiados, una política de seguridad de contenido más estricta, revisiones periódicas de permisos y sesiones, y una prueba de penetración independiente. \\ \hline
+Correo & Medir la entregabilidad, validar la autenticación del dominio remitente en los mensajes recibidos y configurar recuperación ante fallos del proveedor. \\ \hline
+Seguimiento académico & Incorporar análisis del progreso a lo largo de varias ediciones, bancos de preguntas con calificación automática y reportes de desempeño por módulo. \\ \hline
+Automatización operativa & Automatizar las verificaciones previas y posteriores a cada actualización, la restauración periódica de respaldos en un entorno aislado y el despliegue mediante integración continua. \\ \hline
+\end{longtable}
+\endgroup
+
+Finalmente, se recomienda conservar la disciplina con la que se construyó el sistema: registrar cada cambio con criterios de aceptación, acompañarlo de pruebas que reproduzcan tanto el caso correcto como el error esperado, y respaldar los datos antes de cualquier actualización. Esa práctica es la que permite que Aula Verde evolucione sin perder la confiabilidad de sus registros.
