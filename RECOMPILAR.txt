@@ -10,3 +10,8 @@ La memoria usa las rutas relativas de este directorio.
 
 El segundo paso extrae la hoja de autorizacion de impresion (pagina II) del PDF principal.
 El interior usa papel Carta. La cubierta separada mide 250 x 290 mm.
+
+4. bash herramientas/generar-word.sh
+
+El cuarto paso genera build/tesis.docx con Docker (TeX Live y pandoc). Las versiones
+entregadas del documento se encuentran en la carpeta entregables.
