@@ -1,8 +1,43 @@
-\chapter{Marco Teórico}
+\chapter{Estado del arte y marco teórico}
+\label{cap:marco}
 
-El desarrollo de soluciones de software destinadas a la gestión educativa exige una sólida fundamentación interdisciplinaria que conjugue principios de la ingeniería de software, los modelos de bases de datos relacionales, la seguridad informática y las dinámicas pedagógicas de la educación mediada por tecnologías digitales. Un sistema orientado a la administración de cursos e inscripciones en línea no solo opera como un repositorio de recursos instruccionales, sino como un sistema de información sociotécnico donde convergen múltiples actores con responsabilidades diferenciadas, procesos administrativos rigurosos, políticas de evaluación formativa y sumativa, y normativas institucionales de acreditación.
+Este capítulo compara Aula Verde con sistemas semejantes y explica los conceptos del dominio y las tecnologías utilizadas. Cada sección termina con la decisión del proyecto que se apoya en esos fundamentos.
 
-Este capítulo examina los fundamentos de Aula Verde desde dos perspectivas. La primera relaciona la organización de la oferta educativa con la inscripción, la evaluación y la conservación del avance académico. La segunda examina cómo la arquitectura web, la gestión de datos y el control de acceso permiten aplicar esas reglas. El capítulo concluye con los métodos de prueba y los entornos de ejecución.
+\section{Estado del arte}
+\label{sec:estado_arte}
+
+Los sistemas de gestión del aprendizaje (LMS, por sus siglas en inglés) organizan contenidos, actividades y evaluaciones. Los sistemas de información para la gestión educativa atienden el registro y la administración institucional. En la formación virtual ambos ámbitos se relacionan, porque la inscripción de una persona determina a qué actividades puede acceder y dónde se registran sus resultados. Se revisaron cuatro referentes con documentación pública: Moodle, Open edX, Cisco Networking Academy y Capacítate para el Empleo. La comparación se limita a las funciones documentadas y no mide la eficacia educativa de cada plataforma.
+
+\paragraph{Moodle.} La documentación de sus complementos de matrícula distingue la inscripción en un curso de la asignación de un rol. Entre otros mecanismos, describe la matriculación manual por personal autorizado y la automatización de altas mediante archivos \cite{moodle2024enrolment}. En sus cuestionarios es posible configurar el tiempo disponible y los intentos admitidos \cite{moodle2026quizsettings}.
+
+\paragraph{Open edX.} Permite ofrecer cursos al ritmo del participante y cursos dirigidos por instructores. Incluye administración de usuarios, seguimiento del progreso y generación de certificados, y contempla integraciones con servicios de comercio electrónico \cite{openedx2024platform}. Organiza el contenido en secciones, subsecciones y unidades \cite{openedx2024courseoutline}.
+
+\paragraph{Cisco Networking Academy y Capacítate para el Empleo.} Son programas de formación en línea con catálogos amplios de cursos que la persona consulta y en los que se inscribe desde un portal propio \cite{cisco2024netacad,fundacion2024capacitate}. Ilustran el recorrido completo de una oferta virtual, desde el catálogo público hasta el seguimiento del avance.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación de Aula Verde con sistemas semejantes, según su documentación pública.}
+\label{tabla:estado_arte}
+\small
+\begin{tabularx}{\textwidth}{|L{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Sistema} & \textbf{Aspecto documentado de interés} & \textbf{Decisión que inspira en Aula Verde} \\
+\hline
+Moodle & Separa la matrícula de la asignación de roles; cuestionarios con tiempo e intentos configurables. & Separar la cuenta, el rol y la inscripción como registros independientes. \\
+\hline
+Open edX & Cursos al ritmo del participante o guiados por instructor; progreso y certificados. & Ofrecer cursos autogestionados y con acompañamiento, con seguimiento y constancias. \\
+\hline
+Cisco Networking Academy & Catálogo de cursos en línea con inscripción desde un portal. & Catálogo público consultable sin cuenta, con ficha de cada curso. \\
+\hline
+Capacítate para el Empleo & Oferta gratuita de cursos en línea para el público general. & Autorregistro de participantes sin documentos de identidad. \\
+\hline
+Aula Verde & Plataforma para varias instituciones con cupos transaccionales, requisitos, pagos simulados, aula, constancias y reportes. & Integrar las decisiones administrativas y académicas de cada inscripción en un historial común. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\paragraph{Síntesis.} Los referentes muestran cómo separar los permisos de la matrícula, cómo ofrecer distintas modalidades de estudio y cómo dar seguimiento al progreso. La aportación de Aula Verde se sitúa en la integración, dentro de una plataforma compartida por varias instituciones, de tres decisiones sobre cada participante: si puede ocupar un lugar en un grupo, si cumple las obligaciones de ingreso y si su avance permite emitir una constancia. Conservar un registro independiente de cada decisión permite explicar por qué una persona ingresó, continuó o acreditó un curso.
 
 \section{Sistemas de información y gestión académica}
 
@@ -24,7 +59,7 @@ El éxito de la capacitación virtual descansa en condiciones estructurales espe
 
 Los Sistemas de Gestión del Aprendizaje (\textit{Learning Management Systems}, LMS) son aplicaciones de software diseñadas específicamente para crear, distribuir, administrar y evaluar procesos de aprendizaje interactivos en entornos virtuales. Un LMS integra funcionalidades para la catalogación de contenidos, la gestión de cohortes de alumnos, la calendarización de actividades, la aplicación de instrumentos de evaluación y el registro cuantitativo del progreso pedagógico.
 
-Moodle permite gestionar la matrícula mediante complementos \cite{moodle2024enrolment}. Open edX distingue la organización del contenido en secciones y unidades de las funciones de impartición y seguimiento del aprendizaje \cite{openedx2024platform,openedx2024courseoutline}. Cisco Networking Academy y Capacítate para el Empleo son también referentes de formación en línea \cite{cisco2024netacad,fundacion2024capacitate}.
+La sección~\ref{sec:estado_arte} compara las funciones documentadas de Moodle, Open edX y otros referentes con las de Aula Verde.
 
 Las capacidades de un LMS dependen de su configuración. En Aula Verde interesa vincular el seguimiento académico con las decisiones administrativas de cada institución. Por ejemplo, al consultar el avance de una persona conviene identificar la edición en la que se inscribió y los criterios de acreditación que regían en ella.
 
@@ -99,7 +134,9 @@ Una \textbf{prórroga autorizada} modifica el plazo de acceso académico. El ser
 
 La arquitectura cliente-servidor constituye el modelo estructural dominante para el desarrollo de sistemas de información distribuidos a través de internet. En este esquema, las tareas se dividen entre los proveedores de recursos o servicios, denominados servidores, y los demandantes de dichos recursos, denominados clientes.
 
-En HTTP, el navegador envía una solicitud con un método, un destino, encabezados y, cuando procede, un cuerpo de datos. El servidor devuelve un código de estado y puede incluir una representación del recurso en HTML o JSON. HTTPS protege el intercambio mediante TLS. La aplicación sigue siendo responsable de validar los datos y autorizar la operación solicitada.
+En HTTP, el navegador envía una solicitud con un método, un destino, encabezados y, cuando procede, un cuerpo de datos. El servidor devuelve un código de estado y puede incluir una representación del recurso en HTML o JSON \cite{rfc9110}. HTTPS protege el intercambio mediante TLS, que autentica al servidor y cifra la comunicación \cite{rfc8446}. La aplicación sigue siendo responsable de validar los datos y autorizar la operación solicitada.
+
+\paragraph{En Aula Verde.} El navegador es el cliente y el servidor es la aplicación Laravel publicada detrás de Nginx. Las páginas se generan en el servidor como HTML. El tablero de reportes también solicita datos en JSON mediante \texttt{fetch}. En producción, Nginx atiende HTTPS con un certificado emitido por Let's Encrypt y redirige al dominio canónico las solicitudes HTTP.
 
 \subsection{Patrón Modelo-Vista-Controlador (MVC)}
 
@@ -172,6 +209,36 @@ La construcción de una plataforma web robusta requiere la articulación de tecn
     \item \textbf{Composer como administrador de dependencias:} El archivo \texttt{composer.json} declara los paquetes y sus restricciones. Al instalar a partir de \texttt{composer.lock}, Composer utiliza las versiones registradas, lo que facilita reproducir el entorno.
 \end{itemize}
 
+\subsection{Selección de herramientas}
+\label{sec:seleccion_herramientas}
+
+El temario de la microcredencial compara varios marcos de trabajo para la web. React es una biblioteca para construir interfaces con componentes \cite{reactDocs}. Angular es un marco de trabajo en TypeScript para aplicaciones de una sola página \cite{angularDocs}. Next.js extiende React con renderizado en el servidor y enrutamiento \cite{nextjsDocs}. Astro está orientado a sitios con mucho contenido y poca interactividad \cite{astroDocs}. Express es un marco mínimo para servidores en Node.js \cite{expressDocs}. La tabla~\ref{tabla:seleccion_herramientas} resume por qué el proyecto utiliza Laravel.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación de herramientas para el desarrollo de Aula Verde.}
+\label{tabla:seleccion_herramientas}
+\small
+\begin{tabularx}{\textwidth}{|L{2.6cm}|L{3.1cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Herramienta} & \textbf{Ámbito principal} & \textbf{Consideración para Aula Verde} \\
+\hline
+Laravel & Aplicaciones web completas en PHP & Integra enrutamiento, ORM, migraciones, autenticación, autorización, validación, colas y pruebas. Cumple el requisito de PHP, MVC, Blade y MariaDB. \\
+\hline
+Express & Servidor HTTP mínimo en Node.js & Requiere elegir e integrar por separado el ORM, la autenticación y la validación. \\
+\hline
+React y Angular & Interfaz en el navegador & Resuelven la capa de presentación; seguirían necesitando un servidor con la lógica de negocio y la base de datos. \\
+\hline
+Next.js & Aplicaciones React con renderizado en el servidor & Sustituiría Blade por componentes React y añadiría un segundo lenguaje al servidor. \\
+\hline
+Astro & Sitios de contenido mayormente estático & Adecuado para el portal público, no para los flujos transaccionales de inscripción. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\paragraph{En Aula Verde.} Se eligió Laravel con Blade porque una sola aplicación cubre las vistas, la lógica de negocio y el acceso a datos, y porque la rúbrica exige PHP, MVC, Blade y MariaDB. JavaScript se usa de forma puntual, por ejemplo para el cambio de tema y para la consulta asíncrona del indicador de ocupación.
+
 \section{Bases de datos relacionales y gestión de transacciones}
 
 \subsection{Modelo relacional y restricciones de integridad}
@@ -216,7 +283,7 @@ La seguridad de la información en aplicaciones web tiene como objetivo salvagua
 
 El enlace de confirmación debe incorporar un valor difícil de predecir y tener una vigencia limitada. El servidor debe comprobar su autenticidad, su vigencia y su correspondencia con la cuenta y la dirección actual. Una vez confirmada la dirección, volver a abrir el enlace no debe modificar la fecha de verificación ni repetir sus efectos. Si el enlace vence, el usuario podrá solicitar otro. Limitar la frecuencia de las solicitudes de validación y reenvío ayuda a prevenir abusos. El enlace de confirmación y el token de recuperación de contraseña tienen fines distintos y no deben ser intercambiables.
 
-Aula Verde utiliza el mecanismo de enlaces firmados de Laravel \cite{laravel2026docs}. La configuración revisada establece una vigencia de 60 minutos. La obligatoriedad de verificar el correo en todas las cuentas de registro público es un requisito funcional aprobado pendiente de armonizar con la implementación, que aún permite desactivar este control.
+\paragraph{En Aula Verde.} La confirmación del correo y la recuperación de la contraseña no usan enlaces, sino códigos temporales de un solo uso que la persona introduce en un formulario protegido \cite{laravel2026docs}. El código de verificación vence a los 60 minutos y el de recuperación a los 30; ambos se guardan cifrados, tienen límites de reenvío y de intentos fallidos y no son intercambiables. La invitación de personal tiene su propio ciclo de activación y utiliza un enlace de un solo uso con vigencia de 12 horas.
 Ocultar una opción en la interfaz orienta al usuario, pero la autorización se decide en el servidor. Cada solicitud protegida requiere comprobar la operación permitida y el recurso concreto al que se dirige \cite{owaspAuthorization}.
 
 La tabla~\ref{tabla:autenticacion_autorizacion} distingue la autenticación de la autorización.
@@ -251,14 +318,14 @@ El control de acceso basado en roles (\textit{Role-Based Access Control}, RBAC) 
 El modelo funcional vigente de Aula Verde distingue cinco roles, cuyos permisos deben interpretarse según el ámbito de la operación.
 
 \begin{enumerate}
-    \item \textbf{Superusuario:} Es la máxima autoridad administrativa global. Gestiona instituciones, cuentas y asignaciones de roles. Al asignar o revocar un rol, modifica el acceso del usuario según los permisos asociados, sin editar el catálogo de permisos.
+    \item \textbf{Superadministrador:} Es la máxima autoridad administrativa global. Gestiona instituciones, cuentas y asignaciones de roles. Al asignar o revocar un rol, modifica el acceso del usuario según los permisos asociados, sin editar el catálogo de permisos.
     \item \textbf{Administrador:} Gestiona las cuentas, la configuración y las operaciones administrativas de su institución conforme a los permisos asignados.
     \item \textbf{Coordinador:} Organiza la oferta educativa, las ediciones, los grupos y la asignación de instructores dentro de su ámbito institucional.
     \item \textbf{Instructor:} Docente titular que actúa como mentor académico en los cursos o grupos asignados, responsable de la publicación de recursos educativos, la conducción de sesiones virtuales, la resolución de dudas, la retroalimentación de actividades y el registro de calificaciones.
     \item \textbf{Participante:} Consulta la oferta, solicita la inscripción y accede a los materiales, evaluaciones, resultados y constancias que le corresponden.
 \end{enumerate}
 
-El autorregistro crea un perfil de Participante sin conceder por sí solo una asignación institucional. La asignación de privilegios administrativos requiere una operación autorizada. El alcance global del Superusuario permite administrar varias instituciones y está sujeto a los controles de seguridad, integridad y auditoría. Por sí mismo no otorga atribuciones para alterar calificaciones o eliminar evidencias académicas.
+El autorregistro crea un perfil de Participante sin conceder por sí solo una asignación institucional. La asignación de privilegios administrativos requiere una operación autorizada. El alcance global del Superadministrador permite administrar varias instituciones y está sujeto a los controles de seguridad, integridad y auditoría. Por sí mismo no otorga atribuciones para alterar calificaciones o eliminar evidencias académicas.
 
 La \textbf{reautenticación} vuelve a comprobar la identidad antes de una operación sensible, como un cambio de privilegios \cite{owaspAuthentication}. La autorización debe comprobarse incluso después de esa confirmación. La \textbf{auditoría} permite reconstruir la operación mediante datos como la cuenta responsable, el ámbito institucional, el recurso afectado, el momento y el resultado. El valor de la bitácora depende de su integridad y de los controles sobre su consulta y modificación.
 
@@ -289,12 +356,12 @@ La finalidad de una evaluación depende de la decisión que se tomará con sus r
 
 El modelo pedagógico del sistema se fundamenta en los principios del \textbf{aprendizaje para el dominio} (\textit{Mastery Learning}) formulados originariamente por Benjamin Bloom \cite{bloom1968mastery}. Bajo este enfoque, la mayoría de los estudiantes pueden alcanzar altos niveles de dominio conceptual si se les brinda el tiempo necesario y las condiciones pedagógicas adecuadas, estructurando la instrucción en unidades modulares secuenciales y proporcionando oportunidades de reforzamiento guiado.
 
-En Aula Verde, el ciclo de reforzamiento propuesto aplica este principio a las evaluaciones finales. Su finalidad es que la nueva oportunidad de evaluación esté precedida por una actividad dirigida a la dificultad observada.
+En Aula Verde, el ciclo de reforzamiento aplica este principio a las evaluaciones finales. Su finalidad es que la nueva oportunidad de evaluación esté precedida por una actividad dirigida a la dificultad observada.
 
 \begin{enumerate}
     \item El resultado de cada intento se contrasta con los criterios de aprobación del módulo.
     \item Si se agotan los intentos sin alcanzar el mínimo, el participante repasa los contenidos pendientes mediante actividades de reforzamiento.
-    \item Al completar el repaso se prevé una nueva evaluación conforme a las reglas académicas del curso.
+    \item Al completar el repaso, con fecha posterior al cierre del ciclo, se abre un nuevo ciclo de intentos conforme a las reglas académicas del curso.
     \item Se conserva el historial de intentos y resultados. Los módulos previamente acreditados mantienen su validez.
 \end{enumerate}
 
@@ -355,6 +422,13 @@ La tabla~\ref{tabla:niveles_pruebas} compara los niveles de prueba. Las velocida
 \end{tabularx}
 \end{table}
 
+\section{Control de versiones con Git y GitHub}
+\label{sec:git}
+
+Git es un sistema de control de versiones distribuido. Cada copia del repositorio conserva la historia completa y permite trabajar en ramas que después se integran \cite{chacon2014progit}. GitHub añade, sobre Git, un repositorio remoto compartido, Issues para registrar tareas y solicitudes de integración (\textit{pull requests}) para revisar y discutir los cambios antes de incorporarlos a la rama principal \cite{githubPullRequests}.
+
+\paragraph{En Aula Verde.} El código se aloja en un repositorio público de GitHub. Cada tarea se registró como una Issue con responsable y criterios de aceptación y se desarrolló en una rama con prefijo \texttt{feature/}, \texttt{fix/} o \texttt{docs/}. Los cambios se integraron mediante solicitudes de integración y las versiones se identifican con etiquetas y publicaciones (\textit{releases}). Los archivos \texttt{.env}, \texttt{vendor} y \texttt{node\_modules} se excluyen del repositorio.
+
 \section{Despliegue y entornos de ejecución}
 
 El despliegue de software (\textit{software deployment}) abarca el conjunto integrado de actividades requeridas para empaquetar, configurar y poner en operación una aplicación informática en un entorno accesible por sus destinatarios finales. Un principio indispensable de la ingeniería de software es la separación estricta entre el entorno de desarrollo local —donde los programadores construyen y depuran funcionalidades— y el entorno de producción, caracterizado por exigencias rigurosas de seguridad, alta disponibilidad, rendimiento optimizado y resguardo de datos reales.
@@ -369,4 +443,6 @@ La contenedorización de Aula Verde está definida en el archivo \texttt{Dockerf
     \item MariaDB conserva la información relacional en un volumen persistente. La persistencia del volumen y las copias de respaldo atienden necesidades distintas de conservación y recuperación.
 \end{itemize}
 
-La configuración de producción y la guía de despliegue del proyecto forman parte de la preparación para operar fuera del entorno local. Amazon Web Services (AWS) es una alternativa de alojamiento considerada por el equipo. Para afirmar que existe un despliegue público se requiere evidencia de la puesta en servicio y de la disponibilidad de la aplicación en el entorno de destino. Los archivos de configuración por sí solos no acreditan una publicación en AWS.
+Para publicar un servicio en Internet se necesita, además, un nombre de dominio que apunte al servidor y un certificado TLS. Let's Encrypt es una autoridad de certificación que emite certificados de forma automatizada, previa comprobación de que se controla el dominio \cite{letsencryptHow}.
+
+\paragraph{En Aula Verde.} La versión publicada opera en un servidor privado virtual de Hostinger con Docker Compose. Nginx publica los puertos 80 y 443 y delega las solicitudes dinámicas a PHP-FPM. MariaDB solo es accesible desde la red interna de los contenedores y conserva sus datos en un volumen. El certificado lo emite Let's Encrypt. El correo transaccional, necesario para los códigos de verificación y recuperación, se envía mediante el servicio SMTP de Brevo \cite{brevoSmtpDef}. La sección~\ref{sec:despliegue_docker} describe la configuración y el procedimiento de respaldo y actualización.

@@ -1,0 +1,213 @@
+{
+  "registros": [
+    {
+      "archivo": "01-portal",
+      "ruta": "/",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "02-catalogo",
+      "ruta": "/cursos",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "03-filtros",
+      "ruta": "/cursos?q=Linux&modalidad=autogestionado",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "04-ficha",
+      "ruta": "/cursos/5",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "05-registro",
+      "ruta": "/register",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "06-login",
+      "ruta": "/login",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "07-activacion",
+      "ruta": "/activar-cuenta",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "08-mailpit",
+      "ruta": "/",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "23-error-404",
+      "ruta": "/cursos/999999",
+      "status": 404,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "09-usuarios",
+      "ruta": "/gestion/2/usuarios",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "10-panel-institucional",
+      "ruta": "/gestion/2/panel",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "11-historial-institucional",
+      "ruta": "/gestion/2/historial",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "16-inscripciones",
+      "ruta": "/gestion/2/grupos/3",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "12-global",
+      "ruta": "/administracion-global",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "13-historial-global",
+      "ruta": "/administracion-global/historial",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "14-oferta",
+      "ruta": "/gestion/2/cursos",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "15-modulos",
+      "ruta": "/gestion/2/cursos/5/contenido",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "17-aula",
+      "ruta": "/mis-cursos/1/aula",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "18-cancelacion",
+      "ruta": "/mis-cursos/1/cancelar",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "20-mis-cursos",
+      "ruta": "/mis-cursos",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "24-error-403",
+      "ruta": "/administracion-global",
+      "status": 403,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "25-ficha-con-costo",
+      "ruta": "/cursos/8",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "19-historial",
+      "ruta": "/mis-cursos",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "26-instructor",
+      "ruta": "/mi-cuenta",
+      "status": 200,
+      "tema": "light",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "archivo": "21-catalogo-movil",
+      "ruta": "/cursos",
+      "status": 200,
+      "tema": "light",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "archivo": "22-aula-movil-oscuro",
+      "ruta": "/mis-cursos/1/aula",
+      "status": 200,
+      "tema": "dark",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "anomalias": []
+}

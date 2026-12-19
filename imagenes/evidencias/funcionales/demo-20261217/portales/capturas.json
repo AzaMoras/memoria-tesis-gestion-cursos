@@ -1,0 +1,67 @@
+[
+  {
+    "archivo": "01-borrador-gestion.png",
+    "ruta": "/gestion/2/cursos?q=Lectura%20cr%C3%ADtica%20de%20fuentes%20digitales",
+    "comentario": "El administrador ve el curso guardado en borrador."
+  },
+  {
+    "archivo": "02-borrador-no-publico.png",
+    "ruta": "/cursos?q=Lectura%20cr%C3%ADtica%20de%20fuentes%20digitales",
+    "comentario": "La misma búsqueda pública devuelve cero resultados antes de publicar."
+  },
+  {
+    "archivo": "03-publicacion-gestion.png",
+    "ruta": "/gestion/2/grupos",
+    "comentario": "El administrador abrió la edición y el grupo desde los formularios de Gestión."
+  },
+  {
+    "archivo": "04-mismo-curso-catalogo.png",
+    "ruta": "/cursos?q=Lectura%20cr%C3%ADtica%20de%20fuentes%20digitales",
+    "comentario": "El catálogo muestra el mismo identificador de curso publicado."
+  },
+  {
+    "archivo": "05-inscripcion-participante.png",
+    "ruta": "/mis-cursos",
+    "comentario": "La inscripción gratuita confirmada aparece en Mis cursos."
+  },
+  {
+    "archivo": "06-materiales-en-aula.png",
+    "ruta": "/mis-cursos/4/aula",
+    "comentario": "La inscripción habilita el aula del titular con tres módulos y enlaces."
+  },
+  {
+    "archivo": "07-inscripcion-en-gestion.png",
+    "ruta": "/gestion/2/grupos/9",
+    "comentario": "La misma inscripción se consulta en el listado administrativo del grupo."
+  },
+  {
+    "archivo": "08-cuenta-instructor.png",
+    "ruta": "/mi-cuenta",
+    "comentario": "Instructor validado puede iniciar sesión y consultar Mi cuenta."
+  },
+  {
+    "archivo": "09-restriccion-instructor.png",
+    "ruta": "/gestion/2/panel",
+    "comentario": "El servidor devuelve HTTP 403 para la gestión institucional al instructor."
+  },
+  {
+    "archivo": "10-restriccion-titularidad.png",
+    "ruta": "/mis-cursos/4/aula",
+    "comentario": "El servidor devuelve HTTP 404 cuando otro participante intenta acceder a la inscripción."
+  },
+  {
+    "archivo": "11-cancelacion-gestion.png",
+    "ruta": "/gestion/2/grupos/9?estado=cancelada",
+    "comentario": "La gestión conserva la misma inscripción con estado cancelada."
+  },
+  {
+    "archivo": "12-historial-participante.png",
+    "ruta": "/mis-cursos",
+    "comentario": "Mis cursos refleja la cancelación sin eliminar el registro."
+  },
+  {
+    "archivo": "13-acceso-cancelado.png",
+    "ruta": "/mis-cursos/4/aula",
+    "comentario": "El aula anterior devuelve HTTP 403 y deja de mostrar materiales."
+  }
+]

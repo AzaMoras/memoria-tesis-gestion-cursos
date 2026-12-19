@@ -1,0 +1,6 @@
+﻿SERVICE       STATUS                    PORTS
+app           Up 10 minutes (healthy)   9000/tcp
+db            Up 11 minutes (healthy)   3306/tcp
+mail-worker   Up 7 minutes              9000/tcp
+mailpit       Up 7 minutes (healthy)    127.0.0.1:8581->8025/tcp
+nginx         Up 7 minutes (healthy)    127.0.0.1:8580->8080/tcp

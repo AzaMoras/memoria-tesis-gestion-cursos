@@ -1,10 +1,56 @@
-\chapter{Introducción}
+\chapter{Antecedentes y planteamiento del problema}
+\label{cap:antecedentes}
 
-En un curso virtual, crear una cuenta, obtener un lugar en un grupo y acreditar el curso son decisiones distintas. Una persona puede tener una cuenta activa y cumplir los requisitos de ingreso cuando ya se ha ocupado el último lugar. También puede demostrar los conocimientos necesarios para ingresar a un curso avanzado sin haber cursado el anterior. Para resolver estos casos, la institución necesita distinguir qué ha solicitado el participante, qué condiciones cumple y qué resultados ha obtenido.
+Este capítulo describe el contexto en que se inscribe Aula Verde, el proceso que pretende ordenar y el problema que atiende. Después presenta la justificación, los objetivos aprobados, los usuarios beneficiados y el alcance de la versión desarrollada, con sus limitaciones.
 
-La formación en línea permite atender a personas que se encuentran lejos del centro educativo, aunque su participación depende del acceso a la tecnología y de las condiciones de uso \cite{unesco2023technology}. Para los centros de capacitación, ofrecer esta modalidad implica publicar la oferta, organizar ediciones y grupos, asignar instructores y coordinar las inscripciones con el seguimiento del aprendizaje.
+\section{Contexto y organización de referencia}
+\label{sec:contexto}
 
-\textit{Aula Verde: Sistema de Gestión de Cursos e Inscripciones en Línea} es una propuesta de plataforma web para instituciones educativas y centros de capacitación, en particular organizaciones pequeñas que imparten cursos completamente virtuales. El proyecto busca que el personal autorizado pueda consultar, para cada inscripción, las condiciones de ingreso, el estado administrativo y el avance académico del participante.
+Aula Verde se desarrolló como proyecto de titulación del Técnico Superior Universitario en Infraestructura de Redes Digitales de la Universidad Politécnica de Texcoco, en la microcredencial de desarrollo web. El proyecto no se elaboró para una empresa concreta. Su organización de referencia es un centro de capacitación pequeño que imparte cursos completamente virtuales y que puede compartir la plataforma con otras instituciones.
+
+En ese tipo de organización intervienen varias personas con responsabilidades distintas. Un responsable administrativo gestiona las cuentas del personal. Una coordinación académica publica cursos, abre ediciones y grupos y revisa las inscripciones. Los instructores acompañan a los grupos que tienen asignados. Los participantes consultan la oferta, se inscriben y estudian en línea. Cuando varias instituciones utilizan la misma plataforma, se necesita además una administración global que dé de alta a cada institución sin intervenir en sus decisiones académicas.
+
+La formación es exclusivamente virtual. Las sedes que se registran en el sistema representan datos administrativos o de infraestructura, no aulas físicas. Las sesiones síncronas se realizan mediante enlaces a servicios externos de videoconferencia.
+
+\section{Proceso actual}
+\label{sec:proceso_actual}
+
+El escenario que motivó el proyecto, identificado por el equipo durante el análisis, es el de un centro que coordina su oferta virtual con herramientas de uso general. La convocatoria se difunde por redes sociales o mensajería. Las solicitudes llegan por mensaje o por correo. Los comprobantes de pago se guardan como archivos adjuntos y la ocupación de cada grupo se anota en una hoja de cálculo. Los materiales se comparten mediante enlaces y las calificaciones se registran en otro documento.
+
+En este proceso, cada decisión requiere cotejar varias fuentes. Para confirmar una inscripción, el personal revisa el mensaje del aspirante, busca su comprobante y consulta la hoja de cupos. Si dos personas consultan el último lugar antes de actualizar la hoja, ambas pueden asignarlo. Si una cancelación no se registra a tiempo, el lugar queda vacío mientras otros aspirantes esperan. La descripción anterior no procede de una medición en una organización concreta. Corresponde al proceso tipo que el sistema busca sustituir y se utilizó para derivar los requisitos del capítulo~\ref{cap:desarrollo}.
+
+\section{Antecedentes}
+\label{sec:antecedentes}
+
+La capacitación en línea se ha extendido como una forma de atender a personas que se encuentran lejos de los centros educativos, aunque depende del acceso a la conectividad y de las condiciones de uso de la tecnología \cite{unesco2023technology}. En este ámbito existen plataformas consolidadas. Los sistemas de gestión del aprendizaje, como Moodle y Open edX, organizan contenidos, actividades, evaluaciones y matrícula \cite{moodle2024enrolment,openedx2024platform}. Los programas institucionales, como Cisco Networking Academy y Capacítate para el Empleo, ofrecen catálogos de cursos en línea a gran escala \cite{cisco2024netacad,fundacion2024capacitate}. El capítulo~\ref{cap:marco} compara sus funciones con las de Aula Verde.
+
+Estas plataformas están pensadas para organizaciones que pueden instalarlas, configurarlas y mantenerlas, o bien forman parte de programas propios de una institución. Un centro pequeño que solo necesita publicar su oferta, controlar sus cupos y dar seguimiento a sus participantes suele recurrir a las herramientas de uso general descritas en la sección anterior.
+
+El proyecto se planteó con objetivos aprobados por el comité asesor. Su desarrollo inició en octubre de 2026 en un repositorio público de GitHub y se organizó en incrementos, cada uno asociado a Issues y solicitudes de integración (\textit{pull requests}). El capítulo~\ref{cap:desarrollo} describe esa metodología.
+
+\section{Planteamiento del problema}
+\label{sec:problema}
+
+En los centros de capacitación virtual pequeños, la oferta, las solicitudes, los comprobantes, los cupos y el avance académico suelen registrarse en herramientas separadas. Esa dispersión produce tres dificultades.
+
+\begin{enumerate}
+    \item \textbf{Asignación de lugares.} Sin un registro único y transaccional del cupo, dos responsables pueden asignar el mismo lugar o dejar vacante uno liberado por una cancelación.
+    \item \textbf{Trazabilidad de las decisiones.} Un registro que solo indica que el participante fue admitido no permite saber si cumplía los requisitos, si su pago fue verificado ni quién tomó la decisión. Si la vigencia del acceso y el avance se representan con un único estado, al terminar el periodo de estudio es difícil identificar qué módulos ya se acreditaron.
+    \item \textbf{Acceso a la información.} Cuando varias instituciones comparten una plataforma, cada persona debe consultar y modificar únicamente los registros que le corresponden según su función, su institución y la titularidad del registro.
+\end{enumerate}
+
+De lo anterior surge la pregunta que orienta el proyecto: ¿cómo puede un sistema web integrar la publicación de cursos, la asignación de cupos, la verificación de requisitos y pagos y el seguimiento del aprendizaje, de modo que cada institución pueda reconstruir las decisiones sobre una inscripción y conservar el historial académico del participante?
+
+\section{Justificación}
+\label{sec:justificacion}
+
+Cuando una institución abre varias ediciones de un mismo curso, necesita saber a cuál corresponde cada solicitud. Vincular la inscripción con un grupo permite consultar la disponibilidad de lugares, identificar el comprobante de pago correspondiente y determinar qué lugar se libera ante una cancelación. En los cursos de acceso abierto, separar el alta de la cuenta de la inscripción evita pedir al participante documentos que no intervienen en la decisión de ingreso.
+
+En el ámbito académico, registrar por separado las actividades, las entregas, las calificaciones y la asistencia permite interpretar el desempeño del participante y determinar con criterios explícitos si puede recibir una constancia. Conservar el historial cuando vence el acceso evita que el participante pierda el avance que ya acreditó.
+
+Desde el punto de vista técnico, una capa de servicios permite reunir las operaciones y reglas que comparten distintas interfaces \cite{fowler2002patterns}. En Aula Verde, la arquitectura MVC de Laravel separa la presentación de la lógica que procesa el servidor, y los servicios coordinan las validaciones y las transacciones sobre los datos relacionados en MariaDB. Así, la comprobación del cupo y el registro de la inscripción forman parte de una misma operación.
+
+Para el equipo, el proyecto integra los conocimientos de la carrera y de la microcredencial: análisis de requisitos, modelado relacional, desarrollo web, seguridad, contenedores y la publicación de un servicio en Internet con HTTPS. La definición de responsabilidades y criterios de aceptación facilita, además, verificar cada requisito \cite{sommerville2011software}.
 
 \section{Objetivo General}
 
@@ -28,80 +74,42 @@ Desarrollar un sistema web de gestión de cursos e inscripciones en línea para 
 
 \end{enumerate}
 
-\section{Justificación}
+\section{Usuarios beneficiados}
+\label{sec:usuarios_beneficiados}
 
-Cuando una institución abre varias ediciones de un mismo curso, necesita saber a cuál corresponde cada solicitud. Vincular la inscripción con un grupo permite consultar la disponibilidad de lugares, identificar el comprobante de pago correspondiente y determinar qué lugar se libera ante una cancelación. En los cursos de acceso abierto, separar el alta de la cuenta de la inscripción evita pedir al participante documentos que no intervienen en la decisión de ingreso.
+\begin{itemize}
+    \item \textbf{Participantes.} Consultan el catálogo sin necesidad de una cuenta, se registran con nombre, correo y contraseña, se inscriben en los grupos disponibles, estudian en el aula virtual y consultan su avance, sus avisos y sus constancias.
+    \item \textbf{Instructores.} Consultan la agenda de los grupos que tienen asignados, programan sesiones virtuales, registran la asistencia y califican las entregas de sus participantes.
+    \item \textbf{Coordinación académica.} Publica categorías, cursos, ediciones, grupos, módulos y materiales, y consulta los reportes de su institución.
+    \item \textbf{Administración institucional.} Gestiona las cuentas, los roles y el historial de operaciones de su institución; revisa requisitos y pagos simulados y emite constancias.
+    \item \textbf{Superadministración.} Da de alta instituciones y asigna sus primeros responsables desde un panel global, con reautenticación y registro de auditoría.
+    \item \textbf{Instituciones.} Disponen de un registro único de su oferta y de sus inscripciones, con el que pueden explicar cada decisión a partir de datos del sistema.
+\end{itemize}
 
-En el ámbito académico, registrar por separado los conocimientos de entrada, las actividades de práctica y las evaluaciones finales permite interpretar correctamente el desempeño del participante. Por ejemplo, quien aprueba un diagnóstico puede reunir las condiciones de ingreso a un curso avanzado sin que se genere una constancia del curso previo. A su vez, conservar los módulos acreditados permite orientar el reforzamiento hacia los contenidos que todavía requieren trabajo.
+\section{Alcance}
+\label{sec:alcance}
 
-Desde el punto de vista técnico, una capa de servicios permite reunir las operaciones y reglas que comparten distintas interfaces \cite{fowler2002patterns}. En Aula Verde, la arquitectura MVC de Laravel separa la presentación de las solicitudes que procesa el servidor. Los servicios coordinan las validaciones y las transacciones sobre los datos relacionados en MariaDB. Así, la comprobación del cupo y el registro de la inscripción pueden tratarse como partes de una misma operación.
+El alcance corresponde a la versión publicada de Aula Verde y comprende los siguientes módulos:
 
-La definición de responsabilidades y criterios de aceptación facilita la verificación de los requisitos \cite{sommerville2011software}. El proyecto permite aplicar conocimientos de análisis de requisitos, modelado relacional, desarrollo web y pruebas automatizadas. También comprende la documentación de procedimientos y la preparación de un entorno controlado de despliegue mediante contenedores.
+\begin{itemize}
+    \item \textbf{Portal público.} Inicio, catálogo con búsqueda y filtros, ficha de cada curso, información de contacto y horario de atención, y aviso de privacidad.
+    \item \textbf{Cuentas y acceso.} Autorregistro de participantes, inicio y cierre de sesión con límite de intentos, verificación del correo y recuperación de la contraseña mediante códigos temporales enviados por correo, y alta del personal mediante invitaciones de un solo uso. Las cuentas administrativas no se crean mediante el registro público.
+    \item \textbf{Roles y permisos.} Superadministrador, Administrador, Coordinador, Instructor y Participante. La autorización combina el rol, el permiso, la institución y la titularidad del registro, y se comprueba en el servidor.
+    \item \textbf{Oferta educativa.} Categorías, cursos, ediciones y grupos con estados de publicación, cupo y fechas, y módulos con materiales por enlace.
+    \item \textbf{Inscripción.} Inscripción gratuita con control transaccional del cupo, reserva con pago administrativo simulado, requisitos con entrega y revisión de evidencias, lista de espera con oferta de lugares y cancelación con conservación del historial.
+    \item \textbf{Aula y seguimiento.} Acceso a materiales, prácticas formativas sin límite de intentos, actividades evaluables con entrega y calificación, evaluaciones finales por módulo con intentos y tiempo configurables, ciclos de reforzamiento al agotar los intentos, examen diagnóstico para acreditar prerrequisitos, sesiones virtuales con registro de asistencia, avisos internos, vigencia del acceso con prórroga única y constancias internas en PDF.
+    \item \textbf{Reportes.} Tablero de reportes por institución, exportación a CSV y un endpoint JSON de ocupación que el tablero consulta mediante \texttt{fetch}.
+    \item \textbf{Infraestructura.} Contenedores Docker para la aplicación, Nginx y MariaDB con volumen persistente, publicación en un servidor privado virtual con HTTPS, y guía de respaldo y actualización.
+\end{itemize}
 
-\section{Alcance y Limitaciones}
+\section{Limitaciones}
+\label{sec:limitaciones}
 
-El alcance funcional comprende la administración de instituciones, usuarios y asignaciones de roles con sus permisos asociados, así como la organización de cursos, ediciones y grupos. Cada curso podrá ofrecerse para el estudio autogestionado o con acompañamiento de un instructor. Los módulos reunirán materiales educativos, recursos multimedia, actividades y evaluaciones.
-
-\paragraph{Responsabilidades y seguridad.}
-Los cinco roles vigentes son Superusuario, Administrador, Coordinador, Instructor y Participante. El Superusuario es la máxima autoridad administrativa del sistema. Gestiona instituciones, cuentas y asignaciones de roles en el ámbito global. Cada rol confiere los permisos definidos en el catálogo, que no se edita desde el panel global. El Administrador y los demás roles actuarán dentro del ámbito institucional y de los permisos que les correspondan.
-
-El servidor deberá autenticar a los usuarios, validar las solicitudes y comprobar la autorización para cada operación. El alcance global del Superusuario estará sujeto a los controles de reautenticación, integridad y auditoría. Esta autoridad administrativa no concede facultades para alterar calificaciones, eliminar evidencias académicas ni eludir los controles de seguridad.
-
-\paragraph{Registro e inscripción.}
-El autorregistro público permitirá crear una cuenta de Participante con datos básicos, entre ellos el nombre, el correo electrónico y la contraseña. No se exigirá credencial del INE, CURP ni certificación externa. Solo el personal autorizado podrá asignar roles privilegiados.
-
-La verificación del correo electrónico será obligatoria para todas las cuentas creadas mediante el registro público. Tras el alta, se enviará un enlace de confirmación a la dirección proporcionada. Hasta confirmar el correo, el participante no podrá realizar las operaciones protegidas que requieran una cuenta verificada. La confirmación comprueba el acceso al buzón, sin acreditar la identidad civil ni descartar por sí sola la existencia de cuentas duplicadas. Tampoco sustituye la autenticación mediante credenciales ni la autorización mediante roles y permisos.
-
-La inscripción dependerá del periodo habilitado, el cupo del grupo y los prerrequisitos del curso. Para los cursos de pago se contempla el registro de comprobantes y su conciliación con la inscripción. La propuesta de listas de espera prevé ofrecer por tiempo limitado los lugares que se liberen por cancelación o vencimiento de una reserva.
-
-\paragraph{Prerrequisitos de ingreso.}
-Los cursos introductorios podrán admitir participantes sin conocimientos previos. Cuando un curso exija un prerrequisito académico, el participante podrá satisfacerlo mediante la acreditación del curso previo dentro de Aula Verde o mediante un examen diagnóstico, si el responsable autorizado habilita esta alternativa.
-
-El diseño del diagnóstico permite definir la cantidad de preguntas, el número de intentos, el tiempo límite y la calificación mínima aprobatoria. Aprobarlo satisface únicamente el prerrequisito correspondiente. El curso anterior conserva su estado académico y el aspirante debe cumplir las demás condiciones de inscripción.
-
-\paragraph{Evaluación y seguimiento.}
-El diagnóstico orienta la decisión de ingreso. Durante el curso, las evaluaciones formativas ofrecerán intentos ilimitados para practicar. Las evaluaciones finales tendrán umbrales de aprobación y límites de intentos configurables y contemplarán ciclos de reforzamiento para repasar los contenidos pendientes antes de volver a evaluarlos. La aprobación de cada módulo y del curso dependerá de los criterios académicos establecidos. El seguimiento conservará los avances acreditados y permitirá determinar la elegibilidad para una constancia digital interna con identificador único.
-
-\paragraph{Vigencia y límites operativos.}
-La edición del curso determina si el acceso académico tiene vencimiento. Cuando la política lo permite, puede aplicarse una prórroga gratuita por única vez. El vencimiento del acceso no deberá generar cargos automáticos ni eliminar el progreso acreditado.
-
-La modalidad es exclusivamente virtual. Quedan fuera del proyecto la administración de aulas físicas, laboratorios presenciales e inventarios de equipos. Para las sesiones síncronas se prevé utilizar enlaces a servicios externos de videoconferencia. Las constancias tendrán carácter institucional, sin atribuirles validez oficial gubernamental. La validación de certificados externos queda fuera del alcance inicial.
-
-\paragraph{Estado de desarrollo y verificación.}
-La versión del 14 de diciembre de 2026 documentada en el capítulo~\ref{cap:desarrollo} integra el autorregistro y el panel de administración global del Superusuario. Los servicios de inscripción, pagos y evaluación incluyen controles de cupo, autorización y seguimiento. Las vigencias y prórrogas cuentan con servicios y campos de almacenamiento propios. La verificación del correo es obligatoria para el registro público, aunque la configuración aún permite desactivarla.
-
-Falta comprobar el recorrido completo de los diagnósticos configurables y la reasignación automática de cupos por lista de espera. Las evaluaciones finales y el reforzamiento disponen de reglas implementadas, pero su integración sigue incompleta. También quedan pendientes la emisión definitiva de constancias, la habilitación de la primera cuenta global real y la verificación del despliegue público.
-
-La operación requiere conexión a internet y disponibilidad del servidor. La capacidad de atención simultánea depende de la infraestructura y de la configuración del despliegue. Las pruebas realizadas en un entorno controlado permiten examinar los casos cubiertos, pero no determinan por sí solas el rendimiento en producción.
-
-\section{Estado del Arte}
-
-Los sistemas de gestión del aprendizaje (LMS, por sus siglas en inglés) organizan contenidos, actividades y evaluaciones. Los sistemas de información para la gestión educativa (EMIS) atienden necesidades de registro y administración institucional. En la formación virtual, ambos ámbitos se relacionan cuando la matrícula de un participante determina a qué actividades puede acceder y dónde se registrarán sus resultados.
-
-Entre los referentes de capacitación en línea se encuentran Cisco Networking Academy y Capacítate para el Empleo \cite{cisco2024netacad,fundacion2024capacitate}. Para analizar las decisiones de diseño de Aula Verde se seleccionaron Moodle y Open edX por la disponibilidad de documentación pública sobre matrícula, evaluación y seguimiento. La comparación se limita a las funciones documentadas y no mide la eficacia educativa de los programas.
-
-\paragraph{Moodle.}
-La documentación de sus complementos de matrícula distingue la inscripción en un curso de la asignación de un rol. Describe, entre otros mecanismos, la matriculación manual por personal autorizado y la automatización de altas mediante archivos \cite{moodle2024enrolment}. Esta distinción permite analizar por separado quién puede realizar una operación y quién pertenece al grupo de estudiantes de un curso.
-
-En sus cuestionarios, Moodle permite configurar el tiempo disponible y los intentos admitidos \cite{moodle2026quizsettings}. Para Aula Verde interesa, además, identificar qué efecto tiene el resultado de cada cuestionario. Un intento de práctica, una prueba de ingreso y una evaluación final pueden compartir parámetros de configuración y producir decisiones académicas diferentes.
-
-\paragraph{Open edX.}
-La plataforma permite ofrecer cursos al ritmo del participante y cursos dirigidos por instructores. Su sistema de gestión del aprendizaje incluye administración de usuarios, seguimiento del progreso y generación de certificados. También contempla integraciones con sistemas de comercio electrónico y facturación \cite{openedx2024platform}. Estas funciones ilustran la relación entre la gestión académica y los servicios administrativos que intervienen en una oferta de capacitación.
-
-En Aula Verde, la operación de interés consiste en relacionar un comprobante con una inscripción concreta y conservar el historial académico cuando termina el periodo de acceso. Esto requiere distinguir la vigencia del servicio, el estado del pago y el cumplimiento de los criterios de acreditación.
-
-\section{Resumen del Estado del Arte}
-
-Moodle aporta un referente para separar los permisos de la matrícula y configurar las condiciones de una evaluación. Open edX muestra cómo gestionar distintas modalidades de estudio y dar seguimiento al progreso en una misma plataforma. Estos antecedentes sitúan la aportación prevista de Aula Verde en la integración de reglas que los centros de capacitación necesitan aplicar de manera conjunta.
-
-En particular, la propuesta vincula tres decisiones. La primera determina si el aspirante cumple los conocimientos de entrada. La segunda establece si puede ocupar un lugar en una edición y qué obligaciones administrativas le corresponden. La tercera determina si el avance registrado permite emitir una constancia. Mantener un registro independiente de cada decisión permite explicar por qué una persona puede ingresar, continuar o acreditar un curso.
-
-\section{Planteamiento del Problema}
-
-Cuando un centro de capacitación recibe solicitudes por mensajería, conserva los comprobantes en el correo electrónico y registra los cupos en hojas de cálculo independientes, el personal necesita cotejar varias fuentes antes de confirmar una inscripción. Si dos responsables consultan el último lugar disponible antes de registrar sus respectivas solicitudes, ambos podrían asignarlo. En sentido inverso, una cancelación que no se comunica a tiempo puede dejar un lugar vacante mientras hay aspirantes en espera.
-
-La dispersión también dificulta reconstruir las decisiones académicas. Un registro que solo indique que el participante fue admitido no permite saber si acreditó el curso previo o si aprobó un diagnóstico. De forma similar, si la vigencia del acceso y el avance se representan mediante un único estado, al concluir el periodo de estudio puede resultar difícil identificar los módulos que ya se acreditaron.
-
-En una plataforma compartida por varias instituciones se añade la necesidad de delimitar quién puede consultar y actualizar cada registro. El personal debe poder rastrear las operaciones hasta la cuenta responsable y la institución correspondiente, incluso cuando intervenga una autoridad de alcance global.
-
-¿Cómo puede un sistema web integrar la verificación de prerrequisitos, la asignación de cupos y la gestión de pagos con el seguimiento del aprendizaje, de modo que cada institución pueda reconstruir las decisiones sobre una inscripción y conservar el historial académico del participante?
+\begin{itemize}
+    \item \textbf{Modalidad.} La formación es exclusivamente virtual. Quedan fuera la administración de aulas físicas, la asistencia presencial y los inventarios o préstamos de equipo.
+    \item \textbf{Pagos.} Los pagos son simulados o administrativos. El sistema registra referencias y comprobantes y permite su revisión manual, pero no se conecta con una pasarela de pago ni realiza cobros automáticos.
+    \item \textbf{Funciones configurables.} El pago simulado, la lista de espera y los requisitos documentales se activan mediante opciones de configuración, de modo que cada instalación puede habilitar solo los procesos que utiliza. La instalación pública los mantiene habilitados.
+    \item \textbf{Constancias.} Las constancias son internas de la institución que imparte el curso y no tienen validez oficial ante autoridades educativas.
+    \item \textbf{Identidad.} La verificación del correo confirma el acceso al buzón, pero no acredita la identidad civil. El registro general no solicita INE ni CURP.
+    \item \textbf{Datos y capacidad.} El catálogo publicado contiene cursos ficticios para demostración. No se realizaron pruebas de carga ni evaluaciones con usuarios, por lo que la memoria no afirma tiempos de respuesta, capacidad de usuarios simultáneos ni mejoras medidas en la operación de una institución.
+\end{itemize}
