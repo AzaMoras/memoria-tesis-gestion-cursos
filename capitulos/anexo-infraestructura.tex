@@ -22,6 +22,8 @@ OK (648 tests, 6501 assertions)
 
 \lstinputlisting[caption={Actualización de la base local de 50 a 51 migraciones.},label={lst:e1c_actualizacion}]{evidencias/linea-base-3120304/14-actualizacion-local.txt}
 
+\lstinputlisting[caption={Revisión de las pantallas de acreditaciones internas.},label={lst:e1c_pantallas}]{evidencias/linea-base-3120304/15-revision-pantallas.txt}
+
 \lstinputlisting[caption={Concurrencia en MariaDB 11.8.9 sobre 3120304.},label={lst:e1c_concurrencia}]{evidencias/linea-base-3120304/10-concurrencia-mariadb.log}
 
 \lstinputlisting[caption={Auditorías de dependencias del 28 de diciembre.},label={lst:e1c_dependencias}]{evidencias/linea-base-3120304/02-dependencias.txt}
@@ -219,7 +221,7 @@ La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evid
 \endhead
 Funciones integradas después de \texttt{d73659d} & Suite completa y ensayos en MariaDB sobre \texttt{7ca44b3} y \texttt{3120304} (E.1). & No se habían desplegado en la última comprobación del servidor (E.8). \\ \hline
 Migración de 46 a 50 & Un respaldo local restaurado y datos sintéticos (E.1). & El respaldo no contenía actividades, invitaciones, entregas, evaluaciones, constancias ni solicitudes en espera. No se ensayó con datos de producción. \\ \hline
-Acreditaciones internas & Nueve pruebas funcionales, ensayo en MariaDB y migración de la base local (E.1). & La base local no tenía requisitos internos guardados. Falta revisar sus pantallas en el navegador y desplegarlas. \\ \hline
+Acreditaciones internas & Nueve pruebas funcionales, ensayo en MariaDB, migración de la base local y revisión de las pantallas en una copia desechable (E.1). & La base local no tenía requisitos internos guardados. El aviso de cumplimiento que ve el participante se comprobó con pruebas automatizadas, no en el navegador. La función no se ha desplegado. \\ \hline
 Aprobación del pago simulado y aula de un curso con costo & El recorrido llegó hasta el registro del pago simulado (E.7, paso 5); el aula de ese curso mostró «Aula no disponible». & La aprobación corresponde a una cuenta con el permiso \texttt{pagos.verificar} del panel institucional, fuera de lo autorizado para la cuenta de prueba. \\ \hline
 Lista de espera y requisitos documentales en producción & El 26 de diciembre de 2026 estaban habilitados y el planificador ejecutaba sus tareas (E.8). & No se recorrieron con solicitudes reales; a esa hora no había ninguna en espera. \\ \hline
 Constancia interna en producción & La cuenta de prueba no encontró la opción de constancia (E.7, paso 7). & La constancia exige acreditar el curso (calificación mínima registrada de 70/100) y su emisión por una cuenta con el permiso \texttt{constancias.emitir}. \\ \hline

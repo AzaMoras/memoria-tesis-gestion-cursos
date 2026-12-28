@@ -27,7 +27,7 @@ Actualizado el 28 de diciembre para la revisión `3120304` del sistema. Está en
 | 134 a 142 | Paso nuevo: **desactivar la oferta**. Abrir el detalle del registro, escribir el motivo, confirmar y pulsar Desactivar. Orden: grupo, edición, curso y categoría. | Obligatorio | #76 |
 | Mismo paso | *Errores comunes:* quedan registros dependientes, incluidos borradores; hay reservas, solicitudes en espera o sesiones programadas; o la edición acompañada no ha terminado. No se puede reactivar desde la interfaz. | Obligatorio | #76 |
 | 134 a 142 | Paso nuevo: **configurar un requisito interno**. En los requisitos del curso, escribir nombre y descripción, elegir el grupo de origen y, si corresponde, el módulo. Si aparece la opción de evidencia documental, elegir «No». Solo en cursos sin inscripciones. | Obligatorio | #80 |
-| Mismo paso | **Añadir una alternativa** (otro grupo) o **autorizar revisiones** adicionales, con el motivo. Puede hacerse aunque ya haya inscripciones, pero no se pueden retirar desde la interfaz. Publicar una versión nueva de una actividad no la autoriza. | Obligatorio | #80 |
+| Mismo paso | **Añadir una alternativa** (otro grupo, botón «Autorizar alternativa») o admitir otras revisiones («Autorizar revisiones seleccionadas»), con el motivo. Puede hacerse aunque ya haya inscripciones, pero no se pueden retirar desde la interfaz. Publicar una versión nueva de una actividad no la autoriza. | Obligatorio | #80 |
 | Mismo paso | *Errores comunes:* el grupo no tiene evaluación final publicada, es de otra institución o crea una dependencia circular; o el requisito se comparte con otro curso. | Obligatorio | #80 |
 | 139 | Para cambiar una actividad publicada, usar **Preparar nueva versión**. No se pueden cambiar el módulo, el tipo ni la obligatoriedad. | Obligatorio | #75 |
 
@@ -74,12 +74,12 @@ Tomarlas una sola vez, con la interfaz final y datos ficticios. Mínimo propuest
 
 Para la Issue #36, preparar un curso con un requisito interno y capturar su ficha en tres casos: sin sesión, con una cuenta que lo cumple y con otra que no.
 
-Los textos de la pantalla proceden del código y las pruebas. Esas pantallas aún no se han revisado en el navegador: comprobar los nombres antes de escribirlos.
+Las pantallas de los requisitos internos ya se revisaron el 28 de diciembre en una copia desechable: autorizar revisiones, añadir un grupo, ficha pública y vista móvil. Detalle en `evidencias/linea-base-3120304/15-revision-pantallas.txt`. Falta la comprobación documental de Judith: seguir cada paso del manual y confirmar los textos, en especial «Cumples este requisito» y «Todavía no cumples este requisito», que hasta ahora solo se comprobaron con pruebas automatizadas.
 
 ## Lista para cerrar la Issue #36
 
 - [ ] Aplicar las filas obligatorias de «Visitante y participante».
-- [ ] Comprobar cada paso en el entorno local actualizado a `3120304`.
+- [ ] Comprobación documental de Judith: seguir cada paso en el entorno local actualizado a `3120304`.
 - [ ] Tomar las capturas con datos ficticios.
 - [ ] Compilar la memoria y abrir un PR vinculado a la Issue desde `docs/judith-manual-participante`, creada a partir de `docs/m0-linea-base`.
 - [ ] Obtener una revisión real y esperar la autorización de Aza antes de integrar.

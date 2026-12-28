@@ -4,7 +4,7 @@ PHP: 8.4.29
 Laravel: 13.48.0
 PHPUnit: 12.5.39, con SQLite en memoria
 MariaDB de los ensayos: 11.8.9
-Ejecuciones del equipo: 01, 13, 14 y carpeta validacion/
+Ejecuciones del equipo: 01, 13, 14, 15 y carpeta validacion/
 Comprobaciones para esta memoria: 02, 05, 10 y carpeta esquema/
 La suite (01) y el ensayo 13 se ejecutaron sobre la version candidata:
   sus 532 archivos coinciden con los de la revision integrada, salvo
