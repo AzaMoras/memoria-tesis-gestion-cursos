@@ -1,0 +1,22 @@
+paso0 2026-12-20T03:08:40Z captura https://aulaverde.tech/aviso-de-privacidad
+paso0 captura guardada url=https://aulaverde.tech/aviso-de-privacidad titulo='Aviso de privacidad · Aula Verde'
+paso1a 2026-12-20T03:10:42Z tras envio del registro
+paso1a captura url=https://aulaverde.tech/email/verify 'Verifica tu correo' (sesion iniciada tras registro)
+paso1b 2026-12-20T03:11:19Z tras confirmacion del correo
+paso1b captura url=https://aulaverde.tech/mi-cuenta 'Tu correo electronico ha sido verificado.'
+paso2 2026-12-20T03:16:11Z tras inicio de sesion
+paso2 captura url=https://aulaverde.tech/mi-cuenta 'SESION INICIADA'
+paso3a 2026-12-20T03:16:20Z catalogo /cursos (7 resultados)
+paso3a captura url=https://aulaverde.tech/cursos '7 resultados' (oferta ficticia de demostracion)
+paso3b 2026-12-20T03:16:31Z detalle curso publicado /cursos/1 Educacion ambiental y sostenibilidad (180.00 MXN)
+paso3b captura url=https://aulaverde.tech/cursos/1 'CURSO PUBLICADO'; edicion AMB-01, grupo AMB-G01, 180.00 MXN, 'El pago es simulado y requiere revision administrativa'
+paso4 2026-12-20T03:16:53Z reserva creada /mis-cursos/3/pago-simulado inscripcion 'pendiente pago', fin de reserva 21/12/2026 03:16 UTC
+paso5 2026-12-20T03:17:11Z pago simulado registrado: historial '180.00 MXN · pendiente', inscripcion 'pendiente pago'; acceso al aula requiere aprobacion institucional
+paso6 2026-12-20T03:17:25Z /mis-cursos: 'Estado de inscripcion: pendiente de pago'; 'Aula no disponible. El aula requiere una inscripcion confirmada y no cancelada.' (requiere aprobacion institucional del pago, fuera de lo autorizado)
+paso4b 2026-12-20T03:18:33Z inscripcion gratuita confirmada Fundamentos de Linux LIN-01/LIN-G01, fecha de inscripcion 20/12/2026 03:18 UTC, 'Aula disponible'
+paso6a 2026-12-20T03:18:42Z aula /mis-cursos/4/aula
+paso6a captura url=https://aulaverde.tech/mis-cursos/4/aula 'Aula virtual', 3 modulos disponibles
+paso6b 2026-12-20T03:18:56Z tarjeta del modulo 1 con enlace 'Lectura: Terminal y sistema de archivos' -> https://ubuntu.com/tutorials/command-line-for-beginners
+paso6c 2026-12-20T03:19:19Z material externo abierto: https://ubuntu.com/tutorials/command-line-for-beginners 'The Linux command line for beginners' (el panel bloqueo la pestana nueva; se abrio la misma URL en la pestana actual)
+paso6c captura guardada (aviso de cookies de ubuntu.com sin aceptar)
+paso7 2026-12-20T03:19:52Z constancia no ofrecida: /mis-cursos (tarjeta LIN-G01: Entrar al aula, Ver detalles, Cancelar inscripcion) y /mi-cuenta sin opcion de constancia; la edicion registra calificacion minima 70.00/100, que la cuenta no tiene. No completado.

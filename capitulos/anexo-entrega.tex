@@ -1,7 +1,7 @@
 \chapter{Evidencia de la instalación pública y correspondencia con la rúbrica}
 \label{anexo:entrega}
 
-Las figuras siguientes muestran las páginas públicas de Aula Verde en \url{https://aulaverde.tech}, capturadas el 18 de diciembre de 2026 sin iniciar sesión ni enviar formularios. Los recorridos autenticados se muestran en la sección~\ref{sec:evidencias_funcionamiento} y en el capítulo~\ref{cap:resultados}.
+Las figuras siguientes muestran las páginas públicas de Aula Verde en \url{https://aulaverde.tech}, capturadas el 18 de diciembre de 2026 sin iniciar sesión ni enviar formularios. Los recorridos autenticados se muestran en la sección~\ref{sec:evidencias_funcionamiento}, en el capítulo~\ref{cap:resultados} y, en producción, en el Anexo~\ref{anexo:infraestructura} (E.7).
 
 \newcommand{\capturaprod}[4][!htbp]{%
   \begin{figure}[#1]\centering
@@ -35,6 +35,7 @@ La tabla~\ref{tab:rubrica} indica dónde se atiende cada frente de la rúbrica d
 \endhead
 Sitio público y cuentas & Portal, catálogo, registro, verificación por código y recuperación: secciones~\ref{sec:seguridad_autenticacion} y~\ref{sec:resultados_funcionales}; figuras~\ref{fig:prod-inicio} a~\ref{fig:prod-recuperacion}. \\ \hline
 Roles y flujo central & Matriz de roles (tabla~\ref{tabla:matriz_roles}), diagramas de actividad y de estados (sección~\ref{sec:modelado}) e inscripción con control de cupo (sección~\ref{sec:desarrollo_backend}). \\ \hline
+Catálogos & Alta, consulta, modificación y desactivación de categorías, cursos, ediciones y grupos (sección~\ref{sec:servicios_negocio}; tabla~\ref{tabla:transiciones}). \\ \hline
 Consultas y reportes & Cinco reportes, tablero, exportación CSV y consulta JSON mediante \texttt{fetch} (figura~\ref{fig:res_ocupacion}). \\ \hline
 Base de datos & Modelo entidad-relación, diccionario de datos, normalización e integridad referencial (sección~\ref{sec:base_datos}). \\ \hline
 Seguridad & Autenticación, autorización en el servidor, CSRF, validación, cabeceras y auditoría (sección~\ref{sec:seguridad}). \\ \hline

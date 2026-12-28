@@ -50,7 +50,7 @@ Cada incremento podía incluir migraciones, servicios con reglas de negocio, vis
 \subsection{Organización del trabajo en GitHub}
 \label{sec:practicas_adaptadas}
 
-El código se aloja en un repositorio público de GitHub. Cada tarea se registró como una Issue con descripción, responsable y criterios de aceptación. Al cierre del desarrollo se habían registrado 32 Issues, todas con criterios de aceptación. El trabajo de cada tarea se realizó en una rama con prefijo \texttt{feature/}, \texttt{fix/} o \texttt{docs/} y se incorporó a la rama principal mediante una solicitud de integración. Se integraron 27 solicitudes. Las versiones se identifican con etiquetas y publicaciones del repositorio.
+El código se aloja en un repositorio público de GitHub. Cada tarea se registró como una Issue con descripción, responsable y criterios de aceptación. Al 27 de diciembre de 2026 se habían registrado 38 Issues, todas con criterios de aceptación. El trabajo de cada tarea se realizó en una rama con prefijo \texttt{feature/}, \texttt{fix/} o \texttt{docs/} y se incorporó a la rama principal mediante una solicitud de integración. Hasta la línea base \texttt{3120304} se integraron 40 solicitudes. Las versiones se identifican con etiquetas y publicaciones del repositorio.
 
 La cancelación de inscripciones ilustra esta forma de trabajo. La regla transaccional, la interfaz de confirmación y las pruebas de cancelación y cupo se desarrollaron como cambios separados asociados a una misma Issue y se integraron juntos. Así fue posible revisar por separado la regla de negocio, la interacción con el usuario y los casos de prueba.
 
@@ -61,7 +61,7 @@ La distribución siguiente agrupa por área las contribuciones de cada integrant
 
 \begin{itemize}
     \item \textbf{Arturo Azael Morales García:} servicios transaccionales, control de inscripciones y cupos, administración institucional y global de usuarios, y preparación de la versión publicada.
-    \item \textbf{Perla Esmeralda Gonzalez Zavala:} contenedores, integración de MariaDB, entorno de producción, documentación técnica y páginas de error HTTP.
+    \item \textbf{Perla Esmeralda González Zavala:} contenedores, integración de MariaDB, entorno de producción, documentación técnica y páginas de error HTTP.
     \item \textbf{Marco Isbén Castañeda García:} interfaces Blade, navegación y accesibilidad del portal, presentación de cursos y formularios de autenticación.
 \end{itemize}
 
@@ -100,6 +100,12 @@ La tabla~\ref{tabla:cronograma_desarrollo} resume los hitos del desarrollo segú
 16 dic. & Docencia virtual & Asignación de instructores, sesiones virtuales y registro de asistencia (Issue \#24). \\ \hline
 18 dic., madrugada & Recorrido académico & Integración de requisitos con evidencias, pagos simulados, lista de espera, actividades y evaluaciones, constancias y reportes; verificación y recuperación con códigos; versión candidata \texttt{v1.0.0-rc.2} (PR \#60 y \#61). \\ \hline
 18 dic., noche & Seguridad y publicación & Actualización de dependencias con avisos de seguridad (PR \#62, \texttt{f0c6794}), cierre de hallazgos y configuración de Nginx (PR \#63, \texttt{d73659d}) y despliegue del parche. La comprobación interna del 19 de diciembre registró en el servidor las imágenes con la etiqueta \texttt{seguridad-d73659d75573} (Anexo~\ref{anexo:infraestructura}, E.4). \\ \hline
+19 dic. & Verificación en producción & Comprobaciones del servidor y del respaldo; publicación de SPF, de la política DMARC y del aviso de privacidad; cifrado de la sesión y recorrido con una cuenta de prueba (Anexo~\ref{anexo:infraestructura}, E.4, E.6 y E.7). \\ \hline
+25 dic. & Documentación y base de datos & Actualización del README (PR \#64) y primera corrección de tercera forma normal: la institución de cada curso se obtiene de su categoría (PR \#72). \\ \hline
+26 dic. & Operación & Comprobación en producción de las funciones habilitadas y de la ejecución del planificador (Anexo~\ref{anexo:infraestructura}, E.8). \\ \hline
+27 dic. & Interfaz, base de datos y oferta & Corrección de la base de estilos, los formularios y los reportes (PR \#71); normalización de las actividades y de las invitaciones (PR \#73 y \#74); versionado de actividades (PR \#75) y desactivación de la oferta (PR \#76). \\ \hline
+27 dic., noche & Reportes y dependencias & Documentación del flujo de requisitos (PR \#77), corrección de los lugares disponibles y del conteo de entregas (PR \#78) y actualización de CommonMark, Carbon y axios (PR \#79). \\ \hline
+28 dic. & Requisitos de ingreso & Reconocimiento automático de acreditaciones internas (PR \#80) y aplicación de su migración en el entorno local. \\ \hline
 \end{longtable}
 \endgroup
 
@@ -147,20 +153,20 @@ RF-01 & Autorregistro & Crear una cuenta activa con nombre, correo único y cont
 RF-02 & Sesión y credenciales & Iniciar y cerrar sesión con límite de intentos y recuperar la contraseña mediante un código temporal enviado por correo. & Todos los usuarios \\ \hline
 RF-03 & Roles y permisos & Comprobar en el servidor el rol, el permiso, la institución y la titularidad del recurso en cada operación. & Sistema \\ \hline
 RF-04 & Catálogo & Consultar sin cuenta la oferta publicada, con búsqueda, filtros y paginación, y la ficha de cada curso. & Visitante \\ \hline
-RF-05 & Oferta & Gestionar categorías, cursos, ediciones y grupos con estados de publicación, fechas y cupo. & Administrador y Coordinador \\ \hline
+RF-05 & Oferta & Gestionar categorías, cursos, ediciones y grupos con estados de publicación, fechas y cupo, y desactivarlos con un motivo sin borrar su historial. & Administrador y Coordinador \\ \hline
 RF-06 & Docencia & Asignar instructores validados a los grupos de la institución. & Administrador y Coordinador \\ \hline
 RF-07 & Inscripción & Comprobar la apertura, los requisitos, los duplicados y el cupo antes de registrar una inscripción. & Participante \\ \hline
 RF-08 & Cupos & Coordinar inscripciones, reservas y cancelaciones dentro de transacciones, sin asignar dos veces el mismo lugar. & Sistema \\ \hline
 RF-09 & Lista de espera & Ofrecer los lugares liberados por orden de solicitud, con un plazo de aceptación. & Participante y sistema \\ \hline
 RF-10 & Pagos & Registrar la referencia de un pago simulado y documentar su verificación o rechazo. & Participante y Administrador \\ \hline
 RF-11 & Contenidos & Organizar módulos y materiales por enlace y mostrarlos a las inscripciones confirmadas. & Coordinador y Participante \\ \hline
-RF-12 & Evaluación & Ofrecer prácticas sin límite de intentos, actividades evaluables y evaluaciones finales por módulo con intentos y tiempo configurables; calificar entregas con retroalimentación. & Participante e Instructor \\ \hline
+RF-12 & Evaluación & Ofrecer prácticas sin límite de intentos, actividades evaluables y evaluaciones finales por módulo con intentos y tiempo configurables; publicar nuevas versiones de una actividad sin alterar los intentos ya iniciados; calificar entregas con retroalimentación. & Participante e Instructor \\ \hline
 RF-13 & Constancias & Comprobar la elegibilidad y emitir una constancia interna en PDF con folio único. & Administrador y Participante \\ \hline
 RF-14 & Auditoría & Registrar el actor, la operación, el recurso y su contexto en la bitácora. & Sistema \\ \hline
 RF-15 & Verificación de correo & Confirmar el correo mediante un código temporal cuando la instalación habilita esta verificación. & Participante \\ \hline
 RF-16 & Gestión global & Administrar instituciones, designar administradores y asignar o revocar roles globales. & Superadministrador \\ \hline
 RF-17 & Gestión institucional & Administrar cuentas, invitaciones de personal y el historial de la institución. & Administrador \\ \hline
-RF-18 & Requisitos de ingreso & Registrar requisitos por curso, recibir evidencias y documentar su revisión. & Participante y Administrador \\ \hline
+RF-18 & Requisitos de ingreso & Registrar requisitos por curso, recibir evidencias y documentar su revisión, o reconocer de forma automática una acreditación obtenida antes en la misma institución. & Participante, Coordinador y Administrador \\ \hline
 RF-19 & Vigencia del acceso & Aplicar la vigencia de la edición y una prórroga gratuita única sin perder el avance ni generar cargos. & Sistema y Participante \\ \hline
 RF-20 & Sesiones y asistencia & Programar sesiones virtuales por grupo y registrar la asistencia de los participantes. & Instructor \\ \hline
 RF-21 & Reportes & Consultar cinco reportes institucionales en un tablero, exportar inscripciones a CSV y consultar la ocupación en JSON. & Coordinador y Administrador \\ \hline
@@ -205,12 +211,14 @@ Las reglas de negocio se documentaron en el repositorio y se identifican por fam
 RN-REG & El registro público crea una cuenta activa y un perfil de Participante, sin roles ni institución. No se solicitan INE ni CURP. & \texttt{Registro\allowbreak{}Participante\allowbreak{}Service} \\ \hline
 RN-INV & El personal se da de alta por invitación de un solo uso con vigencia limitada; el reenvío invalida el enlace anterior. & \texttt{Invitaciones\allowbreak{}Cuenta} \\ \hline
 RN-CUR & Solo se puede ingresar a un grupo abierto de una edición abierta de un curso publicado, con cupo disponible. & \texttt{Inscripcion\allowbreak{}Service} \\ \hline
+RN-CUR & La oferta se desactiva en orden: grupo, edición, curso y categoría. Un registro inactivo no admite operaciones nuevas, pero conserva sus inscripciones y evidencias. & \texttt{Gestion\allowbreak{}Oferta\allowbreak{}Service} \\ \hline
+RN-CUR & Un requisito interno se cumple con una sola de sus alternativas autorizadas, comprobada por completo en una inscripción confirmada del titular en la misma institución. La evidencia externa requiere la revisión de una persona autorizada. & \texttt{Acreditaciones\allowbreak{}Internas} \\ \hline
 RN-INS & Un participante no puede tener dos inscripciones en el mismo grupo. Una reserva con precio aparta el lugar durante 24 horas. & \texttt{Inscripcion\allowbreak{}Service} \\ \hline
 RN-PAG & Una reserva se confirma solo si los pagos verificados cubren el precio acordado y la reserva sigue vigente. & \texttt{PagoService}, \texttt{Pago\allowbreak{}Simulado\allowbreak{}Service} \\ \hline
-RN-ESP & La lista de espera respeta el orden de solicitud; cada oferta vence a las 24 horas. & \texttt{Lista\allowbreak{}Espera\allowbreak{}Service} \\ \hline
+RN-ESP & La lista de espera respeta el orden de solicitud; cada oferta vence a las 24 horas. Las solicitudes en espera vencen al terminar el plazo de inscripción. & \texttt{Lista\allowbreak{}Espera\allowbreak{}Service} \\ \hline
 RN-CAN & No se cancela una inscripción con pagos verificados, entregas, asistencias o constancia; la cancelación exige un motivo y conserva el historial. & \texttt{Inscripcion\allowbreak{}Service} \\ \hline
 RN-VIG & El acceso puede tener vigencia por edición y una prórroga gratuita única; vencer no borra el avance. & \texttt{Vigencia\allowbreak{}Acceso\allowbreak{}Service} \\ \hline
-RN-EVA & Las prácticas no limitan intentos; las evaluaciones finales tienen intentos por ciclo y tiempo configurables. Al agotarlos sin aprobar, el módulo pasa a reforzamiento pendiente, y un nuevo ciclo exige completar las actividades obligatorias después del cierre. Un diagnóstico aprobado acredita el prerrequisito del curso. & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Politica\allowbreak{}Evaluacion} \\ \hline
+RN-EVA & Las prácticas no limitan intentos; las evaluaciones finales tienen intentos por ciclo y tiempo configurables. Al agotarlos sin aprobar, el módulo pasa a reforzamiento pendiente, y un nuevo ciclo exige completar las actividades obligatorias después del cierre. Cada intento se evalúa con la versión de la actividad publicada al iniciarlo, y una versión publicada no se modifica. & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Politica\allowbreak{}Evaluacion} \\ \hline
 RN-CON & La constancia se emite una sola vez por inscripción elegible, con folio y código únicos. & \texttt{Constancia\allowbreak{}Service} \\ \hline
 RN-ADM & El Superadministrador no puede retirarse sus propios privilegios y siempre debe quedar al menos uno activo. & \texttt{Administracion\allowbreak{}Global\allowbreak{}Service} \\ \hline
 RN-AUD & Las operaciones sobre cuentas, oferta, inscripciones y pagos se registran con actor, alcance y contexto. & \texttt{Auditoria\allowbreak{}Service} \\ \hline
@@ -271,7 +279,7 @@ La figura~\ref{fig:casos_uso} muestra los casos de uso por actor con la asignaci
 \node[dcaso] (u8) at (3.0,-10.1) {Cancelar inscripción};
 \node[dcaso] (u9) at (3.0,-11.4) {Programar sesiones y registrar asistencia};
 \node[dcaso] (u10) at (3.0,-12.7) {Calificar entregas};
-\node[dcaso] (r1) at (9.4,-1.2) {Gestionar oferta y contenidos};
+\node[dcaso] (r1) at (9.4,-1.2) {Gestionar oferta, contenidos y requisitos};
 \node[dcaso] (r4) at (9.4,-3.0) {Consultar reportes y exportar};
 \node[dcaso] (r2) at (9.4,-4.8) {Revisar requisitos y pagos};
 \node[dcaso] (r3) at (9.4,-6.6) {Emitir constancias};
@@ -301,7 +309,7 @@ La figura~\ref{fig:casos_uso} muestra los casos de uso por actor con la asignaci
 \subsection{Diagramas de actividades}
 \label{sec:actividades}
 
-Las figuras~\ref{fig:actividad_inscripcion}, \ref{fig:actividad_pago} y~\ref{fig:actividad_cancelacion} describen los tres procesos centrales. Las acciones sombreadas en gris las ejecuta el servidor dentro de una transacción.
+Las figuras~\ref{fig:actividad_inscripcion}, \ref{fig:actividad_pago} y~\ref{fig:actividad_cancelacion} describen los tres procesos centrales, y la figura~\ref{fig:actividad_requisito}, la comprobación de cada requisito de ingreso. Las acciones sombreadas en gris las ejecuta el servidor dentro de una transacción.
 
 \begin{figure}[htbp]
 \centering
@@ -390,10 +398,38 @@ Las figuras~\ref{fig:actividad_inscripcion}, \ref{fig:actividad_pago} y~\ref{fig
 \par\smallskip{\footnotesize Fuente: elaboración propia a partir de \texttt{Inscripcion\allowbreak{}Service} y \texttt{Lista\allowbreak{}Espera\allowbreak{}Service}.\par}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5.5mm]
+\node[dinicio] (i) {};
+\node[dsistema, below=of i] (a1) {Leer el requisito obligatorio del curso};
+\node[ddecision, below=of a1] (d1) {¿Tiene alternativas internas?};
+\node[dsistema, right=12mm of d1, text width=36mm] (b1) {Buscar una evidencia aprobada por la institución};
+\node[dsistema, below=of d1] (a2) {Tomar una alternativa y buscar la inscripción confirmada del titular en el grupo de origen};
+\node[ddecision, below=of a2] (d2) {¿Cumple todos sus criterios en esa inscripción?};
+\node[ddecision, right=12mm of d2] (d3) {¿Quedan alternativas?};
+\node[dsistema, below=of d2] (a3) {Aceptar el requisito y conservar su origen para la bitácora};
+\node[daccion, below=of d3, text width=36mm] (a4) {Rechazar e indicar la acreditación faltante};
+\node[dfin, below=of a3] (f) {};
+\node[dfin, below=of a4] (f2) {};
+\node[dfin, right=8mm of b1] (f3) {};
+\draw[dflecha] (i) -- (a1); \draw[dflecha] (a1) -- (d1);
+\draw[dflecha] (d1) -- node[detiqueta, above]{No} (b1); \draw[dflecha] (b1) -- (f3);
+\draw[dflecha] (d1) -- node[detiqueta, right]{Sí} (a2); \draw[dflecha] (a2) -- (d2);
+\draw[dflecha] (d2) -- node[detiqueta, right]{Sí} (a3); \draw[dflecha] (a3) -- (f);
+\draw[dflecha] (d2) -- node[detiqueta, above]{No} (d3);
+\draw[dflecha] (d3) -- node[detiqueta, right]{No} (a4); \draw[dflecha] (a4) -- (f2);
+\draw[dflecha] (d3.north) |- node[detiqueta, pos=.25, right]{Sí} (a2.east);
+\end{tikzpicture}
+\caption{Actividad 4. Comprobación de un requisito de ingreso.}
+\label{fig:actividad_requisito}
+\par\smallskip{\footnotesize Fuente: elaboración propia a partir de \texttt{Inscripcion\allowbreak{}Service} y \texttt{Acreditaciones\allowbreak{}Internas}.\par}
+\end{figure}
+
 \subsection{Diagramas de estados}
 \label{sec:estados}
 
-La figura~\ref{fig:estados} muestra los estados de las tres entidades que cambian durante una inscripción. La tabla~\ref{tabla:transiciones} detalla cada transición con el evento que la provoca y la condición que el servidor comprueba. Una reserva vencida conserva el estado \texttt{pendiente\_pago}, pero deja de contar en la ocupación del grupo y ya no puede confirmarse.
+La figura~\ref{fig:estados} muestra los estados de las tres entidades que cambian durante una inscripción. La tabla~\ref{tabla:transiciones} detalla cada transición con el evento que la provoca y la condición que el servidor comprueba, e incluye la desactivación de la oferta. Una reserva vencida conserva el estado \texttt{pendiente\_pago}, pero deja de contar en la ocupación del grupo y ya no puede confirmarse.
 
 \begin{figure}[htbp]
 \centering
@@ -430,7 +466,8 @@ La figura~\ref{fig:estados} muestra los estados de las tres entidades que cambia
 \draw[dflecha] (of) -- node[detiqueta, above, sloped]{acepta} (ac);
 \draw[dflecha] (of) -- node[detiqueta, above]{rechaza} (rc);
 \draw[dflecha] (of) -- node[detiqueta, below, sloped]{24 h} (vc);
-\draw[dflecha] (es) -- node[detiqueta, right]{deja de cumplir} (ne);
+\draw[dflecha] (es) -- node[detiqueta, left=1mm]{deja de cumplir} (ne);
+\draw[dflecha] (es.south east) to[out=-50,in=190] node[detiqueta, below, pos=.55]{fin del plazo de inscripción} (vc.west);
 \end{tikzpicture}}
 \caption{Diagramas de estados de la inscripción, el pago y la lista de espera.}
 \label{fig:estados}
@@ -464,9 +501,11 @@ Pago & pendiente & rechazado & Revisión rechazada con motivo. & \texttt{rechaza
 Lista de espera & (ninguno) & esperando & Solicitud en un grupo sin cupo, con la función habilitada. & \texttt{solicitar} \\ \hline
 Lista de espera & esperando & ofrecida & Se libera un lugar; se ofrece al primero de la fila con vencimiento a 24 horas. & \texttt{procesar} \\ \hline
 Lista de espera & esperando & no\_\allowbreak{}elegible & El aspirante ya no cumple las condiciones cuando se le iba a ofrecer el lugar. & \texttt{procesar} \\ \hline
+Lista de espera & esperando & vencida & Termina el plazo de inscripción del grupo. & \texttt{procesar} \\ \hline
 Lista de espera & ofrecida & aceptada & El aspirante acepta antes del vencimiento; se crea su inscripción o reserva. & \texttt{decidir} \\ \hline
 Lista de espera & ofrecida & rechazada & El aspirante rechaza la oferta. & \texttt{decidir} \\ \hline
 Lista de espera & ofrecida & vencida & Transcurre el plazo sin respuesta; el planificador ofrece el lugar al siguiente. & \texttt{procesar\allowbreak{}Pendientes} \\ \hline
+Oferta & borrador, activa, publicado o abierta & inactiva & Desactivación con motivo y confirmación, sin dependientes activos ni compromisos pendientes. & \texttt{desactivar} \\ \hline
 \end{longtable}
 \endgroup
 
@@ -517,7 +556,7 @@ Las responsabilidades se reparten así:
     \item \textbf{Form Requests.} Validan la estructura de los datos recibidos antes de llegar al controlador. Hay 12 clases.
     \item \textbf{Controladores.} Coordinan la solicitud: reciben los datos validados, invocan un servicio y devuelven una vista o una redirección. Hay 29 controladores.
     \item \textbf{Servicios.} Contienen las reglas de negocio y delimitan las transacciones. Se ubican en \texttt{app/Services}, junto con clases de soporte para políticas, importes y cuotas.
-    \item \textbf{Modelos.} Las 35 clases de \texttt{app/Models} representan tablas y relaciones.
+    \item \textbf{Modelos.} Las 37 clases de \texttt{app/Models} representan tablas y relaciones.
     \item \textbf{Vistas.} Las 102 plantillas Blade presentan los datos y comparten componentes.
 \end{itemize}
 
@@ -570,7 +609,7 @@ Las rutas se dividen por ámbito. \texttt{routes/web.php} reúne el portal públ
 \subsection{Modelo entidad-relación}
 \label{sec:entidades_modelo}
 
-El esquema se define con 46 migraciones que crean 45 tablas. De ellas, 9 son tablas técnicas de Laravel (registro de migraciones, sesiones, caché y sus bloqueos, colas, lotes, trabajos fallidos, notificaciones y tokens de restablecimiento) y 36 pertenecen al dominio. El Anexo~\ref{anexo:diccionario} contiene el diccionario completo de las 45 tablas. Las figuras muestran 31 de las 36 tablas de dominio y omiten cinco tablas de soporte: \texttt{sedes}, que guarda metadatos administrativos de la institución; \texttt{inactivos}, que registra bajas y restauraciones; \texttt{solicitudes\_\allowbreak{}registro} y \texttt{documentos\_\allowbreak{}solicitud}, del flujo de solicitudes de registro; y \texttt{cuotas\_\allowbreak{}recuperacion}, que limita los envíos de recuperación. Las nueve tablas técnicas tampoco se representan. Todas aparecen en el Anexo~\ref{anexo:diccionario}. Para facilitar la lectura, el modelo entidad-relación se divide en tres figuras: la figura~\ref{fig:er_identidad} muestra la identidad, los roles y la auditoría; la figura~\ref{fig:er_oferta}, la oferta y los requisitos de ingreso; y la figura~\ref{fig:er_inscripcion}, la inscripción y el seguimiento académico. Las entidades con borde punteado se detallan en otra de las figuras. Las cardinalidades se indican en cada extremo de la relación.
+El esquema se define con 51 migraciones que crean 51 tablas. De ellas, 9 son tablas técnicas de Laravel (registro de migraciones, sesiones, caché y sus bloqueos, colas, lotes, trabajos fallidos, notificaciones y tokens de restablecimiento) y 42 pertenecen al dominio. El Anexo~\ref{anexo:diccionario} contiene el diccionario completo de las 51 tablas. Las figuras muestran 37 de las 42 tablas de dominio y omiten cinco tablas de soporte: \texttt{sedes}, que guarda metadatos administrativos de la institución; \texttt{inactivos}, que registra bajas y restauraciones; \texttt{solicitudes\_\allowbreak{}registro} y \texttt{documentos\_\allowbreak{}solicitud}, del flujo de solicitudes de registro; y \texttt{cuotas\_\allowbreak{}recuperacion}, que limita los envíos de recuperación. Las nueve tablas técnicas tampoco se representan. Todas aparecen en el Anexo~\ref{anexo:diccionario}. Para facilitar la lectura, el modelo entidad-relación se divide en cinco figuras: la figura~\ref{fig:er_identidad} muestra la identidad, los roles y la auditoría; la figura~\ref{fig:er_oferta}, la oferta y los requisitos de ingreso; la figura~\ref{fig:er_inscripcion}, la inscripción y el seguimiento académico; la figura~\ref{fig:er_versionado}, el versionado de actividades y cuestionarios; y la figura~\ref{fig:er_acreditaciones}, las acreditaciones internas. Las entidades con borde punteado se detallan en otra de las figuras. Las cardinalidades se indican en cada extremo de la relación. Dos relaciones alternativas no se aprecian solo con las cardinalidades. Una invitación pertenece a un usuario, si es global, o a una asignación de \texttt{usuario\_rol}, si es institucional, pero nunca a ambos. Una actividad se vincula con un módulo, con un grupo o con los dos, y solo cuando carece de ambos se relaciona directamente con el curso.
 
 \begin{figure}[htbp]
 \centering
@@ -589,7 +628,7 @@ El esquema se define con 46 migraciones que crean 45 tablas. De ellas, 9 son tab
 \node[dentidad] (rpe) at (8.4,-6) {rol\_permiso};
 \relacion{usr}{par}{1}{0..1}
 \relacion{usr}{ins}{1}{0..1}
-\relacion{usr}{inv}{1}{N}
+\relacion{usr}{inv}{0..1}{N}
 \relacion{usr}{bit}{1}{N}
 \relacion{usr}{urg}{1}{N}
 \relacion{usr}{urb}{1}{N}
@@ -599,7 +638,7 @@ El esquema se define con 46 migraciones que crean 45 tablas. De ellas, 9 son tab
 \relacion{rol}{urg}{1}{N}
 \relacion{rol}{rpe}{1}{N}
 \relacion{per}{rpe}{1}{N}
-\draw[drel] (urb.north east) .. controls (6.8,-2.6) and (6.8,-1.0) .. node[dcard,pos=.1]{1} node[dcard,pos=.9]{N} (inv.south east);
+\draw[drel] (urb.north east) .. controls (6.8,-2.6) and (6.8,-1.0) .. node[dcard,pos=.1]{0..1} node[dcard,pos=.9]{N} (inv.south east);
 \end{tikzpicture}}
 \caption{Modelo entidad-relación: identidad, roles y auditoría.}
 \label{fig:er_identidad}
@@ -625,7 +664,6 @@ El esquema se define con 46 migraciones que crean 45 tablas. De ellas, 9 son tab
 \relacion{cat}{cur}{1}{N}
 \relacion{cur}{cre}{1}{N}
 \relacion{req}{cre}{1}{N}
-\draw[drel] (ist.north) to[out=30,in=150] node[dcard,pos=.06]{1} node[dcard,pos=.94]{N} (cur.north);
 \draw[drel] (ist.north west) .. controls (0,2.4) and (15.9,2.4) .. (15.9,-1.4) -- node[dcard,pos=.6]{N} (req.north east);
 \node[dcard] at (-1.2,0.6) {1};
 \relacion{cur}{mod}{1}{N}
@@ -662,9 +700,9 @@ El esquema se define con 46 migraciones que crean 45 tablas. De ellas, 9 son tab
 \node[dentidad] (pag) at (3.8,-6) {pagos};
 \node[dentidad] (asi) at (7.6,-6) {asistencias};
 \node[dexterna] (par) at (11.4,-6) {participantes};
-\relacion{mod}{act}{1}{N}
-\relacion{cur}{act}{1}{N}
-\relacion{grp}{act}{1}{N}
+\relacion{mod}{act}{0..1}{N}
+\relacion{cur}{act}{0..1}{N}
+\relacion{grp}{act}{0..1}{N}
 \relacion{edi}{grp}{1}{N}
 \relacion{ins}{gin}{1}{N}
 \relacion{grp}{gin}{1}{N}
@@ -686,41 +724,99 @@ El esquema se define con 46 migraciones que crean 45 tablas. De ellas, 9 son tab
 \par\smallskip{\footnotesize Fuente: elaboración propia a partir de las migraciones.\par}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm, dentidad/.append style={text width=36mm, font=\footnotesize\ttfamily}, dexterna/.append style={text width=36mm, font=\footnotesize\ttfamily}]
+\node[dexterna] (act) at (0,0) {actividades};
+\node[dentidad, font=\footnotesize\ttfamily\bfseries] (ver) at (5,0) {actividad\_versiones};
+\node[dentidad] (pre) at (10,0) {actividad\_preguntas};
+\node[dentidad] (opc) at (15,0) {actividad\_opciones};
+\node[dexterna] (ent) at (5,-2.4) {entregas};
+\node[dentidad] (res) at (15,-2.4) {entrega\_respuestas};
+\relacion{act}{ver}{1}{N}
+\relacion{ver}{pre}{1}{N}
+\relacion{pre}{opc}{1}{N}
+\relacion{act}{ent}{1}{N}
+\relacion{ver}{ent}{0..1}{N}
+\relacion{ent}{res}{1}{N}
+\relacion{opc}{res}{1}{N}
+\end{tikzpicture}}
+\caption{Modelo entidad-relación: versionado de actividades y cuestionarios.}
+\label{fig:er_versionado}
+\par\smallskip{\footnotesize Fuente: elaboración propia a partir de las migraciones.\par}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm, dentidad/.append style={text width=51mm, font=\footnotesize\ttfamily}, dexterna/.append style={text width=36mm, font=\footnotesize\ttfamily}]
+\node[dexterna] (req) at (0,0) {requisitos};
+\node[dentidad, font=\footnotesize\ttfamily\bfseries] (int) at (6,0) {requisitos\_internos};
+\node[dexterna] (gru) at (12,0) {grupos};
+\node[dexterna] (ver) at (0,-2.4) {actividad\_versiones};
+\node[dentidad] (riv) at (6,-2.4) {requisito\_interno\_versiones};
+\node[dexterna] (mod) at (12,-2.4) {modulos\_curso};
+\relacion{req}{int}{1}{N}
+\relacion{gru}{int}{1}{N}
+\relacion{int}{riv}{1}{N}
+\relacion{ver}{riv}{1}{N}
+\draw[drel] (mod.north west) -- node[dcard,pos=.14]{0..1} node[dcard,pos=.86]{N} (int.south east);
+\end{tikzpicture}}
+\caption{Modelo entidad-relación: acreditaciones internas.}
+\label{fig:er_acreditaciones}
+\par\smallskip{\footnotesize Fuente: elaboración propia a partir de las migraciones.\par}
+\end{figure}
+
 \subsection{Relaciones e integridad referencial}
 \label{sec:relaciones_cardinalidades}
 
-La tabla~\ref{tabla:relaciones_bd} resume las relaciones principales y las restricciones que las protegen. La mayoría de las claves foráneas (46 de 63) usan \mbox{\texttt{restrictOnDelete}}: no se puede borrar un registro del que dependen otros. Las referencias al usuario que revisó o verificó algo usan \texttt{nullOnDelete} para no impedir la baja de una cuenta de personal.
+La tabla~\ref{tabla:relaciones_bd} resume las relaciones principales y las restricciones que las protegen. La mayoría de las claves foráneas (56 de 73) usan \mbox{\texttt{restrictOnDelete}}: no se puede borrar un registro del que dependen otros. Las referencias al usuario que revisó o verificó algo usan \texttt{nullOnDelete} para no impedir la baja de una cuenta de personal.
 
-\begin{table}[htbp]
-\centering
-\caption{Relaciones principales y restricciones del esquema.}
-\label{tabla:relaciones_bd}
+\begingroup
+\setstretch{1}
 \small
-\begin{tabularx}{\textwidth}{|L{3.1cm}|L{3.1cm}|L{1.7cm}|>{\raggedright\arraybackslash}X|}
+\begin{longtable}{|L{3.1cm}|L{3.1cm}|L{1.7cm}|L{6.7cm}|}
+\caption{Relaciones principales y restricciones del esquema.}\label{tabla:relaciones_bd}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Origen} & \textbf{Destino} & \textbf{Card.} & \textbf{Restricción o tabla intermedia} \\
 \hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Origen} & \textbf{Destino} & \textbf{Card.} & \textbf{Restricción o tabla intermedia} \\
+\hline
+\endhead
 \texttt{users} & \texttt{participantes} & \textit{1\,:\,0..1} & \texttt{user\_id} único con \mbox{\texttt{restrictOnDelete}}. \\ \hline
 \texttt{users} & \texttt{roles} & \textit{N\,:\,M} & \texttt{usuario\_rol} con \texttt{institucion\_id}; la combinación de usuario, rol e institución es única. \\ \hline
 \texttt{users} & \texttt{roles} & \textit{N\,:\,M} & \texttt{usuario\_\allowbreak{}rol\_\allowbreak{}global}, sin institución, con fecha de revocación. \\ \hline
 \texttt{roles} & \texttt{permisos} & \textit{N\,:\,M} & Tabla intermedia \texttt{rol\_permiso}. \\ \hline
-\texttt{instituciones} & \texttt{cursos} & \textit{1\,:\,N} & \texttt{institucion\_id} con \mbox{\texttt{restrictOnDelete}}. \\ \hline
+\texttt{users} o \texttt{usuario\_rol} & \texttt{invitaciones\_\allowbreak{}cuenta} & \textit{0..1\,:\,N} & \texttt{user\_id} en las globales y \texttt{asignacion\_id} en las institucionales; un disparador exige exactamente uno. \\ \hline
+\texttt{instituciones} & \texttt{categorias\_\allowbreak{}curso} & \textit{1\,:\,N} & \texttt{institucion\_id} con \mbox{\texttt{restrictOnDelete}}. \\ \hline
+\texttt{categorias\_\allowbreak{}curso} & \texttt{cursos} & \textit{1\,:\,N} & \texttt{categoria\_id} con \mbox{\texttt{restrictOnDelete}}; la institución del curso es la de su categoría. \\ \hline
 \texttt{cursos} & \texttt{ediciones} & \textit{1\,:\,N} & \texttt{curso\_id} con \mbox{\texttt{restrictOnDelete}}. \\ \hline
 \texttt{ediciones} & \texttt{grupos} & \textit{1\,:\,N} & \texttt{edicion\_id} con \mbox{\texttt{restrictOnDelete}}. \\ \hline
 \texttt{grupos} & \texttt{instructores} & \textit{N\,:\,M} & \texttt{grupo\_\allowbreak{}instructor} con clave primaria \texttt{id} y combinación única de grupo, instructor y periodo vigente. \\ \hline
 \texttt{participantes} & \texttt{grupos} & \textit{N\,:\,M} & Entidad \texttt{inscripciones}; participante y grupo forman una combinación única. \\ \hline
 \texttt{inscripciones} & \texttt{pagos} & \textit{1\,:\,N} & \texttt{inscripcion\_id} con \mbox{\texttt{restrictOnDelete}}; referencia interna única. \\ \hline
+\texttt{modulos\_curso}, \texttt{grupos} o \texttt{cursos} & \texttt{actividades} & \textit{0..1\,:\,N} & \texttt{modulo\_id} y \texttt{grupo\_id} son opcionales; \texttt{curso\_id} solo se registra si faltan ambos. Lo comprueban disparadores. \\ \hline
 \texttt{actividades} & \texttt{entregas} & \textit{1\,:\,N} & \texttt{actividad\_id} e \texttt{inscripcion\_id}, con número de intento. \\ \hline
+\texttt{actividades} & \texttt{actividad\_\allowbreak{}versiones} & \textit{1\,:\,N} & \texttt{actividad\_id} con \mbox{\texttt{restrictOnDelete}}. Una versión publicada no se modifica ni se elimina. \\ \hline
+\texttt{actividad\_\allowbreak{}versiones} & \texttt{entregas} & \textit{0..1\,:\,N} & Clave foránea compuesta por \texttt{actividad\_id} y \texttt{actividad\_\allowbreak{}version\_id}: la versión pertenece a la misma actividad. Es nula en las entregas anteriores al versionado. \\ \hline
+\texttt{entregas} & \texttt{actividad\_\allowbreak{}opciones} & \textit{N\,:\,M} & \texttt{entrega\_\allowbreak{}respuestas}, con una sola opción por entrega y pregunta. Un disparador comprueba que la pregunta sea de la versión del intento. \\ \hline
+\texttt{requisitos} & \texttt{grupos} & \textit{N\,:\,M} & \texttt{requisitos\_\allowbreak{}internos}, con una alternativa por requisito y grupo de origen y un módulo opcional. \\ \hline
+\texttt{requisitos\_\allowbreak{}internos} & \texttt{actividad\_\allowbreak{}versiones} & \textit{N\,:\,M} & \texttt{requisito\_\allowbreak{}interno\_\allowbreak{}versiones}, con las versiones aceptadas; ambas claves usan \mbox{\texttt{restrictOnDelete}}. \\ \hline
 \texttt{entregas} & \texttt{evaluaciones} & \textit{1\,:\,0..1} & \texttt{entrega\_id} único. \\ \hline
 \texttt{inscripciones} & \texttt{constancias} & \textit{1\,:\,0..1} & \texttt{inscripcion\_id}, folio y código únicos. \\ \hline
-\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
 
 \subsection{Diccionario de datos}
 \label{sec:diccionario}
 
-La tabla~\ref{tabla:diccionario} describe las tres tablas que sostienen el proceso central. El diccionario completo de las 45 tablas, extraído de \texttt{information\_\allowbreak{}schema} de MariaDB sobre la línea base, se presenta en el Anexo~\ref{anexo:diccionario}.
+La tabla~\ref{tabla:diccionario} describe las tres tablas que sostienen el proceso central. El diccionario completo de las 51 tablas, extraído de \texttt{information\_\allowbreak{}schema} de MariaDB sobre la línea base, se presenta en el Anexo~\ref{anexo:diccionario}.
 
 \begingroup
 \setstretch{1}
@@ -750,7 +846,7 @@ La tabla~\ref{tabla:diccionario} describe las tres tablas que sostienen el proce
 \texttt{participante\_\allowbreak{}id} & BIGINT & No & Clave foránea a \texttt{participantes}. \\ \hline
 \texttt{grupo\_id} & BIGINT & No & Clave foránea a \texttt{grupos}; única junto con \texttt{participante\_\allowbreak{}id}. \\ \hline
 \texttt{estado} & VARCHAR(30) & No & \texttt{pendiente\_pago}, \texttt{confirmada} o \texttt{cancelada}. \\ \hline
-\texttt{precio\_\allowbreak{}acordado} & DECIMAL(12,2) & No & Precio aceptado al inscribirse; se conserva aunque cambie el de la edición. \\ \hline
+\texttt{precio\_\allowbreak{}acordado} & DECIMAL(12,2) & No & Precio aceptado al inscribirse. Registra la condición de ese momento. \\ \hline
 \texttt{reserva\_\allowbreak{}vence\_\allowbreak{}at} & TIMESTAMP & Sí & Fin del plazo de la reserva con pago pendiente. \\ \hline
 \texttt{fecha\_\allowbreak{}inscripcion} & TIMESTAMP & Sí & Momento de la confirmación. \\ \hline
 \texttt{fecha\_\allowbreak{}cancelacion} & TIMESTAMP & Sí & Momento de la cancelación. \\ \hline
@@ -776,15 +872,69 @@ La tabla~\ref{tabla:diccionario} describe las tres tablas que sostienen el proce
 \subsection{Normalización}
 \label{sec:normalizacion}
 
-El esquema se diseñó en tercera forma normal (3FN) \cite{elmasri2016fundamentals}.
+El esquema se normalizó tomando la tercera forma normal (3FN) como criterio \cite{elmasri2016fundamentals}. La revisión de las dependencias funcionales de las 42 tablas de dominio permitió eliminar tres dependencias transitivas. Las excepciones que se conservan se declaran al final de esta sección.
 
-\begin{itemize}
-    \item \textbf{Primera forma normal.} Cada columna guarda un valor atómico. Las listas, como los roles de un usuario, los instructores de un grupo o los requisitos de un curso, se representan con tablas intermedias en lugar de columnas con varios valores.
-    \item \textbf{Segunda forma normal.} Las tablas intermedias, como \texttt{grupo\_\allowbreak{}instructor} o \texttt{usuario\_rol}, tienen una clave primaria sustituta \texttt{id} y una restricción única sobre la combinación que identifica el vínculo (grupo, instructor y periodo vigente; usuario, rol e institución). Los atributos propios del vínculo, como la función del instructor o quién realizó la asignación, dependen de esa combinación completa y no de una sola de sus partes.
-    \item \textbf{Tercera forma normal.} Ningún atributo depende de otro que no sea clave. El título del curso se guarda en \texttt{cursos} y no en cada edición, grupo o inscripción; la institución se obtiene a través del curso. Separar curso, edición y grupo evita repetir la descripción del curso cada vez que se abre una nueva convocatoria.
-\end{itemize}
+\paragraph{Primera forma normal.} Las listas, como los roles de un usuario, los instructores de un grupo o los requisitos de un curso, se representan con tablas intermedias en lugar de columnas con varios valores. Las preguntas de los cuestionarios, sus opciones y las respuestas de cada intento también tienen tablas propias, con claves foráneas entre ellas. Se conservan columnas en formato JSON en \texttt{actividades}, \texttt{entregas} y \texttt{bitacora}, que no cumplen estrictamente esta forma y se declaran como excepciones.
 
-Hay dos excepciones deliberadas. El \texttt{precio\_\allowbreak{}acordado} de la inscripción copia el precio de la edición porque debe conservar la condición aceptada aunque la edición cambie después. La bitácora guarda el contexto de cada evento en formato JSON porque registra un hecho pasado que no debe actualizarse si cambian los datos originales.
+\paragraph{Segunda forma normal.} No se identificaron dependencias parciales. En \texttt{curso\_\allowbreak{}requisito}, por ejemplo, la obligatoriedad depende del par formado por curso y requisito: un mismo requisito puede ser obligatorio en un curso y opcional en otro. En \texttt{actividad\_\allowbreak{}opciones}, el texto y la indicación de respuesta correcta dependen de la pregunta y de la posición; en \texttt{entrega\_\allowbreak{}respuestas}, la opción elegida depende de la entrega y de la pregunta. En las tablas con clave sustituta, como \texttt{grupo\_\allowbreak{}instructor} o \texttt{usuario\_rol}, los atributos del vínculo dependen de la combinación completa que lo identifica y no de una de sus partes.
+
+\paragraph{Tercera forma normal.} Separar curso, edición y grupo evita repetir la descripción del curso en cada convocatoria. La tabla~\ref{tabla:dependencias_transitivas} resume las tres dependencias transitivas eliminadas. Las migraciones comprueban primero que los valores repetidos coincidan, incluidas las bajas lógicas y los registros históricos, y se detienen si encuentran una discrepancia. Su reversión reconstruye las columnas anteriores.
+
+\begin{table}[htbp]
+\centering
+\caption{Dependencias transitivas eliminadas.}
+\label{tabla:dependencias_transitivas}
+\small
+\begin{tabularx}{\textwidth}{|L{3.3cm}|L{5.2cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Tabla} & \textbf{Dependencia eliminada} & \textbf{Diseño resultante} \\ \hline
+\texttt{cursos} & \texttt{categoria\_id} $\rightarrow$ \texttt{institucion\_id} & Se retiró \texttt{institucion\_id}. La institución se obtiene de \texttt{categorias\_\allowbreak{}curso}. \\ \hline
+\texttt{actividades} & \texttt{modulo\_id} $\rightarrow$ \texttt{curso\_id}; \texttt{grupo\_id} $\rightarrow$ \texttt{curso\_id} & \texttt{curso\_id} solo se registra cuando la actividad no tiene módulo ni grupo. En los demás casos, el curso se obtiene del módulo o de la edición del grupo. \\ \hline
+\texttt{invitaciones\_\allowbreak{}cuenta} & \texttt{asignacion\_id} $\rightarrow$ \texttt{user\_id} & \texttt{user\_id} solo se registra en las invitaciones globales. En las institucionales, el destinatario se obtiene de \texttt{usuario\_rol}. \\ \hline
+\end{tabularx}
+\end{table}
+
+Los disparadores de la base de datos rechazan una actividad sin pertenencia, con un curso redundante o cuyo módulo y grupo correspondan a cursos distintos. También rechazan una invitación sin destinatario o con dos, y los cambios que alterarían la pertenencia de los registros ya vinculados.
+
+\paragraph{Requisitos y evidencias.} La obligatoriedad se define para cada curso en \texttt{curso\_\allowbreak{}requisito}. Cada fila de \texttt{evidencias\_\allowbreak{}requisito} es un envío con su archivo, el curso donde se entregó y el resultado de su revisión; un nuevo envío conserva los anteriores. El curso forma parte del contexto histórico del envío, porque un requisito puede pertenecer a varios cursos y no lo determina. Por su parte, \texttt{participante\_\allowbreak{}requisito} guarda un solo cumplimiento vigente por participante y requisito, que es el que se consulta al inscribir.
+
+\paragraph{Acreditaciones internas.} Cada fila de \texttt{requisitos\_\allowbreak{}internos} es una alternativa y solo guarda el requisito, el grupo de origen y, si se exige uno, el módulo. La edición, el curso y la institución de origen se obtienen del grupo, y la obligatoriedad permanece en \texttt{curso\_\allowbreak{}requisito}, por lo que no se repiten. La tabla \texttt{requisito\_\allowbreak{}interno\_\allowbreak{}versiones} solo contiene su clave compuesta. El cumplimiento no se almacena: se calcula al consultar la ficha y al inscribir. Que el módulo pertenezca al curso del grupo lo comprueba el servicio, no la base de datos.
+
+\paragraph{Versionado de actividades.} La tabla \texttt{actividades} mantiene la identidad, el tipo y la pertenencia de cada actividad, mientras que \texttt{actividad\_\allowbreak{}versiones} guarda el contenido y los criterios de cada revisión. Al publicar una revisión, los disparadores impiden modificarla o eliminarla, junto con sus preguntas y opciones. Cada intento nuevo queda asociado a la versión publicada al iniciarlo y conserva su plazo, aunque después se publique otra. Las entregas anteriores al versionado conservan sus respuestas y calificaciones sin que se les atribuya una versión. El versionado no abarca los módulos ni los materiales del curso, por lo que no permite reconstruir qué revisión de un material consultó un participante.
+
+\paragraph{Excepciones y datos históricos.} La tabla~\ref{tabla:excepciones_normalizacion} distingue tres casos: excepciones a la primera forma normal, copias controladas de un valor que existe en otra tabla y valores que registran un hecho en el momento en que ocurrió. Estos últimos pueden coincidir con un cálculo actual, pero no deben cambiar con él.
+
+\begingroup
+\setstretch{1}
+\small
+\begin{longtable}{|L{4.3cm}|L{2.6cm}|L{8.0cm}|}
+\caption{Excepciones a la normalización y datos históricos conservados.}\label{tabla:excepciones_normalizacion}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Dato} & \textbf{Caso} & \textbf{Justificación y límite} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Dato} & \textbf{Caso} & \textbf{Justificación y límite} \\ \hline
+\endhead
+\texttt{configuracion\_json} de \texttt{actividades} & Excepción a 1FN & Conserva la configuración y las preguntas de las actividades anteriores al versionado. Las actividades nuevas no la utilizan. \\ \hline
+\texttt{respuestas\_json} de \texttt{entregas} & Excepción a 1FN & Guarda el inicio, el ciclo y el plazo de cada intento, y las respuestas de texto o enlace. También conserva las opciones elegidas en los cuestionarios sin versión asociada. En los intentos con versión, las opciones están en \texttt{entrega\_\allowbreak{}respuestas}. \\ \hline
+\texttt{obligatoria} de \texttt{actividad\_\allowbreak{}versiones} & Copia controlada & Se repite en cada versión como parte de los criterios aplicados, aunque la aplicación exige que no cambie entre las versiones publicadas de una actividad. En sentido estricto, es una excepción a 3FN. La base de datos no comprueba esa igualdad. \\ \hline
+\texttt{titulo}, puntaje, ponderación, intentos y plazo de \texttt{actividades} & Dato histórico & Valores de las actividades sin versiones. En una actividad versionada rigen los de su versión publicada. \\ \hline
+\texttt{detalles\_json} de \texttt{bitacora} & Excepción a 1FN & Conserva el contexto de cada evento, cuya estructura varía según la operación y no debe cambiar con los datos originales. \\ \hline
+Ruta, estado y revisor en \texttt{participante\_\allowbreak{}requisito} & Copia controlada & Repite los datos del envío vigente para consultarlos al inscribir. El servicio actualiza ambas tablas en la misma transacción. No hay una clave foránea entre la ruta y el envío, por lo que una escritura directa podría desincronizarlas. \\ \hline
+\texttt{vigente\_unico} de \texttt{grupo\_\allowbreak{}instructor} & Copia controlada & Columna generada por la base de datos para garantizar una sola asignación vigente. No se escribe desde la aplicación. \\ \hline
+\texttt{institucion\_id} de \texttt{inactivos} & Copia controlada & En la baja de un rol puede obtenerse de la asignación. En la suspensión de un acceso no, por lo que se guarda como ámbito de la medida. \\ \hline
+\texttt{precio\_acordado}, vencimientos y prórroga de \texttt{inscripciones} & Dato histórico & Registran las condiciones aceptadas o concedidas a cada participante. La base de datos no impide que la edición cambie después. \\ \hline
+\texttt{moneda} de \texttt{pagos} & Dato histórico & Forma parte del importe registrado en el momento del pago. \\ \hline
+\texttt{oferta\_vence\_at} de \texttt{lista\_espera} & Dato histórico & Plazo comunicado al ofrecer el lugar. No cambia si después se modifica la duración configurada. \\ \hline
+\texttt{expira\_en} y \texttt{correo\_hash} de \texttt{invitaciones\_\allowbreak{}cuenta} & Dato histórico & Vencimiento y correo con los que se emitió la invitación. Permiten rechazarla si el correo de la cuenta cambió. \\ \hline
+Calificación de \texttt{evaluaciones}; calificación final y asistencia de \texttt{constancias} & Dato histórico & Resultado otorgado o certificado en su fecha. Recalcularlo no debe modificar una constancia emitida. \\ \hline
+\end{longtable}
+\endgroup
+
+En consecuencia, no se afirma que todo el esquema cumpla de forma estricta las tres primeras formas normales. Fuera de las excepciones declaradas, la revisión no identificó otras dependencias parciales ni transitivas en las tablas de dominio.
 
 \subsection{Vigencia del acceso}
 \label{sec:evolucion_esquema}
@@ -888,7 +1038,8 @@ Los servicios concentran las reglas de la tabla~\ref{tabla:reglas_negocio}. Los 
     \item \textbf{\texttt{Inscripcion\allowbreak{}Service}.} Carga la edición y el grupo con bloqueo de actualización, comprueba apertura, requisitos, duplicados y cupo, y registra la inscripción o la reserva. También confirma reservas pagadas y cancela inscripciones elegibles.
     \item \textbf{\texttt{PagoService} y \texttt{Pago\allowbreak{}Simulado\allowbreak{}Service}.} Registran referencias de pago, exigen el permiso de verificación y, al aprobar un pago, solicitan la confirmación de la inscripción.
     \item \textbf{\texttt{Lista\allowbreak{}Espera\allowbreak{}Service}.} Registra solicitudes, ofrece los lugares liberados por orden y procesa las respuestas; el planificador vence las ofertas no contestadas.
-    \item \textbf{\texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service}.} Recibe las evidencias de los requisitos y registra su revisión.
+    \item \textbf{\texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service}.} Configura los requisitos de cada curso, recibe las evidencias y registra su revisión.
+    \item \textbf{\texttt{Acreditaciones\allowbreak{}Internas}.} Autoriza grupos de origen y versiones como alternativas de un requisito y comprueba si el participante cumple alguna.
     \item \textbf{\texttt{Actividades\allowbreak{}Academicas} y \texttt{Evaluacion\allowbreak{}Service}.} Gestionan actividades, entregas, intentos y calificaciones.
     \item \textbf{\texttt{Sesion\allowbreak{}Virtual\allowbreak{}Service} y \texttt{Asistencia\allowbreak{}Virtual\allowbreak{}Service}.} Programan sesiones con enlace externo y registran la asistencia.
     \item \textbf{\texttt{Constancia\allowbreak{}Service}.} Comprueba la elegibilidad y genera la constancia en PDF, que se guarda en almacenamiento privado.
@@ -906,6 +1057,26 @@ $this->exigirRequisitos($grupo, $participante, $institucionId);
 
 El cálculo del cupo excluye las cancelaciones y las reservas vencidas, y cuenta las ofertas vigentes de la lista de espera. Los precios se almacenan como \texttt{DECIMAL(12,2)} y el servicio \texttt{Importes} los convierte en memoria a centavos enteros antes de compararlos, para evitar errores de redondeo de coma flotante.
 
+\paragraph{Desactivación de la oferta.} Un Administrador o Coordinador con el permiso \texttt{cursos.gestionar} puede desactivar los grupos, ediciones, cursos y categorías de su institución. La operación exige un motivo y una confirmación, y sigue ese orden: un registro no puede desactivarse mientras tenga dependientes activos, incluidos los borradores. En un grupo, el servidor comprueba además que no existan reservas de pago vigentes, solicitudes activas en la lista de espera, sesiones programadas ni inscripciones confirmadas en una edición acompañada que no ha terminado.
+
+Un registro inactivo no admite altas dependientes, edición, publicación, requisitos nuevos ni inscripciones. Las inscripciones existentes, los pagos, las evidencias y las constancias se conservan, y el acceso al aula sigue dependiendo de la vigencia de cada inscripción. La bitácora registra el estado anterior, el nuevo y el motivo. La interfaz no permite reactivar un registro. Tampoco avisa a los participantes cuando su solicitud en espera vence por el fin del plazo de inscripción.
+
+\paragraph{Acreditaciones internas.} Un requisito obligatorio puede cumplirse de dos formas. La evidencia externa siempre la revisa una persona autorizada. La acreditación interna la comprueba el servidor a partir del historial del propio participante, sin que tenga que entregar documentos.
+
+Un Administrador o Coordinador con el permiso \texttt{cursos.gestionar} elige un grupo de origen de su institución y, si corresponde, uno de sus módulos. Al guardar quedan fijadas las versiones publicadas de la evaluación final y de las actividades obligatorias que se exigen. Un requisito puede aceptar varios grupos de origen como alternativas, y basta con cumplir una. El servidor rechaza los orígenes de otra institución, los que carecen de criterios comprobables y los que harían que un curso dependiera de sí mismo.
+
+Al inscribir o reservar, y de nuevo al confirmar una reserva pagada, \texttt{Acreditaciones\allowbreak{}Internas} busca la inscripción confirmada del titular en el grupo de origen. En esa única inscripción deben cumplirse todos los criterios de la alternativa: la calificación mínima de la edición de origen en la evaluación final y en las actividades obligatorias, con alguna de las versiones autorizadas, y la asistencia si se exige el curso completo de una edición acompañada que la requiere. No se combinan entregas de inscripciones distintas. No hace falta que se haya emitido la constancia, y un acceso vencido conserva lo acreditado. El cálculo se comparte con las constancias en \texttt{Criterios\allowbreak{}Acreditacion}. La bitácora registra el requisito, la alternativa, la inscripción de origen y las versiones utilizadas (figura~\ref{fig:actividad_requisito}).
+
+Esta función tiene los siguientes límites:
+
+\begin{itemize}
+    \item El sistema no compara los contenidos de los cursos. Al ampliar un requisito, la persona responsable debe escribir el motivo de la equivalencia, que se guarda en la bitácora.
+    \item Publicar una versión nueva de una actividad no la autoriza como acreditación; debe añadirse de forma expresa.
+    \item Los requisitos nuevos solo pueden añadirse a cursos sin inscripciones. Después de la primera, un requisito interno exclusivo del curso puede recibir más alternativas o versiones, pero la interfaz no permite retirarlas.
+    \item Las entregas anteriores al versionado no acreditan un requisito interno, porque no tienen una versión comprobable.
+    \item La migración no puede revertirse mientras existan requisitos internos guardados.
+\end{itemize}
+
 \paragraph{Reglas de inscripción verificadas en el código.} Las siguientes reglas se documentan a partir de \texttt{Inscripcion\allowbreak{}Service}, la migración de inscripciones y sus pruebas:
 \begin{itemize}
     \item \textbf{Reinscripción tras cancelar.} La restricción única \texttt{insc\_part\_grupo\_uq} sobre (participante, grupo) y la comprobación previa del servicio impiden una segunda inscripción en el mismo grupo, aunque la anterior esté cancelada; el mensaje indica que ya existe historial en ese grupo. La persona puede inscribirse en otro grupo con lugares disponibles.
@@ -917,7 +1088,25 @@ El cálculo del cupo excluye las cancelaciones y las reservas vencidas, y cuenta
 \subsection{Evaluación y seguimiento académico}
 \label{sec:backend_evaluaciones}
 
-Las actividades tienen tres tipos: práctica formativa, sin límite real de intentos; actividad evaluable, con tres intentos por omisión; y evaluación final del módulo, con intentos y tiempo configurables. Un módulo solo puede tener una evaluación final publicada. Para enviar una evaluación final, el participante debe iniciar un intento, y el servidor registra su número y el tiempo disponible. El instructor asignado califica las entregas con puntaje y retroalimentación mediante \texttt{Evaluacion\allowbreak{}Service}.
+Las actividades tienen tres tipos: práctica formativa, sin límite real de intentos; actividad evaluable, con tres intentos por omisión; y evaluación final del módulo, con intentos y tiempo configurables. Un módulo solo puede tener una evaluación final publicada por grupo. Para entregar cualquier actividad, el participante debe iniciar un intento, y el servidor registra su número, la hora de inicio y, si corresponde, la hora límite. Los cuestionarios se califican automáticamente al enviarlos; las demás entregas las califica el instructor asignado, con puntaje y retroalimentación, mediante \texttt{Evaluacion\allowbreak{}Service}.
+
+\paragraph{Versiones de una actividad.} Una actividad se prepara como borrador y puede editarse hasta que se publica. Después, quien la gestiona puede preparar una versión nueva a partir del contenido vigente y cambiar el título, las instrucciones, los criterios, el formato, las preguntas, los intentos, el tiempo y el plazo. El módulo, el tipo y la obligatoriedad se conservan, y el formulario no permite cambiar el puntaje máximo ni la ponderación. Si otra persona publicó una versión mientras se editaba el formulario, el servidor rechaza el envío y pide recargarlo. Cada publicación registra en la bitácora la versión nueva y la anterior, y avisa a los participantes del grupo.
+
+\paragraph{Versión y plazo de cada intento.} Al confirmar \emph{Iniciar intento}, el servidor asocia el intento con la versión publicada en ese momento. Si el participante ya tenía un intento abierto, continúa con él. Aunque después se publique otra versión, el intento conserva sus preguntas, sus criterios y su hora límite, y se califica con ellos. En una evaluación final, la hora límite es la primera que se cumpla entre el tiempo disponible y el plazo de la actividad. El número de intentos de un ciclo corresponde a la versión con la que comenzó.
+
+\paragraph{Protección de lo acreditado.} Antes de publicar por primera vez una actividad obligatoria, el servicio comprueba si algún participante del grupo perdería la acreditación del módulo. En ese caso rechaza la publicación y conserva el borrador. La cancelación de una inscripción también se rechaza si existe un intento, aunque no se haya enviado.
+
+\paragraph{Alcance y límites del versionado.} El versionado comprende la actividad, sus preguntas y sus criterios. Tiene los siguientes límites:
+
+\begin{itemize}
+    \item No abarca los módulos, los materiales ni las condiciones de la edición, como la calificación mínima. Por ello no permite reconstruir qué material consultó un participante.
+    \item La inscripción no fija una versión. Dos participantes del mismo grupo pueden presentar versiones distintas si inician su intento antes y después de una publicación.
+    \item Las versiones pertenecen a la actividad de un grupo; publicar una no actualiza las actividades de otros grupos.
+    \item Las entregas anteriores al versionado conservan sus respuestas y calificaciones, pero no se les atribuye una versión.
+    \item Una versión nueva de una actividad publicada se publica al enviar el formulario: no se guarda como borrador intermedio. La interfaz tampoco ofrece un historial para comparar o restaurar versiones; la versión de cada intento se consulta en la revisión de entregas.
+    \item La base de datos impide modificar las versiones publicadas, sus preguntas y sus opciones, pero no las calificaciones ni las respuestas ya enviadas.
+    \item Si ya existen versiones, la migración no puede revertirse directamente; volver al esquema anterior exige restaurar un respaldo.
+\end{itemize}
 
 \paragraph{Reforzamiento y nuevos ciclos.} La clase \texttt{Politica\allowbreak{}Evaluacion} calcula el estado de cada módulo a partir de los intentos del ciclo vigente (figura~\ref{fig:estados_modulo}). Mientras quedan intentos, el módulo está \emph{en curso}; si un intento alcanza la calificación mínima, queda \emph{aprobado}; y si se agotan los intentos sin aprobar, pasa a \emph{reforzamiento pendiente}. En ese estado el participante no puede abrir otro intento final hasta completar, con fecha posterior al cierre del ciclo, todas las actividades obligatorias de reforzamiento del módulo. El método \texttt{puede\allowbreak{}Abrir\allowbreak{}Nuevo\allowbreak{}Ciclo} comprueba esa condición con la hora del servidor y, al cumplirse, se abre un ciclo nuevo con el mismo número de intentos. Los intentos y calificaciones de ciclos anteriores se conservan y los módulos ya acreditados no se ven afectados.
 
@@ -1001,9 +1190,11 @@ Administrador & Gestionar usuarios, invitaciones y validación docente; gestiona
 
 Todos los formularios incluyen el token CSRF y el servidor valida cada entrada; la inscripción gratuita rechaza los campos que no espera. Las consultas usan el constructor de consultas y Eloquent, que parametrizan los valores, y las vistas escapan la salida por omisión.
 
-Existen páginas propias para los errores 403, 404, 405, 419, 422, 429 y 500. Cuando la solicitud espera JSON, el error se devuelve en ese formato. En producción, Nginx añade las cabeceras \texttt{Strict-Transport-Security}, \texttt{X-Frame-Options} y una política de seguridad de contenido.
+Existen páginas propias para los errores 403, 404, 405, 419, 422, 429 y 500. Cuando la solicitud espera JSON, el error se devuelve en ese formato. En producción, Nginx añade las cabeceras \texttt{Strict-Transport-Security}, \texttt{X-Frame-Options} y una política de seguridad de contenido que se limita a \texttt{base-uri}, \texttt{object-src} y \texttt{frame-ancestors} y no restringe la carga de scripts (E.6, comprobación 11).
 
-Las dependencias se revisan con \texttt{composer audit} y \texttt{npm audit}, que contrastan las versiones instaladas con las bases públicas de avisos de seguridad. En la revisión del 18 de diciembre de 2026 se detectaron avisos en Laravel y en componentes de Symfony; se actualizaron esos paquetes (PR \#62). Sobre la línea base, \texttt{composer audit} terminó sin avisos con y sin las dependencias de desarrollo, y \texttt{npm audit} no encontró vulnerabilidades (Anexo~\ref{anexo:infraestructura}, E.1).
+Las dependencias se revisan con \texttt{composer audit} y \texttt{npm audit}, que contrastan las versiones instaladas con las bases públicas de avisos de seguridad. En la revisión del 18 de diciembre de 2026 se detectaron avisos en Laravel y en componentes de Symfony; se actualizaron esos paquetes (PR \#62). Después de esa actualización, ambas auditorías terminaron sin avisos.
+
+Las bases de avisos cambian aunque las versiones no lo hagan. El 27 de diciembre, con los mismos archivos de versiones, \texttt{composer audit} informó tres avisos publicados entre el 22 y el 26 de diciembre, dos de gravedad media y uno de gravedad baja, en \texttt{league/commonmark} y \texttt{nesbot/carbon}. Los tres describen un consumo excesivo de memoria o procesador. \texttt{npm audit} informó uno de gravedad moderada en \texttt{axios}, declarado como dependencia de desarrollo (Anexo~\ref{anexo:infraestructura}, E.1). Ese mismo día se instaló la versión corregida mínima de cada paquete: CommonMark 2.11.1, Carbon 3.17.0 y axios 1.22.0 (PR \#79). En la línea base ambas auditorías vuelven a terminar sin avisos. La revisión del código no encontró una vía para explotar los avisos en el uso actual de la aplicación, aunque no equivale a una prueba de penetración. La revisión publicada, \texttt{d73659d}, usa las versiones anteriores.
 \subsection{Amenazas, controles y límites}
 \label{sec:matriz_amenazas}
 
@@ -1031,11 +1222,11 @@ XSS & Blade escapa la salida con \texttt{\{\{ \}\}}; la única salida sin escape
 CSRF & Token en todos los formularios; respuesta 419 sin token. Cookies con \texttt{SameSite=Lax}. & Prueba \texttt{test\_\allowbreak{}csrf\_\allowbreak{}rechaza\_\allowbreak{}confirmacion\_\allowbreak{}sin\_\allowbreak{}token\_\allowbreak{}y\_\allowbreak{}admite\_\allowbreak{}token\_\allowbreak{}valido}; cookies observadas en E.2. & --- \\ \hline
 Fuerza bruta & Inicio de sesión: 5 intentos por minuto por identidad e IP y 30 por IP; registro: 5 por minuto; verificación: 3 por minuto; recuperación: 10 fallos por correo cada 15 minutos. & \texttt{AppServiceProvider}, \texttt{CuotasRecuperacion} y pruebas de límites. & No hay autenticación de múltiples factores. \\ \hline
 Acceso a registros ajenos (IDOR) & Cada servicio comprueba institución y titularidad. Un recurso ajeno responde 404, para no confirmar su existencia; la falta de permiso sobre un recurso propio del ámbito responde 403. & Pruebas de aislamiento por propietario e institución. & --- \\ \hline
-Robo de sesión & Sesión en base de datos; cookie \texttt{Secure}, \texttt{HttpOnly} y \texttt{SameSite=Lax}; regeneración al iniciar sesión y revocación por versión de acceso. & E.2 (cabeceras \texttt{Set-Cookie}). & La sesión no se cifra en reposo (\texttt{SESSION\_ENCRYPT=false}). \\ \hline
+Robo de sesión & Sesión en base de datos; cookie \texttt{Secure}, \texttt{HttpOnly} y \texttt{SameSite=Lax}; regeneración al iniciar sesión y revocación por versión de acceso. & E.2 (cabeceras \texttt{Set-Cookie}); E.6, comprobación 8. & Desde las 18:36 (hora del centro de México) del 19 de diciembre de 2026, la sesión se cifra en reposo (\texttt{SESSION\_ENCRYPT=true}, \texttt{session.encrypt=true}); en la comprobación de las 06:56:12 UTC de ese día aún no se cifraba (E.4). \\ \hline
 Exposición de secretos & Archivo de entorno fuera del repositorio; \texttt{server\_tokens off}; sin versión en la cabecera \texttt{Server}. & E.2; \texttt{.gitignore}. & En producción \texttt{app.debug=false} (E.4). \\ \hline
 Archivos maliciosos y \textit{path traversal} & Evidencias solo PDF, JPG o PNG de hasta 5 MB, validadas por contenido; nombre UUID generado en el servidor; disco privado; la descarga valida la ruta con una expresión regular anclada. & \texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service} y sus pruebas. & No hay análisis antivirus. \\ \hline
 Inyección de fórmulas en CSV & Las celdas que empiezan por \texttt{=}, \texttt{+}, \texttt{-}, \texttt{@}, tabulador o retorno se prefijan con un apóstrofo. & \texttt{Exportacion\allowbreak{}Reportes\allowbreak{}Controller} y su prueba. & --- \\ \hline
-Dependencias vulnerables & \texttt{composer audit} y \texttt{npm audit}. & Sin avisos en la línea base (E.1). & La auditoría refleja la base de avisos a la fecha de ejecución. \\ \hline
+Dependencias vulnerables & \texttt{composer audit} y \texttt{npm audit}. & Sin avisos el 18 de diciembre; cuatro el 27 de diciembre, con las mismas versiones; ninguno el 28, después de actualizar (E.1). & La auditoría refleja la base de avisos a la fecha de ejecución. La actualización no se había desplegado en producción. \\ \hline
 Suplantación de IP & Nginx es el borde y transmite la IP de la conexión; Laravel no confía en cabeceras \texttt{X-Forwarded-For}. & \texttt{nginx/production.conf}. & Si se añade un proxy o CDN, habrá que configurar los proxies de confianza. \\ \hline
 Denegación de servicio & Límites \texttt{limit\_req} y \texttt{limit\_conn} por clase de ruta; cuerpo máximo de 22 MB. & \texttt{nginx/production.conf}. & Los límites están en modo de observación: registran, no rechazan. No hay mitigación de DDoS ni escalado horizontal. \\ \hline
 \end{longtable}
@@ -1045,7 +1236,7 @@ Denegación de servicio & Límites \texttt{limit\_req} y \texttt{limit\_conn} po
 \section{Línea base de la entrega}
 \label{sec:linea_base}
 
-Todas las cifras técnicas de esta memoria (pruebas, migraciones, tablas, relaciones y resultados de auditoría) se refieren a la revisión del sistema identificada en la tabla~\ref{tabla:linea_base}, salvo que se indique expresamente otra revisión. Las evidencias se distinguen por su origen: las pruebas automatizadas y los ensayos de base de datos se ejecutaron en un entorno aislado sobre una copia de esa revisión; las comprobaciones de la instalación pública se limitaron a consultas de solo lectura desde el exterior. El Anexo~\ref{anexo:infraestructura} reúne ambas evidencias.
+Todas las cifras técnicas de esta memoria (pruebas, migraciones, tablas, relaciones y resultados de auditoría) se refieren a la revisión del sistema identificada en la tabla~\ref{tabla:linea_base}, salvo que se indique expresamente otra revisión. Las evidencias se distinguen por su origen: las pruebas automatizadas y los ensayos de base de datos se ejecutaron en un entorno aislado sobre una copia de esa revisión; las comprobaciones de la instalación pública comprenden consultas de solo lectura desde el exterior, comprobaciones internas fechadas del servidor y recorridos con una cuenta de prueba. El Anexo~\ref{anexo:infraestructura} reúne esas evidencias.
 
 \begin{table}[htbp]
 \centering
@@ -1057,14 +1248,15 @@ Todas las cifras técnicas de esta memoria (pruebas, migraciones, tablas, relaci
 \rowcolor[gray]{0.9}
 \textbf{Elemento} & \textbf{Valor} \\ \hline
 Repositorio & \url{https://github.com/AzaMoras/tesis-sistema-gestor-cursos} \\ \hline
-Revisión & \texttt{d73659d75573d9b00cfec8d47cefe23fc9a6d430}, integración del PR \#63, 18 de diciembre de 2026 \\ \hline
+Revisión & \texttt{3120304e0ef698fb06bbdd1532137c865f984ef7}, integración del PR \#80, 28 de diciembre de 2026 (provisional) \\ \hline
+Versión publicada & \texttt{d73659d}, integración del PR \#63, según la última comprobación del servidor, del 26 de diciembre de 2026 (E.8) \\ \hline
 Versión candidata anterior & Etiqueta \texttt{v1.0.0-rc.2} (\texttt{a3a7288}) \\ \hline
 Laravel & 13.48.0 \\ \hline
-PHP & 8.4.25 en el entorno aislado de pruebas; 8.4.29 en producción, según el equipo (no verificado, E.5) \\ \hline
+PHP & 8.4.29 en la imagen de pruebas y en producción (\texttt{php -v} en el contenedor de la aplicación, 19 de diciembre de 2026, 23:34:54 UTC; E.6) \\ \hline
 MariaDB & 11.8.9 \\ \hline
 PHPUnit & 12.5.39, con SQLite en memoria \\ \hline
-Esquema & 46 migraciones, 45 tablas y 63 claves foráneas \\ \hline
-Pruebas & 619 pruebas y 5\,873 aserciones \\ \hline
+Esquema & 51 migraciones, 51 tablas, 73 claves foráneas y 23 disparadores \\ \hline
+Pruebas & 648 pruebas y 6\,501 aserciones \\ \hline
 \end{tabular}
 \end{table}
 
@@ -1074,7 +1266,7 @@ Pruebas & 619 pruebas y 5\,873 aserciones \\ \hline
 \subsection{Estrategia de pruebas}
 \label{sec:estrategia_pruebas}
 
-La suite usa PHPUnit 12 y ejecuta las migraciones sobre SQLite en memoria. El archivo \texttt{phpunit.xml} y una prueba de entorno impiden que se use por accidente una base de desarrollo. Las pruebas unitarias aíslan cálculos y políticas; las de integración comprueban servicios y persistencia; y las funcionales recorren solicitudes HTTP y verifican respuestas, permisos y efectos en la base. En la línea base, el directorio \texttt{tests} contiene 63 clases de prueba.
+La suite usa PHPUnit 12 y ejecuta las migraciones sobre SQLite en memoria. El archivo \texttt{phpunit.xml} y una prueba de entorno impiden que se use por accidente una base de desarrollo. Las pruebas unitarias aíslan cálculos y políticas; las de integración comprueban servicios y persistencia; y las funcionales recorren solicitudes HTTP y verifican respuestas, permisos y efectos en la base. En la línea base, el directorio \texttt{tests} contiene 68 clases de prueba.
 
 \subsection{Cobertura funcional}
 \label{sec:cobertura_pruebas}
@@ -1106,12 +1298,14 @@ Gestión de usuarios & Gestion\allowbreak{}Usuarios\allowbreak{}Http\allowbreak{
 Gestión global & AdministracionGlobalTest, PanelGlobalTest, SuperadministradorTest & Reautenticación, privilegios propios, último Superadministrador y revocación. \\ \hline
 Autorización & AutorizacionInstitucionalTest, AuditoriaServiceTest & Rol, permiso, institución y registro en bitácora. \\ \hline
 Oferta y contenidos & GestionOfertaTest, Gestion\allowbreak{}Oferta\allowbreak{}Edicion\allowbreak{}Test, Gestion\allowbreak{}Fechas\allowbreak{}Edicion\allowbreak{}Test, ContenidoCursoTest, UrlMaterialTest & Cursos, ediciones, grupos, módulos y materiales. \\ \hline
-Inscripción y cupo & InscripcionServiceTest, InscripcionGratuitaTest, Inscripcion\allowbreak{}Gratuita\allowbreak{}Service\allowbreak{}Test, Requisitos\allowbreak{}Inscripcion\allowbreak{}Http\allowbreak{}Test & Requisitos, cupo, duplicados y evidencias. \\ \hline
+Inscripción y cupo & InscripcionServiceTest, InscripcionGratuitaTest, Inscripcion\allowbreak{}Gratuita\allowbreak{}Service\allowbreak{}Test, Requisitos\allowbreak{}Inscripcion\allowbreak{}Http\allowbreak{}Test, Acreditacion\allowbreak{}Interna\allowbreak{}Inscripcion\allowbreak{}Test & Requisitos, cupo, duplicados, evidencias y acreditaciones internas. \\ \hline
 Pagos y espera & PagoServiceTest, Pagos\allowbreak{}Simulados\allowbreak{}Http\allowbreak{}Test, ImportesTest, Lista\allowbreak{}Espera\allowbreak{}Http\allowbreak{}Test & Reservas, verificación, precisión de importes y ofertas de lugar. \\ \hline
 Cancelación & CancelacionInscripcionTest, Cancelacion\allowbreak{}Inscripcion\allowbreak{}Http\allowbreak{}Test & Condiciones, historial y liberación de cupo. \\ \hline
 Académico & AulaVirtualTest, RecorridoAcademicoTest, EvaluacionServiceTest, PoliticasAcademicasTest, AsistenciaVirtualTest, Gestion\allowbreak{}Sesiones\allowbreak{}Virtuales\allowbreak{}Test, AgendaInstructorTest, ConstanciaServiceTest & Aula, actividades, intentos, calificación, asistencia y constancias. \\ \hline
 Vigencia & Vigencia\allowbreak{}Acceso\allowbreak{}Service\allowbreak{}Test, VigenciaMigrationTest & Activación, vencimiento y prórroga. \\ \hline
 Reportes & ReportesInstitucionalesTest, ExportacionReportesTest & Reportes, exportación CSV y JSON de ocupación. \\ \hline
+Normalización & NormalizacionCursosTest, Normalizacion\allowbreak{}Actividades\allowbreak{}Test, Normalizacion\allowbreak{}Invitaciones\allowbreak{}Test & Migración, reversión y conservación de los datos. \\ \hline
+Interfaz & EstilosBaseTest & Hojas de estilo y estructura de los formularios y reportes. \\ \hline
 Errores & PaginasErrorTest, Respuestas\allowbreak{}Json\allowbreak{}De\allowbreak{}Error\allowbreak{}Test & Páginas de error y respuestas JSON. \\ \hline
 Infraestructura & DockerInitializationTest, Docker\allowbreak{}Maria\allowbreak{}Db\allowbreak{}Check\allowbreak{}Test & Arranque de contenedores y comprobaciones de MariaDB. \\ \hline
 \end{longtable}
@@ -1120,7 +1314,7 @@ Infraestructura & DockerInitializationTest, Docker\allowbreak{}Maria\allowbreak{
 \subsection{Resultados de las pruebas}
 \label{sec:resultados_limites_pruebas}
 
-La suite completa se ejecutó sobre la línea base \texttt{d73659d} en un entorno aislado, con PHP 8.4.25 y SQLite en memoria. El resultado fue \texttt{OK (619 tests, 5873 assertions)} (Anexo~\ref{anexo:infraestructura}, E.1). Esta ejecución no se realizó en el servidor de producción. La suite creció con cada incremento, como muestra la tabla~\ref{tabla:evolucion_pruebas}. Los conteos anteriores provienen de los registros del equipo en el repositorio.
+La suite completa se ejecutó en un entorno aislado, con PHP 8.4.29 y SQLite en memoria, sobre la versión candidata de la línea base \texttt{3120304}. Los 532 archivos de ambas coinciden, salvo un documento que no interviene en las pruebas. El resultado fue \texttt{OK (648 tests, 6501 assertions)} (Anexo~\ref{anexo:infraestructura}, E.1). Esta ejecución no se realizó en el servidor de producción. La suite creció con cada incremento, como muestra la tabla~\ref{tabla:evolucion_pruebas}. Los conteos anteriores provienen de los registros del equipo en el repositorio.
 
 \begin{table}[htbp]
 \centering
@@ -1138,11 +1332,14 @@ La suite completa se ejecutó sobre la línea base \texttt{d73659d} en un entorn
 14 de diciembre & 553 & 4\,901 \\ \hline
 17 de diciembre & 567 & 5\,171 \\ \hline
 18 de diciembre (PR \#62, \texttt{f0c6794}) & 614 & 5\,844 \\ \hline
-18 de diciembre (línea base \texttt{d73659d}) & 619 & 5\,873 \\ \hline
+18 de diciembre (versión publicada \texttt{d73659d}) & 619 & 5\,873 \\ \hline
+27 de diciembre (\texttt{7ca44b3}) & 635 & 6\,283 \\ \hline
+27 de diciembre (PR \#79) & 639 & 6\,365 \\ \hline
+28 de diciembre (línea base \texttt{3120304}) & 648 & 6\,501 \\ \hline
 \end{tabular}
 \end{table}
 
-\paragraph{Concurrencia en MariaDB.} SQLite no reproduce el bloqueo de filas, por lo que el script \texttt{probar-concurrencia-cancelacion.php} del repositorio ejecutó, sobre la línea base, dos escenarios en un contenedor efímero de MariaDB 11.8.9, con conexiones independientes y aislamiento \texttt{REPEATABLE READ}. En el primero, se rechazó una cancelación duplicada y solo una de dos solicitudes simultáneas obtuvo el último lugar liberado. En el segundo, una entrega registrada al mismo tiempo impidió la cancelación y se conservaron el historial y la ocupación. Ambos escenarios terminaron con \texttt{OK} (Anexo~\ref{anexo:infraestructura}, E.1). Comprueban la lógica de bloqueo, no la capacidad del sistema bajo carga.
+\paragraph{Concurrencia en MariaDB.} SQLite no reproduce el bloqueo de filas, por lo que el script \texttt{probar-concurrencia-cancelacion.php} del repositorio ejecutó, sobre la línea base, dos escenarios en un contenedor efímero de MariaDB 11.8.9, con conexiones independientes y aislamiento \texttt{REPEATABLE READ}. En el primero, se rechazó una cancelación duplicada y solo una de dos solicitudes simultáneas obtuvo el último lugar liberado. En el segundo, una entrega registrada al mismo tiempo impidió la cancelación y se conservaron el historial y la ocupación. Ambos escenarios terminaron con \texttt{OK} (Anexo~\ref{anexo:infraestructura}, E.1). Otro ensayo enfrentó una inscripción con la desactivación de su grupo, en los dos órdenes posibles: la operación que se confirmó primero impidió la otra; se ejecutó sobre la revisión \texttt{7ca44b3}. Un tercer ensayo confirmó una inscripción mientras se evaluaba la entrega que acreditaba su requisito interno, y produjo una sola inscripción. Estos ensayos comprueban la lógica de bloqueo, no la capacidad del sistema bajo carga.
 
 \paragraph{Interfaz.} Se revisaron en Chrome las pantallas de Mis cursos, confirmación de cancelación y detalle del grupo a 390 y 1\,440 píxeles de ancho, en ambos temas, sin desbordamiento horizontal.
 
@@ -1203,7 +1400,7 @@ La versión publicada opera en \url{https://aulaverde.tech}, en un servidor priv
 \paragraph{Configuración de red.} La configuración aplica lo estudiado en Infraestructura de Redes Digitales (sección~\ref{sec:redes_fundamentos}). Las afirmaciones siguientes remiten al Anexo~\ref{anexo:infraestructura}:
 \begin{itemize}
     \item \textbf{DNS.} El dominio publica registros A e IPv6 (AAAA), un registro MX y la verificación del dominio en Brevo (E.3).
-    \item \textbf{Correo del dominio.} Se publican dos registros DKIM delegados a Brevo y una política DMARC en modo de supervisión (\texttt{p=none}). No se encontró un registro SPF, por lo que la autenticación del remitente se apoya en DKIM; publicar SPF y endurecer DMARC queda como mejora (E.3).
+    \item \textbf{Correo del dominio.} Se publican dos registros DKIM delegados a Brevo (E.3). La observación original del 19 de diciembre de 2026 registró DMARC en modo de supervisión (\texttt{p=none}) y ningún registro SPF. Esa misma tarde se publicó el registro SPF \texttt{v=spf1 include:spf.brevo.com \textasciitilde{}all} (18:28, hora del centro de México) y la política DMARC pasó a \texttt{p=quarantine} (18:30), ambos confirmados en el servidor de nombres autoritativo (E.3 y E.6). Un mensaje de verificación recibido después registró \texttt{spf}, \texttt{dkim} y \texttt{dmarc} en \texttt{pass} (E.7).
     \item \textbf{TLS.} Nginx termina TLS con un certificado de Let's Encrypt válido para el dominio y su subdominio \texttt{www}; la configuración admite TLS 1.2 y 1.3, y la negociación observada usó TLS 1.3 (E.2).
     \item \textbf{HTTP.} Las solicitudes HTTP y las del subdominio \texttt{www} reciben una redirección 308 al dominio canónico con HTTPS (E.2). Nginx entrega a PHP-FPM las solicitudes dinámicas \cite{nginxFastcgiDef,phpFpmDef}.
     \item \textbf{Puertos y redes de contenedores.} \texttt{compose.prod.yaml} publica solo los puertos 80 y 443 del contenedor de Nginx. Nginx se conecta solo a la red \texttt{web}; la aplicación y el trabajador de correo, a \texttt{web} y \texttt{database}; y el planificador y MariaDB, solo a \texttt{database}, declarada como interna, de modo que la base no tiene ruta hacia el exterior ni es alcanzable desde Nginx. La comprobación interna del 19 de diciembre confirmó en el servidor esa pertenencia a las redes y que \texttt{database} es interna (E.4).
@@ -1228,19 +1425,19 @@ networks:
     internal: true
 \end{lstlisting} El trabajador de correo envía los mensajes en segundo plano mediante el relay SMTP de Brevo, de modo que la respuesta web no espera al envío \cite{brevoSmtpDef}. El planificador ejecuta tareas periódicas, como el vencimiento de las ofertas de la lista de espera.
 
-La configuración sensible, como la clave de la aplicación y las credenciales de la base de datos y del correo, se define en un archivo de entorno del servidor que no forma parte del repositorio. Los datos del responsable que aparecen en el aviso de privacidad también se leen de ese archivo.
+La configuración sensible, como la clave de la aplicación y las credenciales de la base de datos y del correo, se define en un archivo de entorno del servidor que no forma parte del repositorio. Los datos del responsable que aparecen en el aviso de privacidad también se leen de ese archivo: la ruta \texttt{/aviso-de-privacidad} forma parte de la línea base, pero solo se publica cuando la configuración institucional está habilitada y completa, y mientras tanto responde 404. En producción se configuró con los datos del equipo de titulación y responde 200 desde las 18:49 (hora del centro de México) del 19 de diciembre de 2026 (E.6, comprobaciones 9 y 10). El texto no ha tenido una revisión legal.
 
 \subsection{Respaldo y actualización}
 \label{sec:respaldo_actualizacion}
 
-El respaldo documentado en \texttt{docs/DESPLIEGUE\_PRODUCCION.md} se obtiene con \texttt{mariadb-dump} para la base y un archivo comprimido de \texttt{storage/app} para los archivos privados; ambos se acompañan de un archivo de sumas SHA-256. Para que la copia sea coherente se suspenden todos los procesos que escriben datos: se detiene Nginx, de modo que la aplicación deja de recibir solicitudes, y se detienen el trabajador de correo y el planificador. El contenedor de la aplicación permanece en ejecución solo porque el archivo comprimido de \texttt{storage/app} se genera desde él. El procedimiento se ejecuta antes de cada actualización y la guía indica cifrar y transferir la copia fuera del servidor, en línea con la regla 3-2-1 de conservar copias en soportes y ubicaciones distintos. La guía sugiere como punto de partida un respaldo diario y otro antes de cada cambio de versión, pero no se programó una periodicidad automática ni se definieron objetivos de punto y tiempo de recuperación (RPO y RTO); la existencia de la copia fuera del servidor no se verificó (E.5). La comprobación interna del 19 de diciembre verificó con \texttt{sha256sum -c} la integridad del respaldo previo a la actualización, lo que no equivale a haberlo restaurado (E.4). El procedimiento de actualización sigue este orden: confirmar el destino, la versión y la ventana de mantenimiento; suspender las escrituras y respaldar la base de datos y los archivos; verificar la huella SHA-256 del respaldo y ensayar su restauración en un entorno aislado; aplicar la actualización y las migraciones; y comprobar el servicio.
+El respaldo documentado en \texttt{docs/DESPLIEGUE\_PRODUCCION.md} se obtiene con \texttt{mariadb-dump} para la base y un archivo comprimido de \texttt{storage/app} para los archivos privados; ambos se acompañan de un archivo de sumas SHA-256. Para que la copia sea coherente se suspenden todos los procesos que escriben datos: se detiene Nginx, de modo que la aplicación deja de recibir solicitudes, y se detienen el trabajador de correo y el planificador. El contenedor de la aplicación permanece en ejecución solo porque el archivo comprimido de \texttt{storage/app} se genera desde él. El procedimiento se ejecuta antes de cada actualización y la guía indica cifrar y transferir la copia fuera del servidor, en línea con la regla 3-2-1 de conservar copias en soportes y ubicaciones distintos. La guía sugiere como punto de partida un respaldo diario y otro antes de cada cambio de versión, pero no se programó una periodicidad automática ni se definieron objetivos de punto y tiempo de recuperación (RPO y RTO). La comprobación interna del 19 de diciembre verificó con \texttt{sha256sum -c} la integridad del respaldo previo a la actualización (E.4). Ese mismo día, los tres archivos del respaldo se descargaron a un equipo del equipo de trabajo, se comprobaron sus sumas y se cifraron con AES-256 en un único archivo, cuya prueba de integridad concluyó a las 19:06, hora del centro de México; es una sola copia, en un solo equipo. El ensayo de restauración del volcado en un entorno aislado, concluido a las 23:49:53 UTC, cargó 45 tablas, 259 filas y 46 migraciones; el respaldo de \texttt{storage} estaba vacío y no se probó la aplicación contra la base restaurada (E.6). El procedimiento de actualización sigue este orden: confirmar el destino, la versión y la ventana de mantenimiento; suspender las escrituras y respaldar la base de datos y los archivos; verificar la huella SHA-256 del respaldo y ensayar su restauración en un entorno aislado; aplicar la actualización y las migraciones; y comprobar el servicio.
 
 \paragraph{Reversión.} Restaurar el respaldo no es la respuesta a cualquier falla: tras una actualización que ya recibió escrituras nuevas, volver al respaldo descartaría esos datos. Si el esquema actualizado sigue siendo compatible con el código anterior, la reversión consiste en volver a las imágenes de la versión anterior conservando los volúmenes actuales de la base y de los archivos. La restauración del respaldo se reserva para una falla de datos o una migración parcial o incompatible que no pueda revertirse; en ese caso se recupera en volúmenes separados, se conservan intactos los volúmenes anteriores y se acuerda con los responsables cómo conciliar las escrituras posteriores al punto de recuperación.
 
 \section{Evidencias de funcionamiento}
 \label{sec:evidencias_funcionamiento}
 
-Las capturas de interfaz de esta sección proceden de una demostración local ejecutada el 17 de diciembre de 2026 (revisión \texttt{929e117}) en una composición Docker con MariaDB 11.8.9, Nginx y PHP 8.4, cargada con el Seeder de demostración. Todas las cuentas, instituciones y cursos son ficticios. Esas capturas no se regeneraron sobre la línea base \texttt{d73659d} y se conservan como evidencia histórica de la interfaz; entre ambas revisiones cambiaron vistas, por lo que algunas pantallas actuales pueden diferir de las mostradas. Las capturas de la instalación pública se presentan en el Anexo~\ref{anexo:entrega}.
+Las capturas de interfaz de esta sección proceden de una demostración local ejecutada el 17 de diciembre de 2026 (revisión \texttt{929e117}) en una composición Docker con MariaDB 11.8.9, Nginx y PHP 8.4, cargada con el Seeder de demostración. Todas las cuentas, instituciones y cursos son ficticios. Esas capturas no se regeneraron sobre la línea base \texttt{3120304} y se conservan como evidencia histórica de la interfaz; entre ambas revisiones cambiaron vistas, por lo que algunas pantallas actuales pueden diferir de las mostradas. Las capturas de la instalación pública se presentan en el Anexo~\ref{anexo:entrega}.
 
 \newcommand{\pareja}[5]{%
 \begin{figure}[htbp]
@@ -1314,16 +1511,21 @@ La figura~\ref{fig:docker_demo} muestra los servicios de la demostración local 
 
 Las evidencias técnicas de la línea base se presentan como registros de texto, más legibles que una captura de pantalla. El Código~\ref{lst:evidencia_linea_base} reúne los resultados principales; los registros completos se encuentran en el Anexo~\ref{anexo:infraestructura}.
 
-\begin{lstlisting}[float=htbp,caption={Resumen de la evidencia técnica sobre la revisión d73659d (entorno aislado).},label={lst:evidencia_linea_base}]
+\begin{lstlisting}[float=htbp,caption={Resumen de la evidencia técnica sobre la revisión 3120304 (entorno aislado).},label={lst:evidencia_linea_base}]
 $ php vendor/bin/phpunit
-OK (619 tests, 5873 assertions)
+OK (648 tests, 6501 assertions)
 $ php scripts/probar-concurrencia-cancelacion.php
 OK MariaDB 11.8.9: una cancelación auditada y una de dos
    altas concurrentes ocupó el cupo.
 OK MariaDB 11.8.9: la entrega concurrente impidió cancelar
    y conservó la ocupación.
-Integridad (MariaDB 11.8.9 tras migrar y sembrar):
-  migraciones 46 | tablas 45 (9 técnicas, 36 de dominio)
-  claves foráneas 63 (RESTRICT 46, SET NULL 14, CASCADE 3)
-  filas huérfanas 0 | segunda ejecución del Seeder: sin cambios
+$ php tests/Integration/acreditaciones-internas-mariadb.php
+Actualización con datos previos: 48 tablas cotejadas por
+   esquema y contenido; 5 claves foráneas RESTRICT.
+Confirmación concurrente con evaluación verificada;
+   una inscripción y ningún duplicado.
+Integridad (MariaDB 11.8.9 tras migrar):
+  migraciones 51 | tablas 51 (9 técnicas, 42 de dominio)
+  claves foráneas 73 (RESTRICT 56, SET NULL 14, CASCADE 3)
+  disparadores 23 | filas huérfanas 0
 \end{lstlisting}

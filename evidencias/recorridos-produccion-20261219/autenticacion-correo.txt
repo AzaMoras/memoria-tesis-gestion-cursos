@@ -1,0 +1,8 @@
+Correo de verificacion de la cuenta de prueba (paso 1)
+Asunto: Verifica tu correo en Aula Verde
+Recibido: 2026-12-19 19:10:34 -0800 = 21:10:34 hora del centro de Mexico = 2026-12-20 03:10:34 UTC
+Fuente: Gmail, "Mostrar original", lineas Authentication-Results reportadas por el usuario (sin direcciones)
+spf=pass
+dkim=pass (header.i=@aulaverde.tech, selector brevo1)
+dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=aulaverde.tech
+Registrado: 2026-12-20T03:15:25Z

@@ -1,0 +1,11 @@
+Restauración comprobada: 45 tablas, 46 migraciones, 63 claves foráneas y 3 disparadores.
+
+   INFO  Running migrations.  
+
+  2026_12_23_000001_normalizar_institucion_cursos ............... 66.70ms DONE
+  2026_12_23_000002_normalizar_curso_actividades ................ 29.15ms DONE
+  2026_12_23_000003_normalizar_destinatario_invitaciones ........ 36.09ms DONE
+  2026_12_24_000001_versionar_actividades_academicas ........... 104.66ms DONE
+
+OK: cuatro migraciones, 44 huellas de datos, tres relaciones lógicas y 68 FK sin huérfanos.
+OK: 49 tablas, 50 migraciones, 68 FK y 23 disparadores. El esquema coincide en ambas instalaciones.

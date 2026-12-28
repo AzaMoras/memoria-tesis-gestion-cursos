@@ -1,0 +1,5 @@
+composer.lock 9649b0b6abbcf1d8754f0405c5f2c58c4ccaf9d2
+Paquetes coincidentes: 108
+laravel/framework v13.48.0 f0d2a18ff7f856fc4b7a3a902af1829aa1b5c29f f0d2a18ff7f856fc4b7a3a902af1829aa1b5c29f
+phpunit/phpunit 12.5.39 4e8cbead3741cc57f16d142f4c5dc73c2747820a 4e8cbead3741cc57f16d142f4c5dc73c2747820a
+PHP 8.4.25 (cli) (built: Aug 25 2026 18:38:47) (ZTS Visual C++ 2022 x64)

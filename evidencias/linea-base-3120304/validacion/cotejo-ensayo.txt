@@ -1,0 +1,16 @@
+totales: {"tablas":49,"migraciones":50,"claves_foraneas":68,"disparadores":23} -> {"tablas":51,"migraciones":51,"claves_foraneas":73,"disparadores":23}
+tablas: perdidos 0, nuevos 2
+columnas: perdidos 0, nuevos 6
+indices: perdidos 0, nuevos 8
+claves_foraneas: perdidos 0, nuevos 5
+  requisitos_internos.grupo_origen_id -> grupos.id RESTRICT/RESTRICT
+  requisitos_internos.modulo_origen_id -> modulos_curso.id RESTRICT/RESTRICT
+  requisitos_internos.requisito_id -> requisitos.id RESTRICT/RESTRICT
+  requisito_interno_versiones.actividad_version_id -> actividad_versiones.id RESTRICT/RESTRICT
+  requisito_interno_versiones.requisito_interno_id -> requisitos_internos.id RESTRICT/RESTRICT
+disparadores: perdidos 0, nuevos 0
+huérfanos: 0
+tablas con datos distintos: {"migrations":"50->51"}
+tablas nuevas: {"requisitos_internos":0,"requisito_interno_versiones":0}
+filas totales: 403 -> 404; storage/app idéntico: true
+CORRECTO

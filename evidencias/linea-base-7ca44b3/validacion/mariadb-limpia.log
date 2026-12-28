@@ -1,0 +1,6 @@
+MariaDB conectada mediante pdo_mysql con permisos limitados a la base de aplicación.
+migrate: completado en MariaDB aislada.
+migrate:status: completado en MariaDB aislada.
+db:seed: completado en MariaDB aislada.
+Seeder y restricciones de unicidad y clave foránea verificados en MariaDB aislada.
+Migraciones registradas: 50

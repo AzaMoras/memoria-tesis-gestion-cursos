@@ -206,7 +206,7 @@ def leer_lista(ruta, tipo):
 
 def expandir_macros(texto, preservar=()):
     definiciones = {}
-    pat = re.compile(r'\\(?:re)?newcommand\*?\s*(?:\{\\([A-Za-z@]+)\}|\\([A-Za-z@]+))\s*(?:\[(\d)\])?\s*')
+    pat = re.compile(r'\\(?:re)?newcommand\*?\s*(?:\{\\([A-Za-z@]+)\}|\\([A-Za-z@]+))\s*(?:\[(\d)\])?\s*(?:\[([^\]]*)\]\s*)?')
     salida = []
     pos = 0
     while True:
@@ -215,6 +215,7 @@ def expandir_macros(texto, preservar=()):
             break
         nombre = m.group(1) or m.group(2)
         nargs = int(m.group(3) or 0)
+        defecto = m.group(4)
         try:
             cuerpo, fin = grupo(texto, m.end())
         except ValueError:
@@ -226,12 +227,21 @@ def expandir_macros(texto, preservar=()):
         if nombre in preservar:
             salida.append(texto[m.start():fin])
         else:
-            definiciones[nombre] = (nargs, cuerpo)
+            definiciones[nombre] = (nargs, cuerpo, defecto)
     salida.append(texto[pos:])
     texto = ''.join(salida)
     for _ in range(10):
         anterior = texto
-        for nombre, (nargs, cuerpo) in definiciones.items():
+        for nombre, (nargs, cuerpo, defecto) in definiciones.items():
+            if defecto is not None:
+                # Primer argumento opcional con valor por omisión (\newcommand{\x}[n][def]).
+                def fn(args, o, cuerpo=cuerpo, defecto=defecto):
+                    r = cuerpo
+                    for k, a in enumerate([defecto if o is None else o] + args, 1):
+                        r = r.replace('#%d' % k, a)
+                    return r
+                texto = reemplazar_cmd(texto, nombre, nargs - 1, fn, opt=True)
+                continue
             def fn(args, _o, cuerpo=cuerpo):
                 r = cuerpo
                 for k, a in enumerate(args, 1):

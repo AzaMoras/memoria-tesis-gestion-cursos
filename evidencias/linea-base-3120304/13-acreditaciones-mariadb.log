@@ -1,0 +1,6 @@
+Migraciones anteriores: 50.
+Actualización con datos previos: 48 tablas cotejadas por esquema y contenido; 5 claves foráneas RESTRICT.
+Reversión en vacío y reaplicación verificadas.
+Referencia inexistente, versión histórica desconocida y reversión con datos rechazadas.
+Confirmación concurrente con evaluación verificada; una inscripción y ningún duplicado.
+Ampliación posterior al primer ingreso: grupo alternativo, revisión histórica explícita y bitácora comprobados.

@@ -1,0 +1,5 @@
+composer audit --locked (27 de diciembre de 2026, mismo composer.lock que d73659d)
+3 avisos, iguales con --no-dev:
+- league/commonmark 2.10.15 | medium | publicado 2026-12-22 | afecta >=2.6.0,<2.11.1 | GHSA-3jp3-hwvj-8g9p
+- nesbot/carbon 3.16.0 | medium | publicado 2026-12-26 | afecta <3.17.0 | GHSA-5cvh-686p-h46c
+- nesbot/carbon 3.16.0 | low | publicado 2026-12-26 | afecta <3.17.0 | GHSA-3hfg-7jjg-93f8

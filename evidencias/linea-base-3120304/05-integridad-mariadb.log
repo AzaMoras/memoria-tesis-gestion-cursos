@@ -1,0 +1,13 @@
+Revisión: 3120304e0ef698fb06bbdd1532137c865f984ef7
+Fecha: 2026-12-28T02:56:47-06:00
+Motor: 11.8.9-MariaDB-ubu2404 (contenedor efímero, sin puertos públicos)
+Migraciones registradas: 51
+Tablas totales: 51
+Columnas: 415
+Claves foráneas: 73
+  ON DELETE CASCADE: 3
+  ON DELETE RESTRICT: 56
+  ON DELETE SET NULL: 14
+Disparadores: 23
+Tablas técnicas: 9; tablas de dominio: 42
+Filas huérfanas en las 73 claves foráneas: 0 (validacion/cotejo-local.txt)
