@@ -1,0 +1,53 @@
+Comprobación interna de producción (Hostinger), solo lectura
+Fecha: 26 de diciembre de 2026, entre las 07:13 y las 07:23 UTC
+       (de 01:13 a 01:23, hora del centro de México)
+Ejecutada por: Aza, por SSH, con los comandos de borradores/COMPROBACION-VPS.md
+
+Origen: el bloque 1 procede del resultado comunicado por Aza, sin captura.
+Los bloques 2 a 4 se transcribieron de sus capturas de pantalla.
+Saneado: se omitieron el usuario y el nombre del servidor, y los
+identificadores de los contenedores.
+
+== Bloque 1. Servicios
+Cinco servicios Docker activos.
+
+== Bloque 2. Configuración efectiva (2026-12-26 07:13:42 UTC)
+app       | aula-verde-app:seguridad-d73659d75573 | running | inicio 2026-12-22T21:10:46Z | reinicios 0
+scheduler | aula-verde-app:seguridad-d73659d75573 | running | inicio 2026-12-22T21:10:59Z | reinicios 0
+db        | mariadb:11.8.9-noble                  | running | inicio 2026-12-18T05:23:28Z | reinicios 0
+
+                                      app         scheduler
+operacion.lista_espera                true        true
+operacion.requisitos_documentales     true        true
+operacion.pagos_simulados             true        true
+auth.verification.enabled             true        true
+app.env                               production  production
+app.debug                             false       false
+
+== Bloque 3. Planificador (hacia las 07:22 UTC, últimos 35 minutos)
+*/15 * * * *  php artisan recuperacion:limpiar
+*    * * * *  php artisan lista-espera:procesar
+
+lista-espera:procesar: correctas=35 fallidas=0
+  2026-12-26 07:21:00 Running ['artisan' lista-espera:procesar]  173.37ms DONE
+  2026-12-26 07:22:00 Running ['artisan' lista-espera:procesar]  180.16ms DONE
+recuperacion:limpiar: correctas=2 fallidas=0
+  2026-12-26 07:00:00 Running ['artisan' recuperacion:limpiar]  157.63ms DONE
+  2026-12-26 07:15:00 Running ['artisan' recuperacion:limpiar]  177.38ms DONE
+
+== Bloque 4. Base de datos (2026-12-26 07:23:34 UTC)
+ofertas_vencidas_sin_cerrar = 0
+ofertas_vigentes            = 0
+solicitudes_en_espera       = 0
+Eventos automáticos de lista de espera en la bitácora: sin filas
+
+== Alcance
+Demuestra: la configuración efectiva y la ejecución del planificador en
+las horas indicadas.
+No demuestra:
+- el funcionamiento de la lista de espera con solicitudes reales: no había
+  ninguna que procesar y ese recorrido no se realizó;
+- el recorrido de los requisitos documentales, que tampoco se realizó;
+- la entrega de correos por el trabajador de correo;
+- el estado de días anteriores. La hora de inicio de los contenedores no
+  indica cuándo se habilitaron las funciones.

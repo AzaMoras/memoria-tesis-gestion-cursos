@@ -1,0 +1,27 @@
+{
+    "tablas_cotejadas": 44,
+    "tablas_con_diferencias": [],
+    "relaciones_logicas_iguales": true,
+    "historial_de_migraciones_intacto": true,
+    "migraciones_aplicadas": [
+        "2026_12_23_000001_normalizar_institucion_cursos",
+        "2026_12_23_000002_normalizar_curso_actividades",
+        "2026_12_23_000003_normalizar_destinatario_invitaciones",
+        "2026_12_24_000001_versionar_actividades_academicas"
+    ],
+    "tablas_nuevas": [
+        "actividad_opciones",
+        "actividad_preguntas",
+        "actividad_versiones",
+        "entrega_respuestas"
+    ],
+    "diferencias_esquema_limpio": [],
+    "totales_finales": {
+        "tablas": 49,
+        "migraciones": 50,
+        "claves_foraneas": 68,
+        "disparadores": 23
+    },
+    "huerfanos_restaurada": [],
+    "huerfanos_limpia": []
+}

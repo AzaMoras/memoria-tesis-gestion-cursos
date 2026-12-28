@@ -1,0 +1,6 @@
+OK: curso e institución derivados y relación consultable por whereHas y withCount en MariaDB.
+OK: una publicación posterior y el disparador conservan la versión original del intento.
+OK: una espera activa impide desactivar el grupo, sin cambios parciales ni baja en bitácora.
+OK: al cerrar el plazo vence la espera, se desactiva la oferta y se conserva la inscripción.
+OK: el inscrito entrega tras la baja y recibe su calificación con la versión y respuestas originales.
+5 comprobaciones integradas; transacción de prueba revertida.

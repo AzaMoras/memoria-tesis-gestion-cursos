@@ -1,0 +1,16 @@
+Base local en Docker, actualizada el 28 de diciembre de 2026
+Origen de los datos: validacion/cotejo-local.txt
+
+                    Antes   Después
+Migraciones            50        51
+Tablas                 49        51
+Claves foráneas        68        73
+Disparadores           23        23
+Filas totales         403       404
+
+Filas huérfanas: 0
+Tablas con datos distintos: migrations (50 a 51)
+Filas en las dos tablas nuevas: 0
+Archivos de storage/app: idénticos
+Con la aplicación ya en servicio solo cambió, además, la tabla
+sessions (validacion/cotejo-en-linea.txt).

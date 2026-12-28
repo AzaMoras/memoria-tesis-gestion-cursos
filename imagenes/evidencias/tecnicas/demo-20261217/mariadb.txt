@@ -1,0 +1,22 @@
+﻿MariaDB 11.8.9-MariaDB-ubu2404 / aula_demo_20261217
+migrations              40
+instituciones           1
+users                   9
+usuario_rol_global      1
+usuario_rol             7
+instructores            2
+participantes           4
+cursos                  6
+ediciones               6
+grupos                  6
+grupo_instructor        3
+modulos_curso           18
+materiales_curso        18
+inscripciones           3
+pagos                   0
+bitacora                122
+Restricciones FK: 57
+Comprobación FK activa: 1
+Inscripciones cancelada: 1
+Inscripciones confirmada: 2
+[{"id":1,"name":"Participante Demo 1","codigo":"WEB-G01","estado":"confirmada"},{"id":2,"name":"Participante Demo 2","codigo":"RED-G01","estado":"cancelada"},{"id":3,"name":"Participante Demo 3","codigo":"RED-G01","estado":"confirmada"}]

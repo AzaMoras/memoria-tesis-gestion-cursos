@@ -1,0 +1,385 @@
+actividades	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+actividades	2	curso_id	BIGINT(20) UNSIGNED	NO	MUL	cursos	id	RESTRICT	
+actividades	3	modulo_id	BIGINT(20) UNSIGNED	YES	MUL	modulos_curso	id	RESTRICT	
+actividades	4	grupo_id	BIGINT(20) UNSIGNED	YES	MUL	grupos	id	RESTRICT	
+actividades	5	titulo	VARCHAR(180)	NO					
+actividades	6	tipo	VARCHAR(25)	NO					
+actividades	7	puntaje_maximo	DECIMAL(8,2)	NO					
+actividades	8	ponderacion	DECIMAL(5,2)	NO					
+actividades	9	intentos_maximos	SMALLINT(5) UNSIGNED	NO					
+actividades	10	plazo_dias	SMALLINT(5) UNSIGNED	YES					
+actividades	11	configuracion_json	LONGTEXT	YES					
+actividades	12	estado	VARCHAR(25)	NO					
+actividades	13	created_at	TIMESTAMP	YES					
+actividades	14	updated_at	TIMESTAMP	YES					
+actividades	15	deleted_at	TIMESTAMP	YES					
+asistencias	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+asistencias	2	sesion_id	BIGINT(20) UNSIGNED	NO	MUL	sesiones	id	RESTRICT	
+asistencias	3	inscripcion_id	BIGINT(20) UNSIGNED	NO	MUL	inscripciones	id	RESTRICT	
+asistencias	4	estado	VARCHAR(25)	NO					
+asistencias	5	registrado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+asistencias	6	fecha_registro	TIMESTAMP	NO					
+asistencias	7	created_at	TIMESTAMP	YES					
+asistencias	8	updated_at	TIMESTAMP	YES					
+bitacora	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+bitacora	2	institucion_id	BIGINT(20) UNSIGNED	YES	MUL	instituciones	id	SET NULL	
+bitacora	3	usuario_id	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+bitacora	4	accion	VARCHAR(120)	NO					
+bitacora	5	entidad	VARCHAR(100)	NO	MUL				
+bitacora	6	registro_id	BIGINT(20) UNSIGNED	YES					
+bitacora	7	detalles_json	LONGTEXT	YES					
+bitacora	8	fecha_accion	TIMESTAMP	NO	MUL				
+cache	1	key	VARCHAR(255)	NO	PRI				
+cache	2	value	MEDIUMTEXT	NO					
+cache	3	expiration	BIGINT(20)	NO	MUL				
+cache_locks	1	key	VARCHAR(255)	NO	PRI				
+cache_locks	2	owner	VARCHAR(255)	NO					
+cache_locks	3	expiration	BIGINT(20)	NO	MUL				
+categorias_curso	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+categorias_curso	2	institucion_id	BIGINT(20) UNSIGNED	NO	MUL	instituciones	id	RESTRICT	
+categorias_curso	3	nombre	VARCHAR(120)	NO					
+categorias_curso	4	slug	VARCHAR(150)	NO					
+categorias_curso	5	descripcion	TEXT	YES					
+categorias_curso	6	estado	VARCHAR(25)	NO					
+categorias_curso	7	created_at	TIMESTAMP	YES					
+categorias_curso	8	updated_at	TIMESTAMP	YES					
+categorias_curso	9	deleted_at	TIMESTAMP	YES					
+constancias	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+constancias	2	inscripcion_id	BIGINT(20) UNSIGNED	NO	UNI	inscripciones	id	RESTRICT	
+constancias	3	folio	VARCHAR(100)	NO	UNI				
+constancias	4	codigo_verificacion	VARCHAR(100)	NO	UNI				
+constancias	5	calificacion_final	DECIMAL(5,2)	NO					
+constancias	6	porcentaje_asistencia	DECIMAL(5,2)	NO					
+constancias	7	ruta_pdf	VARCHAR(500)	NO					
+constancias	8	fecha_emision	TIMESTAMP	NO					
+constancias	9	estado	VARCHAR(25)	NO					
+constancias	10	created_at	TIMESTAMP	YES					
+constancias	11	updated_at	TIMESTAMP	YES					
+cuotas_recuperacion	1	clave	VARCHAR(64)	NO	PRI				
+cuotas_recuperacion	2	intentos	TEXT	NO					
+cuotas_recuperacion	3	vence	BIGINT(20) UNSIGNED	YES	MUL				
+cursos	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+cursos	2	institucion_id	BIGINT(20) UNSIGNED	NO	MUL	instituciones	id	RESTRICT	
+cursos	3	categoria_id	BIGINT(20) UNSIGNED	NO	MUL	categorias_curso	id	RESTRICT	
+cursos	4	titulo	VARCHAR(180)	NO					
+cursos	5	descripcion	LONGTEXT	NO					
+cursos	6	objetivos	TEXT	YES					
+cursos	7	estado	VARCHAR(25)	NO					
+cursos	8	created_at	TIMESTAMP	YES					
+cursos	9	updated_at	TIMESTAMP	YES					
+cursos	10	deleted_at	TIMESTAMP	YES					
+curso_requisito	1	curso_id	BIGINT(20) UNSIGNED	NO	PRI	cursos	id	RESTRICT	
+curso_requisito	2	requisito_id	BIGINT(20) UNSIGNED	NO	PRI	requisitos	id	RESTRICT	
+curso_requisito	3	obligatorio	TINYINT(1)	NO					
+documentos_solicitud	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+documentos_solicitud	2	solicitud_registro_id	BIGINT(20) UNSIGNED	NO	MUL	solicitudes_registro	id	RESTRICT	
+documentos_solicitud	3	tipo_documento	VARCHAR(60)	NO					
+documentos_solicitud	4	ruta_archivo	VARCHAR(500)	NO					
+documentos_solicitud	5	nombre_original	VARCHAR(255)	NO					
+documentos_solicitud	6	tipo_mime	VARCHAR(100)	NO					
+documentos_solicitud	7	tamano_bytes	BIGINT(20) UNSIGNED	NO					
+documentos_solicitud	8	estado_revision	VARCHAR(25)	NO					
+documentos_solicitud	9	created_at	TIMESTAMP	YES					
+documentos_solicitud	10	updated_at	TIMESTAMP	YES					
+ediciones	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+ediciones	2	curso_id	BIGINT(20) UNSIGNED	NO	MUL	cursos	id	RESTRICT	
+ediciones	3	clave	VARCHAR(60)	NO					
+ediciones	4	modalidad	VARCHAR(25)	NO					
+ediciones	5	fecha_inicio	DATE	NO					
+ediciones	6	fecha_fin	DATE	NO					
+ediciones	7	cierre_inscripciones_at	TIMESTAMP	YES					
+ediciones	8	precio	DECIMAL(12,2)	NO					
+ediciones	9	moneda	CHAR(3)	NO					
+ediciones	10	asistencia_minima	DECIMAL(5,2)	NO					
+ediciones	11	calificacion_minima	DECIMAL(5,2)	NO					
+ediciones	12	estado	VARCHAR(25)	NO					
+ediciones	13	created_at	TIMESTAMP	YES					
+ediciones	14	updated_at	TIMESTAMP	YES					
+ediciones	15	deleted_at	TIMESTAMP	YES					
+ediciones	16	tipo_vigencia	VARCHAR(25)	YES					
+ediciones	17	duracion_acceso_dias	SMALLINT(5) UNSIGNED	YES					
+ediciones	18	prorroga_gratuita_dias	SMALLINT(5) UNSIGNED	YES					
+entregas	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+entregas	2	actividad_id	BIGINT(20) UNSIGNED	NO	MUL	actividades	id	RESTRICT	
+entregas	3	inscripcion_id	BIGINT(20) UNSIGNED	NO	MUL	inscripciones	id	RESTRICT	
+entregas	4	numero_intento	SMALLINT(5) UNSIGNED	NO					
+entregas	5	ruta_evidencia	VARCHAR(500)	YES					
+entregas	6	respuestas_json	LONGTEXT	YES					
+entregas	7	fecha_entrega	TIMESTAMP	NO					
+entregas	8	estado	VARCHAR(25)	NO					
+entregas	9	created_at	TIMESTAMP	YES					
+entregas	10	updated_at	TIMESTAMP	YES					
+evaluaciones	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+evaluaciones	2	entrega_id	BIGINT(20) UNSIGNED	NO	UNI	entregas	id	RESTRICT	
+evaluaciones	3	calificado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+evaluaciones	4	calificacion	DECIMAL(8,2)	NO					
+evaluaciones	5	retroalimentacion	TEXT	YES					
+evaluaciones	6	tipo_calificacion	VARCHAR(25)	NO					
+evaluaciones	7	fecha_evaluacion	TIMESTAMP	NO					
+evaluaciones	8	created_at	TIMESTAMP	YES					
+evaluaciones	9	updated_at	TIMESTAMP	YES					
+evidencias_requisito	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+evidencias_requisito	2	participante_id	BIGINT(20) UNSIGNED	NO	MUL	participantes	id	RESTRICT	
+evidencias_requisito	3	requisito_id	BIGINT(20) UNSIGNED	NO	MUL	requisitos	id	RESTRICT	
+evidencias_requisito	4	curso_id	BIGINT(20) UNSIGNED	NO	MUL	cursos	id	RESTRICT	
+evidencias_requisito	5	ruta	VARCHAR(250)	NO	UNI				
+evidencias_requisito	6	formato	VARCHAR(5)	NO					
+evidencias_requisito	7	bytes	INT(10) UNSIGNED	NO					
+evidencias_requisito	8	estado	VARCHAR(25)	NO					
+evidencias_requisito	9	revisado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+evidencias_requisito	10	motivo_revision	TEXT	YES					
+evidencias_requisito	11	revisado_at	TIMESTAMP	YES					
+evidencias_requisito	12	created_at	TIMESTAMP	YES					
+evidencias_requisito	13	updated_at	TIMESTAMP	YES					
+failed_jobs	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+failed_jobs	2	uuid	VARCHAR(255)	NO	UNI				
+failed_jobs	3	connection	TEXT	NO					
+failed_jobs	4	queue	TEXT	NO					
+failed_jobs	5	payload	LONGTEXT	NO					
+failed_jobs	6	exception	LONGTEXT	NO					
+failed_jobs	7	failed_at	TIMESTAMP	NO					
+grupos	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+grupos	2	edicion_id	BIGINT(20) UNSIGNED	NO	MUL	ediciones	id	RESTRICT	
+grupos	3	codigo	VARCHAR(60)	NO					
+grupos	4	cupo_maximo	INT(10) UNSIGNED	YES					
+grupos	5	estado	VARCHAR(25)	NO					
+grupos	6	created_at	TIMESTAMP	YES					
+grupos	7	updated_at	TIMESTAMP	YES					
+grupos	8	deleted_at	TIMESTAMP	YES					
+grupo_instructor	1	grupo_id	BIGINT(20) UNSIGNED	NO	MUL	grupos	id	RESTRICT	
+grupo_instructor	2	instructor_id	BIGINT(20) UNSIGNED	NO	MUL	instructores	id	RESTRICT	
+grupo_instructor	3	funcion	VARCHAR(40)	NO					
+grupo_instructor	4	fecha_asignacion	TIMESTAMP	NO					
+grupo_instructor	5	id	BIGINT(20) UNSIGNED	NO	PRI				
+grupo_instructor	6	finalizada_at	TIMESTAMP	YES					
+grupo_instructor	7	finalizada_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	RESTRICT	
+grupo_instructor	8	motivo_finalizacion	VARCHAR(500)	YES					
+grupo_instructor	9	vigente_unico	TINYINT(4)	YES					
+inactivos	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+inactivos	2	institucion_id	BIGINT(20) UNSIGNED	YES	MUL	instituciones	id	SET NULL	
+inactivos	3	entidad	VARCHAR(100)	NO	MUL				
+inactivos	4	registro_id	BIGINT(20) UNSIGNED	NO					
+inactivos	5	motivo	TEXT	NO					
+inactivos	6	desactivado_por	BIGINT(20) UNSIGNED	NO	MUL	users	id	RESTRICT	
+inactivos	7	desactivado_en	TIMESTAMP	NO					
+inactivos	8	restaurado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+inactivos	9	restaurado_en	TIMESTAMP	YES					
+inactivos	10	created_at	TIMESTAMP	YES					
+inactivos	11	updated_at	TIMESTAMP	YES					
+inscripciones	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+inscripciones	2	participante_id	BIGINT(20) UNSIGNED	NO	MUL	participantes	id	RESTRICT	
+inscripciones	3	grupo_id	BIGINT(20) UNSIGNED	NO	MUL	grupos	id	RESTRICT	
+inscripciones	4	estado	VARCHAR(30)	NO					
+inscripciones	5	precio_acordado	DECIMAL(12,2)	NO					
+inscripciones	6	reserva_vence_at	TIMESTAMP	YES					
+inscripciones	7	fecha_inscripcion	TIMESTAMP	YES					
+inscripciones	8	fecha_cancelacion	TIMESTAMP	YES					
+inscripciones	9	created_at	TIMESTAMP	YES					
+inscripciones	10	updated_at	TIMESTAMP	YES					
+inscripciones	11	acceso_inicia_at	TIMESTAMP	YES					
+inscripciones	12	acceso_vence_at	TIMESTAMP	YES					
+inscripciones	13	prorroga_gratuita_dias	SMALLINT(5) UNSIGNED	YES					
+inscripciones	14	prorroga_gratuita_aplicada_at	TIMESTAMP	YES					
+instituciones	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+instituciones	2	sede_id	BIGINT(20) UNSIGNED	YES	MUL	sedes	id	SET NULL	
+instituciones	3	nombre	VARCHAR(180)	NO					
+instituciones	4	slug	VARCHAR(150)	NO	UNI				
+instituciones	5	correo_contacto	VARCHAR(190)	YES					
+instituciones	6	estado	VARCHAR(25)	NO					
+instituciones	7	created_at	TIMESTAMP	YES					
+instituciones	8	updated_at	TIMESTAMP	YES					
+instituciones	9	deleted_at	TIMESTAMP	YES					
+instructores	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+instructores	2	user_id	BIGINT(20) UNSIGNED	NO	UNI	users	id	RESTRICT	
+instructores	3	especialidad	VARCHAR(180)	NO					
+instructores	4	biografia	TEXT	YES					
+instructores	5	estado_validacion	VARCHAR(25)	NO					
+instructores	6	validado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+instructores	7	created_at	TIMESTAMP	YES					
+instructores	8	updated_at	TIMESTAMP	YES					
+instructores	9	deleted_at	TIMESTAMP	YES					
+invitaciones_cuenta	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+invitaciones_cuenta	2	user_id	BIGINT(20) UNSIGNED	NO	MUL	users	id	CASCADE	
+invitaciones_cuenta	3	asignacion_id	BIGINT(20) UNSIGNED	YES	MUL	usuario_rol	id	RESTRICT	
+invitaciones_cuenta	4	token_hash	CHAR(64)	NO	UNI				
+invitaciones_cuenta	5	correo_hash	CHAR(64)	NO					
+invitaciones_cuenta	6	emitida_en	BIGINT(20) UNSIGNED	NO					
+invitaciones_cuenta	7	expira_en	BIGINT(20) UNSIGNED	NO					
+invitaciones_cuenta	8	aceptada_at	TIMESTAMP	YES					
+invitaciones_cuenta	9	revocada_at	TIMESTAMP	YES					
+invitaciones_cuenta	10	enviada_at	TIMESTAMP	YES					
+jobs	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+jobs	2	queue	VARCHAR(255)	NO	MUL				
+jobs	3	payload	LONGTEXT	NO					
+jobs	4	attempts	TINYINT(3) UNSIGNED	NO					
+jobs	5	reserved_at	INT(10) UNSIGNED	YES					
+jobs	6	available_at	INT(10) UNSIGNED	NO					
+jobs	7	created_at	INT(10) UNSIGNED	NO					
+job_batches	1	id	VARCHAR(255)	NO	PRI				
+job_batches	2	name	VARCHAR(255)	NO					
+job_batches	3	total_jobs	INT(11)	NO					
+job_batches	4	pending_jobs	INT(11)	NO					
+job_batches	5	failed_jobs	INT(11)	NO					
+job_batches	6	failed_job_ids	LONGTEXT	NO					
+job_batches	7	options	MEDIUMTEXT	YES					
+job_batches	8	cancelled_at	INT(11)	YES					
+job_batches	9	created_at	INT(11)	NO					
+job_batches	10	finished_at	INT(11)	YES					
+lista_espera	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+lista_espera	2	grupo_id	BIGINT(20) UNSIGNED	NO	MUL	grupos	id	RESTRICT	
+lista_espera	3	participante_id	BIGINT(20) UNSIGNED	NO	MUL	participantes	id	RESTRICT	
+lista_espera	4	posicion	INT(10) UNSIGNED	NO					
+lista_espera	5	estado	VARCHAR(25)	NO					
+lista_espera	6	fecha_solicitud	TIMESTAMP	NO					
+lista_espera	7	oferta_enviada_at	TIMESTAMP	YES					
+lista_espera	8	oferta_vence_at	TIMESTAMP	YES					
+lista_espera	9	created_at	TIMESTAMP	YES					
+lista_espera	10	updated_at	TIMESTAMP	YES					
+materiales_curso	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+materiales_curso	2	modulo_id	BIGINT(20) UNSIGNED	NO	MUL	modulos_curso	id	RESTRICT	
+materiales_curso	3	titulo	VARCHAR(180)	NO					
+materiales_curso	4	tipo	VARCHAR(25)	NO					
+materiales_curso	5	ruta_archivo	VARCHAR(500)	YES					
+materiales_curso	6	url_externa	VARCHAR(1000)	YES					
+materiales_curso	7	orden	SMALLINT(5) UNSIGNED	NO					
+materiales_curso	8	publicado	TINYINT(1)	NO					
+materiales_curso	9	created_at	TIMESTAMP	YES					
+materiales_curso	10	updated_at	TIMESTAMP	YES					
+materiales_curso	11	deleted_at	TIMESTAMP	YES					
+migrations	1	id	INT(10) UNSIGNED	NO	PRI				
+migrations	2	migration	VARCHAR(255)	NO					
+migrations	3	batch	INT(11)	NO					
+modulos_curso	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+modulos_curso	2	curso_id	BIGINT(20) UNSIGNED	NO	MUL	cursos	id	RESTRICT	
+modulos_curso	3	titulo	VARCHAR(180)	NO					
+modulos_curso	4	descripcion	TEXT	YES					
+modulos_curso	5	orden	SMALLINT(5) UNSIGNED	NO					
+modulos_curso	6	obligatorio	TINYINT(1)	NO					
+modulos_curso	7	created_at	TIMESTAMP	YES					
+modulos_curso	8	updated_at	TIMESTAMP	YES					
+modulos_curso	9	deleted_at	TIMESTAMP	YES					
+notifications	1	id	UUID	NO	PRI				
+notifications	2	type	VARCHAR(255)	NO					
+notifications	3	notifiable_type	VARCHAR(255)	NO	MUL				
+notifications	4	notifiable_id	BIGINT(20) UNSIGNED	NO					
+notifications	5	data	TEXT	NO					
+notifications	6	read_at	TIMESTAMP	YES					
+notifications	7	created_at	TIMESTAMP	YES					
+notifications	8	updated_at	TIMESTAMP	YES					
+pagos	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+pagos	2	inscripcion_id	BIGINT(20) UNSIGNED	NO	MUL	inscripciones	id	RESTRICT	
+pagos	3	referencia_interna	VARCHAR(120)	NO	UNI				
+pagos	4	referencia_externa	VARCHAR(180)	YES	UNI				
+pagos	5	monto	DECIMAL(12,2)	NO					
+pagos	6	moneda	CHAR(3)	NO					
+pagos	7	metodo	VARCHAR(40)	NO					
+pagos	8	proveedor	VARCHAR(80)	YES					
+pagos	9	estado	VARCHAR(25)	NO					
+pagos	10	ruta_comprobante	VARCHAR(500)	YES					
+pagos	11	monto_reembolsado	DECIMAL(12,2)	NO					
+pagos	12	fecha_pago	TIMESTAMP	YES					
+pagos	13	verificado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+pagos	14	created_at	TIMESTAMP	YES					
+pagos	15	updated_at	TIMESTAMP	YES					
+participantes	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+participantes	2	user_id	BIGINT(20) UNSIGNED	NO	UNI	users	id	RESTRICT	
+participantes	3	telefono	VARCHAR(25)	YES					
+participantes	4	fecha_alta	DATE	NO					
+participantes	5	created_at	TIMESTAMP	YES					
+participantes	6	updated_at	TIMESTAMP	YES					
+participantes	7	deleted_at	TIMESTAMP	YES					
+participante_requisito	1	participante_id	BIGINT(20) UNSIGNED	NO	PRI	participantes	id	RESTRICT	
+participante_requisito	2	requisito_id	BIGINT(20) UNSIGNED	NO	PRI	requisitos	id	RESTRICT	
+participante_requisito	3	estado	VARCHAR(25)	NO					
+participante_requisito	4	ruta_evidencia	VARCHAR(500)	YES					
+participante_requisito	5	revisado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+participante_requisito	6	fecha_validacion	TIMESTAMP	YES					
+password_reset_tokens	1	email	VARCHAR(255)	NO	PRI				
+password_reset_tokens	2	token	VARCHAR(255)	NO					
+password_reset_tokens	3	created_at	TIMESTAMP	YES					
+permisos	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+permisos	2	clave	VARCHAR(100)	NO	UNI				
+permisos	3	descripcion	VARCHAR(255)	YES					
+permisos	4	created_at	TIMESTAMP	YES					
+permisos	5	updated_at	TIMESTAMP	YES					
+requisitos	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+requisitos	2	institucion_id	BIGINT(20) UNSIGNED	NO	MUL	instituciones	id	RESTRICT	
+requisitos	3	nombre	VARCHAR(160)	NO					
+requisitos	4	descripcion	TEXT	YES					
+requisitos	5	requiere_documento	TINYINT(1)	NO					
+requisitos	6	estado	VARCHAR(25)	NO					
+requisitos	7	created_at	TIMESTAMP	YES					
+requisitos	8	updated_at	TIMESTAMP	YES					
+roles	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+roles	2	clave	VARCHAR(60)	NO	UNI				
+roles	3	nombre	VARCHAR(100)	NO					
+roles	4	descripcion	VARCHAR(255)	YES					
+roles	5	created_at	TIMESTAMP	YES					
+roles	6	updated_at	TIMESTAMP	YES					
+roles	7	inicializado_global_at	TIMESTAMP	YES					
+rol_permiso	1	rol_id	BIGINT(20) UNSIGNED	NO	PRI	roles	id	CASCADE	
+rol_permiso	2	permiso_id	BIGINT(20) UNSIGNED	NO	PRI	permisos	id	CASCADE	
+sedes	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+sedes	2	nombre	VARCHAR(150)	NO					
+sedes	3	proveedor	VARCHAR(150)	YES					
+sedes	4	region	VARCHAR(150)	YES					
+sedes	5	tipo	VARCHAR(40)	NO					
+sedes	6	estado	VARCHAR(25)	NO					
+sedes	7	created_at	TIMESTAMP	YES					
+sedes	8	updated_at	TIMESTAMP	YES					
+sedes	9	deleted_at	TIMESTAMP	YES					
+sesiones	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+sesiones	2	grupo_id	BIGINT(20) UNSIGNED	NO	MUL	grupos	id	RESTRICT	
+sesiones	3	titulo	VARCHAR(180)	NO					
+sesiones	4	inicio_at	TIMESTAMP	NO					
+sesiones	5	fin_at	TIMESTAMP	NO					
+sesiones	6	enlace_virtual	VARCHAR(500)	YES					
+sesiones	7	estado	VARCHAR(25)	NO					
+sesiones	8	created_at	TIMESTAMP	YES					
+sesiones	9	updated_at	TIMESTAMP	YES					
+sesiones	10	instructor_id	BIGINT(20) UNSIGNED	YES	MUL	instructores	id	RESTRICT	
+sessions	1	id	VARCHAR(255)	NO	PRI				
+sessions	2	user_id	BIGINT(20) UNSIGNED	YES	MUL				
+sessions	3	ip_address	VARCHAR(45)	YES					
+sessions	4	user_agent	TEXT	YES					
+sessions	5	payload	LONGTEXT	NO					
+sessions	6	last_activity	INT(11)	NO	MUL				
+solicitudes_registro	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+solicitudes_registro	2	institucion_id	BIGINT(20) UNSIGNED	NO	MUL	instituciones	id	RESTRICT	
+solicitudes_registro	3	nombre	VARCHAR(120)	NO					
+solicitudes_registro	4	apellidos	VARCHAR(160)	NO					
+solicitudes_registro	5	correo	VARCHAR(190)	NO	MUL				
+solicitudes_registro	6	estado	VARCHAR(25)	NO	MUL				
+solicitudes_registro	7	revisado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+solicitudes_registro	8	usuario_vinculado_id	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+solicitudes_registro	9	motivo_revision	TEXT	YES					
+solicitudes_registro	10	fecha_revision	TIMESTAMP	YES					
+solicitudes_registro	11	created_at	TIMESTAMP	YES					
+solicitudes_registro	12	updated_at	TIMESTAMP	YES					
+users	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+users	2	name	VARCHAR(255)	NO					
+users	3	email	VARCHAR(255)	NO	UNI				
+users	4	email_verified_at	TIMESTAMP	YES					
+users	5	password	VARCHAR(255)	NO					
+users	6	remember_token	VARCHAR(100)	YES					
+users	7	created_at	TIMESTAMP	YES					
+users	8	updated_at	TIMESTAMP	YES					
+users	9	estado_cuenta	VARCHAR(25)	NO	MUL				
+users	10	ultimo_acceso_at	TIMESTAMP	YES					
+users	11	deleted_at	TIMESTAMP	YES					
+users	12	version_acceso	BIGINT(20) UNSIGNED	NO					
+users	13	activacion_pendiente	TINYINT(1)	NO					
+usuario_rol	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+usuario_rol	2	user_id	BIGINT(20) UNSIGNED	NO	MUL	users	id	RESTRICT	
+usuario_rol	3	rol_id	BIGINT(20) UNSIGNED	NO	MUL	roles	id	RESTRICT	
+usuario_rol	4	institucion_id	BIGINT(20) UNSIGNED	NO	MUL	instituciones	id	RESTRICT	
+usuario_rol	5	asignado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	SET NULL	
+usuario_rol	6	created_at	TIMESTAMP	YES					
+usuario_rol	7	updated_at	TIMESTAMP	YES					
+usuario_rol_global	1	id	BIGINT(20) UNSIGNED	NO	PRI				
+usuario_rol_global	2	user_id	BIGINT(20) UNSIGNED	NO	MUL	users	id	RESTRICT	
+usuario_rol_global	3	rol_id	BIGINT(20) UNSIGNED	NO	MUL	roles	id	RESTRICT	
+usuario_rol_global	4	asignado_por	BIGINT(20) UNSIGNED	YES	MUL	users	id	RESTRICT	
+usuario_rol_global	5	revocado_at	TIMESTAMP	YES					
+usuario_rol_global	6	created_at	TIMESTAMP	YES					
+usuario_rol_global	7	updated_at	TIMESTAMP	YES					

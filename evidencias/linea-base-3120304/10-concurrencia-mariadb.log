@@ -1,0 +1,2 @@
+OK MariaDB 11.8.9: una cancelación auditada y una de dos altas concurrentes ocupó el cupo.
+OK MariaDB 11.8.9: la entrega concurrente impidió cancelar y conservó la ocupación.

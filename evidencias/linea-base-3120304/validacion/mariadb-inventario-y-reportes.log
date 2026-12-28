@@ -1,0 +1,29 @@
+Migraciones aplicadas: 51. Cursos conserva institución derivada de su categoría.
+CREATE TABLE `requisitos_internos` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `requisito_id` bigint(20) unsigned NOT NULL,
+  `grupo_origen_id` bigint(20) unsigned NOT NULL,
+  `modulo_origen_id` bigint(20) unsigned DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ri_requisito_grupo_uq` (`requisito_id`,`grupo_origen_id`),
+  KEY `ri_grupo_fk` (`grupo_origen_id`),
+  KEY `ri_modulo_fk` (`modulo_origen_id`),
+  CONSTRAINT `ri_grupo_fk` FOREIGN KEY (`grupo_origen_id`) REFERENCES `grupos` (`id`),
+  CONSTRAINT `ri_modulo_fk` FOREIGN KEY (`modulo_origen_id`) REFERENCES `modulos_curso` (`id`),
+  CONSTRAINT `ri_requisito_fk` FOREIGN KEY (`requisito_id`) REFERENCES `requisitos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_nopad_bin
+CREATE TABLE `requisito_interno_versiones` (
+  `requisito_interno_id` bigint(20) unsigned NOT NULL,
+  `actividad_version_id` bigint(20) unsigned NOT NULL,
+  PRIMARY KEY (`requisito_interno_id`,`actividad_version_id`),
+  KEY `riv_actividad_version_fk` (`actividad_version_id`),
+  CONSTRAINT `riv_actividad_version_fk` FOREIGN KEY (`actividad_version_id`) REFERENCES `actividad_versiones` (`id`),
+  CONSTRAINT `riv_interno_fk` FOREIGN KEY (`requisito_interno_id`) REFERENCES `requisitos_internos` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_nopad_bin
+requisito_interno_versiones.actividad_version_id -> actividad_versiones.id RESTRICT
+requisito_interno_versiones.requisito_interno_id -> requisitos_internos.id RESTRICT
+requisitos_internos.grupo_origen_id -> grupos.id RESTRICT
+requisitos_internos.modulo_origen_id -> modulos_curso.id RESTRICT
+requisitos_internos.requisito_id -> requisitos.id RESTRICT
+Unicidad verificada por requisito y grupo de origen.
+Reportes del #78 en MariaDB: la baja conserva 1 ocupado y ofrece 0; el intento en curso conserva el total de 3 entregas enviadas.

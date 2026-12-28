@@ -1,0 +1,2 @@
+Coinciden con la huella de origen los conteos de las 44 tablas de datos, el historial de las 46 migraciones y los nombres de los 3 disparadores.
+El dump restaurado coincide con su SHA-256 antes y después de transferirlo al entorno aislado.

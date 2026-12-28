@@ -1,0 +1,3 @@
+tests/Integration/desactivacion-catalogos-mariadb.php, MariaDB 11.8.9 efímera, sin red.
+OK: inscripción confirmada primero, desactivación rechazada.
+OK: desactivación primero, inscripción rechazada, bitácora consistente.

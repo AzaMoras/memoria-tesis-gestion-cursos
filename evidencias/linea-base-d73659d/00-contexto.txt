@@ -1,0 +1,6 @@
+Revision: d73659d75573d9b00cfec8d47cefe23fc9a6d430
+Fecha: 2026-12-18T23:38:48-06:00
+PHP: 8.4.25
+Laravel: 13.48.0
+PHPUnit: PHPUnit 12.5.39
+MariaDB del ensayo: 11.8.9 (contenedor efímero, sin puertos públicos)

@@ -1,0 +1,4 @@
+npm audit --package-lock-only (27 de diciembre de 2026, mismo package-lock.json que d73659d)
+1 aviso:
+- axios 1.0.0 - 1.21.1 | moderate | GHSA-26pv-57r2-4g6r
+Con --omit=dev: found 0 vulnerabilities

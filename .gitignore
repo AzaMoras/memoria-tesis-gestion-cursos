@@ -20,3 +20,17 @@
 *.bcf-SAVE-ERROR
 *.bbl-SAVE-ERROR
 *.lol
+
+# Compilación local
+build/
+
+# Evidencias sin sanitizar: no se versionan
+evidencias/**/originales/
+
+# Archivos temporales de Python
+__pycache__/
+
+# Registros revisados que inserta o cita el Anexo E.1
+!evidencias/linea-base-d73659d/*.log
+!evidencias/linea-base-7ca44b3/**/*.log
+!evidencias/linea-base-3120304/**/*.log

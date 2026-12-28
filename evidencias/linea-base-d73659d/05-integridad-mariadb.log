@@ -1,0 +1,24 @@
+Motor: 11.8.9-MariaDB-ubu2404
+Base: aula_demo_seeder
+Migraciones registradas: 46
+Tablas totales: 45
+Tablas técnicas presentes (9): cache, cache_locks, failed_jobs, job_batches, jobs, migrations, notifications, password_reset_tokens, sessions
+Tablas de dominio: 36
+Claves foráneas: 63
+  ON DELETE CASCADE: 3
+  ON DELETE RESTRICT: 46
+  ON DELETE SET NULL: 14
+Filas huérfanas: 0
+Registros de demostración:
+  instituciones      2
+  categorias_curso   3
+  cursos             7
+  ediciones          7
+  grupos             7
+  modulos_curso      21
+  materiales_curso   21
+  users              9
+  roles              5
+  permisos           11
+
+Segunda ejecución del seeder: conteos idénticos.

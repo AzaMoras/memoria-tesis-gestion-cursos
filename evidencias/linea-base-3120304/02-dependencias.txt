@@ -1,0 +1,9 @@
+Fecha: 2026-12-28
+
+$ composer audit
+No security vulnerability advisories found.
+rc=0
+
+$ npm audit
+found 0 vulnerabilities
+rc=0

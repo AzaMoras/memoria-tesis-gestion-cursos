@@ -1,0 +1,109 @@
+2026-12-18T23:39:05-06:00
+== curl -I (http80)
+HTTP/1.1 308 Permanent Redirect
+Server: nginx
+Date: Sat, 19 Dec 2026 05:39:05 GMT
+Content-Type: text/html
+Content-Length: 164
+Connection: keep-alive
+Location: https://aulaverde.tech/
+
+== curl -I (https)
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Cache-Control: no-cache, private
+Date: Sat, 19 Dec 2026 05:39:05 GMT
+Set-Cookie: XSRF-TOKEN=<valor>; expires=Sat, 19 Dec 2026 07:39:05 GMT; Max-Age=7199; path=/; secure; samesite=lax
+Set-Cookie: aula-verde-session=<valor>; expires=Sat, 19 Dec 2026 07:39:05 GMT; Max-Age=7199; path=/; secure; httponly; samesite=lax
+Strict-Transport-Security: max-age=86400
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+
+== curl -I (www)
+HTTP/1.1 308 Permanent Redirect
+Server: nginx
+Date: Sat, 19 Dec 2026 05:39:06 GMT
+Content-Type: text/html
+Content-Length: 164
+Connection: keep-alive
+Location: https://aulaverde.tech/
+
+== certificado
+issuer=C=US, O=Let's Encrypt, CN=YE1
+subject=CN=aulaverde.tech
+notBefore=Dec 18 04:13:17 2026 GMT
+notAfter=Mar 18 04:13:16 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:aulaverde.tech, DNS:www.aulaverde.tech
+== protocolo
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=aulaverde.tech
+Hash used: SHA384
+Signature type: ecdsa_secp384r1_sha384
+Verification: OK
+== DNS
+== A
+
+Nombre:  aulaverde.tech
+Address:  <ipv4>
+
+== AAAA
+
+Nombre:  aulaverde.tech
+Address:  <ipv6>
+
+== MX
+
+aulaverde.tech	MX preference = 10, mail exchanger = aulaverde.tech
+
+aulaverde.tech	internet address = <ipv4>
+== TXT
+
+aulaverde.tech	text =
+
+	"brevo-code:<oculto>"
+== CAA
+
+Nombre:  aulaverde.tech
+Addresses:  <ipv6>
+	  <ipv4>
+
+unknown query type: CAA
+
+_dmarc.aulaverde.tech	text =
+
+	"v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com"
+== DKIM
+== brevo1._domainkey
+
+brevo1._domainkey.aulaverde.tech	canonical name = b1.aulaverde-tech.dkim.brevo.com
+
+brevo1._domainkey.aulaverde.tech	canonical name = b1.aulaverde-tech.dkim.brevo.com
+b1.aulaverde-tech.dkim.brevo.com	canonical name = brevo21.dkim.brevo.com
+brevo21.dkim.brevo.com	text =
+
+	"k=rsa;p=<clave pública>"
+== brevo2._domainkey
+
+brevo2._domainkey.aulaverde.tech	canonical name = b2.aulaverde-tech.dkim.brevo.com
+
+brevo2._domainkey.aulaverde.tech	canonical name = b2.aulaverde-tech.dkim.brevo.com
+b2.aulaverde-tech.dkim.brevo.com	canonical name = brevo22.dkim.brevo.com
+brevo22.dkim.brevo.com	text =
+
+	"k=rsa;p=<clave pública>"
+== mail._domainkey
+
+
+== rutas
+up 200
+login 200
+cursos 200
+register 200
+_demo-tesis 404

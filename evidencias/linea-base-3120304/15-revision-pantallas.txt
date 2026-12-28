@@ -1,0 +1,22 @@
+Revision de pantallas de las acreditaciones internas
+Fecha: 28 de diciembre de 2026, 06:58 a 07:00 UTC
+Revision: 3120304
+Entorno: copia desechable con datos ficticios, sin relacion con
+  la base local ni con produccion
+
+Requisitos del curso (cuenta de gestion)
+  Autorizar una revision anterior, con motivo: correcto
+  Anadir un segundo grupo como alternativa, con motivo: correcto
+  Registros en la bitacora: requisitos.configurar,
+    requisitos.autorizar_revisiones, requisitos.agregar_alternativa
+Ficha publica del curso
+  Muestra los dos grupos y las revisiones aceptadas
+Ancho de 375 px, tema claro
+  Ficha y requisitos del curso: sin desbordamiento horizontal
+Consola del navegador: sin errores
+
+No se comprobo en el navegador: el aviso de cumplimiento que ve
+  el participante ni una inscripcion completa. Las cubre
+  AcreditacionInternaInscripcionTest.
+Detalle visual menor: los titulos de las alternativas quedan muy
+  cerca del texto anterior.
