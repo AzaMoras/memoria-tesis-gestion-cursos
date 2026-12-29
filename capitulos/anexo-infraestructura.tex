@@ -1,7 +1,7 @@
 \chapter{Evidencia de infraestructura}
 \label{anexo:infraestructura}
 
-Este anexo reúne la evidencia que respalda las afirmaciones técnicas de la memoria sobre la línea base \texttt{3120304} (sección~\ref{sec:linea_base}), sobre la revisión integrada anterior, \texttt{7ca44b3}, y sobre la versión publicada, \texttt{d73659d}. En los apartados E.2 a E.8, «línea base» designa la revisión \texttt{d73659d}, vigente cuando se hicieron esas comprobaciones. Se distinguen estos orígenes: E.1, ejecuciones en un entorno aislado sobre una copia exacta de cada revisión; E.2 y E.3, consultas de solo lectura a la instalación pública desde el exterior; E.4, la comprobación interna fechada del servidor; E.5, el alcance y los límites de la verificación; E.6, las comprobaciones posteriores del 19 de diciembre de 2026; E.7, los recorridos autenticados con una cuenta de prueba en producción; y E.8, la comprobación interna del 26 de diciembre de 2026. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo, las claves públicas DKIM y los datos de la cuenta de prueba se sustituyeron por marcadores entre ángulos o se cubrieron. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
+Este anexo reúne la evidencia que respalda las afirmaciones técnicas de la memoria sobre la línea base \texttt{3120304} (sección~\ref{sec:linea_base}), sobre la revisión integrada anterior, \texttt{7ca44b3}, y sobre la versión publicada, \texttt{d73659d}. En los apartados E.2 a E.8, «línea base» designa la revisión \texttt{d73659d}, vigente cuando se hicieron esas comprobaciones. Se distinguen estos orígenes: E.1, ejecuciones en un entorno aislado sobre una copia exacta de cada revisión; E.2 y E.3, consultas de solo lectura a la instalación pública desde el exterior; E.4, la comprobación interna fechada del servidor; E.5, el alcance y los límites de la verificación; E.6, las comprobaciones posteriores del 19 de diciembre de 2026; E.7, los recorridos autenticados con una cuenta de prueba en producción; E.8, la comprobación interna del 26 de diciembre de 2026; y E.9, el ensayo de migración y el estado de producción del 29 de diciembre de 2026. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo, las claves públicas DKIM y los datos de la cuenta de prueba se sustituyeron por marcadores entre ángulos o se cubrieron. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
 
 \section*{E.1 Ejecuciones en entorno aislado}
 \addcontentsline{toc}{section}{E.1 Ejecuciones en entorno aislado}
@@ -202,7 +202,7 @@ location = /_demo-tesis { return 404; }
 \section*{E.5 Alcance y límites de la verificación}
 \addcontentsline{toc}{section}{E.5 Alcance y límites de la verificación}
 
-La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evidencia de E.1 a E.8 cubre solo en parte o que quedó fuera de ella, hasta dónde llegó la verificación y por qué.
+La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evidencia de E.1 a E.9 cubre solo en parte o que quedó fuera de ella, hasta dónde llegó la verificación y por qué.
 
 \begingroup
 \setstretch{1}
@@ -219,14 +219,15 @@ La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evid
 \textbf{Elemento} & \textbf{Alcance de la evidencia} & \textbf{Motivo} \\
 \hline
 \endhead
-Funciones integradas después de \texttt{d73659d} & Suite completa y ensayos en MariaDB sobre \texttt{7ca44b3} y \texttt{3120304} (E.1). & No se habían desplegado en la última comprobación del servidor (E.8). \\ \hline
-Migración de 46 a 50 & Un respaldo local restaurado y datos sintéticos (E.1). & El respaldo no contenía actividades, invitaciones, entregas, evaluaciones, constancias ni solicitudes en espera. No se ensayó con datos de producción. \\ \hline
+Funciones integradas después de \texttt{d73659d} & Suite completa y ensayos en MariaDB sobre \texttt{7ca44b3} y \texttt{3120304} (E.1). & El 29 de diciembre de 2026 no se habían desplegado (E.9). \\ \hline
+Migración de 46 a 51 & De 46 a 50, un respaldo local restaurado y datos sintéticos (E.1). De 46 a 51, una copia de producción restaurada en Hostinger, en un entorno aislado (E.9). & El respaldo local no contenía actividades, invitaciones, entregas, evaluaciones, constancias ni solicitudes en espera. En la copia de producción se compararon los conteos por tabla y el esquema; no se comprobó individualmente el contenido de cada fila. \\ \hline
 Acreditaciones internas & Nueve pruebas funcionales, ensayo en MariaDB, migración de la base local y revisión de las pantallas en una copia desechable (E.1). & La base local no tenía requisitos internos guardados. El aviso de cumplimiento que ve el participante se comprobó con pruebas automatizadas, no en el navegador. La función no se ha desplegado. \\ \hline
 Aprobación del pago simulado y aula de un curso con costo & El recorrido llegó hasta el registro del pago simulado (E.7, paso 5); el aula de ese curso mostró «Aula no disponible». & La aprobación corresponde a una cuenta con el permiso \texttt{pagos.verificar} del panel institucional, fuera de lo autorizado para la cuenta de prueba. \\ \hline
 Lista de espera y requisitos documentales en producción & El 26 de diciembre de 2026 estaban habilitados y el planificador ejecutaba sus tareas (E.8). & No se recorrieron con solicitudes reales; a esa hora no había ninguna en espera. \\ \hline
 Constancia interna en producción & La cuenta de prueba no encontró la opción de constancia (E.7, paso 7). & La constancia exige acreditar el curso (calificación mínima registrada de 70/100) y su emisión por una cuenta con el permiso \texttt{constancias.emitir}. \\ \hline
-Aplicación sobre la base restaurada & El ensayo de restauración del volcado en un entorno aislado comprobó tablas, filas y migraciones (E.6, comprobación 5). & No se ejecutó la aplicación contra esa base y el respaldo de \texttt{storage} estaba vacío. \\ \hline
+Aplicación sobre la base restaurada & El ensayo de restauración del volcado en un entorno aislado comprobó tablas, filas y migraciones (E.6, comprobación 5). & No se ejecutó la aplicación contra esa base y el respaldo de \texttt{storage} estaba vacío. En el ensayo del 29 de diciembre la aplicación sí respondió sobre la copia migrada, pero solo se consultaron páginas públicas (E.9). \\ \hline
 Copia del respaldo fuera del servidor & Una copia cifrada, en un solo equipo del equipo de trabajo (E.6, comprobación 4). & No existe una segunda copia ni otro medio de almacenamiento. \\ \hline
+Acceso por IPv6 & El registro AAAA se retiró provisionalmente el 29 de diciembre de 2026 (E.9). & La solución propuesta en el PR \#82 está en corrección tras una auditoría independiente. No se ha integrado ni comprobado en el servidor. \\ \hline
 Autenticación del correo & Un mensaje de verificación recibido en Gmail con \texttt{spf}, \texttt{dkim} y \texttt{dmarc} en \texttt{pass} (E.7). & El resultado corresponde a un solo mensaje y a un solo proveedor de correo; no se midió la entregabilidad. \\ \hline
 Carga, penetración y uso por participantes reales & --- & Quedan fuera del alcance de esta entrega (sección~\ref{sec:limitaciones}). \\ \hline
 \end{longtable}
@@ -438,3 +439,37 @@ recuperacion:limpiar: correctas=2 fallidas=0
 \end{lstlisting}
 
 Ese día no se realizó una validación funcional con solicitudes reales de lista de espera ni con evidencias de requisitos. El comportamiento de ambas funciones se acredita con las pruebas automatizadas y la demostración local (capítulo~\ref{cap:resultados}).
+
+\FloatBarrier
+\section*{E.9 Ensayo de migración y estado de producción del 29 de diciembre de 2026}
+\addcontentsline{toc}{section}{E.9 Ensayo de migración y estado de producción del 29 de diciembre de 2026}
+
+El 29 de diciembre de 2026 el equipo ensayó en el servidor de Hostinger la actualización de \texttt{d73659d} a \texttt{3120304} con una copia real de producción, en un entorno aislado, y proporcionó sus resultados. La tabla~\ref{tabla:ensayo_20261229} los resume. El ensayo no actualizó la instalación pública. La revisión \texttt{3120304} es la línea base ensayada, pero no necesariamente será el candidato definitivo; si cambia, habrá que repetir el ensayo con las imágenes nuevas.
+
+\begingroup
+\setstretch{1}
+\small
+\begin{longtable}{|L{3.0cm}|L{6.2cm}|L{5.6cm}|}
+\caption{Ensayo de migración y estado de producción (29 de diciembre de 2026).}\label{tabla:ensayo_20261229}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
+\hline
+\endhead
+1. Respaldo de producción (21:01:11 UTC) & Volcado de la base y archivo de \texttt{storage}, con ambas sumas SHA-256 verificadas. & La copia ensayada es de ese día. El respaldo definitivo se tomará antes de actualizar producción. \\ \hline
+2. Aislamiento del ensayo & Redes y volúmenes independientes, sin recursos externos compartidos. & El ensayo no usó la base ni los archivos de la instalación pública. \\ \hline
+3. Migración & Las cinco migraciones pendientes terminaron correctamente: de 46 a 51. & La actualización del esquema funciona con los datos que tenía producción a esa hora. \\ \hline
+4. Esquema resultante & 51 migraciones, 51 tablas, 73 claves foráneas y 23 disparadores. & Las cifras coinciden con las de la línea base (E.1). \\ \hline
+5. Datos & Los conteos por tabla de las tablas anteriores permanecieron iguales; aparecieron las seis tablas nuevas previstas. & Compara cantidades de filas, no su contenido: no se comprobó individualmente el contenido de cada fila. \\ \hline
+6. Aplicación sobre la copia & Inicio, catálogo, ingreso, registro y las fichas de los siete cursos respondieron 200. & Las páginas públicas funcionan con el esquema nuevo. No incluye recorridos con sesión iniciada, correos ni tareas programadas. \\ \hline
+7. Estado de producción & Revisión \texttt{d73659d}, 46 migraciones, cinco servicios activos y respuesta 200. & La instalación pública conservó su versión después del ensayo. \\ \hline
+8. Registro AAAA & Retirado provisionalmente; los demás registros DNS se conservaron. IPv4 respondió 200 antes y después. A las 21:52 UTC, una consulta desde el exterior no devolvió ningún registro AAAA. & La consulta externa ya no obtuvo el registro. No descarta que otros servidores DNS o equipos lo conserven en caché hasta que expire, ni demuestra que todas las visitas lleguen por IPv4. Es una medida provisional. \\ \hline
+\end{longtable}
+\endgroup
+
+El registro AAAA se retiró porque las conexiones por IPv6 llegaban a Nginx con la dirección interna de Docker, de modo que todas esas visitas compartían los mismos límites de intentos. La solución definitiva se propone en el PR \#82. Una auditoría independiente detectó en él un problema en la agrupación de direcciones IPv6 de Nginx, que está en corrección. El PR no se ha integrado ni aplicado en producción.
