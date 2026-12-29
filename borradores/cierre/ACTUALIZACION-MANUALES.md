@@ -1,6 +1,6 @@
 # Cambios en los manuales
 
-Archivo: `capitulos/anexo-trazabilidad-manuales.tex`. Actualizado el 29 de diciembre para la revisión `3120304`, que está en `main` pero todavía no en producción.
+Archivo: `capitulos/anexo-trazabilidad-manuales.tex`. Actualizado el 29 de diciembre para la revisión `3120304`, que está en `main` pero todavía no en producción. Ese día se ensayó con éxito en Hostinger, en un entorno aislado, la migración de una copia de producción. `3120304` puede no ser el candidato definitivo.
 
 ## Reparto y estado
 

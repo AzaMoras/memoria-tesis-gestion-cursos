@@ -1,6 +1,6 @@
 # Capturas por renovar después del despliegue
 
-29 de diciembre de 2026. Contrasta las figuras de la memoria provisional con las vistas y estilos de `3120304`. La última comprobación del servidor, del 26 de diciembre, registró `d73659d`. **Todas las capturas de esta lista quedan pendientes** hasta estabilizar la interfaz y completar el despliegue.
+29 de diciembre de 2026. Contrasta las figuras de la memoria provisional con las vistas y estilos de `3120304`. Ese día producción conservaba `d73659d`, con 46 migraciones. **Todas las capturas de esta lista quedan pendientes** hasta estabilizar la interfaz y completar el despliegue.
 
 ## Antes de empezar
 

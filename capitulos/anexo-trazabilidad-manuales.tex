@@ -52,7 +52,7 @@ RF-22 & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Politica\allowbreak
 
 Los manuales técnico, de despliegue, de respaldo, de coordinación académica, de instructor, de administración institucional y de superadministración describen la revisión \texttt{3120304}. El del visitante y del participante conserva la revisión \texttt{d73659d}. Cada procedimiento indica la precondición, la ruta en la interfaz o el comando, el resultado esperado y el error más común con su solución. Los nombres de menú se escriben con mayúscula inicial.
 
-\paragraph{Funciones aún no publicadas.} La instalación pública, \url{https://aulaverde.tech}, conservaba \texttt{d73659d}, con 46 migraciones, en su última comprobación, del 26 de diciembre de 2026 (Anexo~\ref{anexo:infraestructura}, E.8). La desactivación de la oferta, las versiones de las actividades y las acreditaciones internas estarán disponibles allí después de la actualización descrita en la sección~\ref{sec:manual_despliegue}. Las opciones que dependen de la configuración solo aparecen en el menú si la instalación las tiene habilitadas.
+\paragraph{Funciones aún no publicadas.} La instalación pública, \url{https://aulaverde.tech}, conservaba \texttt{d73659d}, con 46 migraciones, el 29 de diciembre de 2026 (Anexo~\ref{anexo:infraestructura}, E.9). La desactivación de la oferta, las versiones de las actividades y las acreditaciones internas estarán disponibles allí después de la actualización descrita en la sección~\ref{sec:manual_despliegue}. Las opciones que dependen de la configuración solo aparecen en el menú si la instalación las tiene habilitadas.
 
 \section{Manual técnico}
 \label{sec:manual_tecnico}
@@ -148,7 +148,7 @@ dc config --quiet
     \item \emph{Error común:} los correos quedan en cola porque se omitió el perfil \texttt{mail} al recrear los servicios. Solución: repetir la orden con \texttt{-{}-profile mail}.
 \end{enumerate}
 
-\paragraph{Estado.} Al 29 de diciembre de 2026 esta actualización no se ha aplicado. Se ensayó en una réplica local con datos ficticios, incluida la vuelta a la versión anterior, y falta ensayarla con una copia de los datos de producción. Las visitas por IPv6 llegan al servidor con una misma dirección interna y comparten los límites de intentos; la guía recomienda retirar el registro AAAA.
+\paragraph{Estado.} Al 29 de diciembre de 2026 esta actualización no se ha aplicado. Se ensayó en una réplica local con datos ficticios, incluida la vuelta a la versión anterior, y ese día se ensayó en Hostinger, en un entorno aislado, la migración de una copia real de producción, con las cifras esperadas (Anexo~\ref{anexo:infraestructura}, E.9). Si el candidato definitivo no es \texttt{3120304}, el ensayo debe repetirse con las imágenes nuevas y un respaldo reciente. El registro AAAA se retiró provisionalmente, porque las visitas por IPv6 llegaban con una misma dirección interna y compartían los límites de intentos. No debe restaurarse hasta desplegar y comprobar la solución del PR \#82, pendiente de revisión e integración.
 
 \section{Manual de respaldo y restauración}
 \label{sec:manual_respaldo}
