@@ -11,7 +11,7 @@ Cada resultado se interpreta según el entorno en el que se obtuvo. Se distingue
 \begin{itemize}
     \item \textbf{Pruebas automatizadas.} PHPUnit 12 con SQLite en memoria, descritas en la sección~\ref{sec:pruebas_validacion} y ejecutadas en un entorno aislado sobre la línea base \texttt{3120304} (sección~\ref{sec:linea_base}). Comprueban reglas, permisos y respuestas HTTP de forma repetible.
     \item \textbf{Ensayos en MariaDB.} Contenedores efímeros de MariaDB 11.8.9 con conexiones independientes. Se usaron para la concurrencia, la integridad referencial y la compatibilidad de las migraciones, que SQLite no reproduce.
-    \item \textbf{Demostración local.} Una composición Docker aislada, ejecutada el 17 de diciembre de 2026 sobre la revisión \texttt{929e117}, anterior a la línea base, con MariaDB, Nginx, PHP 8.4 y Mailpit, cargada con instituciones, cursos y cuentas ficticias. Los recorridos se hicieron mediante el navegador y solicitudes HTTP.
+    \item \textbf{Demostración local.} Una composición Docker aislada, ejecutada el 17 de diciembre de 2026 sobre la revisión \texttt{929e117}, anterior a la línea base, con MariaDB, Nginx, PHP 8.4 y Mailpit, cargada con instituciones, cursos y cuentas ficticias. Los recorridos se hicieron mediante el navegador y solicitudes HTTP. La lista de espera, los pagos simulados, los requisitos, las sesiones, las evaluaciones, las constancias y los reportes se ensayaron en una versión candidata, con cambios locales sobre esa misma revisión; no consta a qué commit corresponde. Las funciones se integraron después en el repositorio, pero no se comprobó que la versión ensayada coincida con la integrada. De la versión candidata proceden las capturas de este capítulo y la pantalla de la figura~\ref{fig:boceto_calificaciones}.
     \item \textbf{Instalación pública.} La versión publicada en \url{https://aulaverde.tech}, consultada con solicitudes de solo lectura el 18 y el 19 de diciembre de 2026, sin iniciar sesión ni enviar formularios (Anexo~\ref{anexo:infraestructura}, E.2 y E.3).
     \item \textbf{Comprobación interna del servidor.} Comprobaciones de solo lectura realizadas por el equipo por SSH en el servidor de producción el 19 de diciembre de 2026 a las 06:56:12 UTC: cortafuegos, puertos, SSH, contenedores, redes, migraciones, configuración efectiva e integridad del respaldo (Anexo~\ref{anexo:infraestructura}, E.4). Ese mismo día, más tarde, el equipo comprobó la versión de PHP, el respaldo y su copia fuera del servidor, un ensayo de restauración del volcado en un entorno aislado, los registros SPF y DMARC, el cifrado de la sesión, la publicación del aviso de privacidad y la configuración de Nginx (E.6). El 26 de diciembre de 2026, de 07:13 a 07:23 UTC, comprobó las funciones habilitadas y la ejecución del planificador (E.8). Esta memoria no incorpora credenciales, direcciones privadas ni archivos de respaldo.
     \item \textbf{Recorridos autenticados en producción.} Registro, confirmación del correo, inicio de sesión, inscripción, pago simulado y aula, recorridos el 19 de diciembre de 2026 por la noche, hora del centro de México (20 de diciembre de 2026, de 03:08 a 03:20 UTC), con una cuenta de prueba y solo por la interfaz pública (E.7). El alcance de cada fuente se resume en E.5.
@@ -38,7 +38,7 @@ Las pruebas de \texttt{GestionOfertaTest} recorren la desactivación desde el gr
 
 El alta gratuita quedó confirmada y registrada en la bitácora. En una edición con costo, el sistema reservó un lugar con el precio vigente y dejó la inscripción pendiente de pago. La repetición del alta para el mismo participante y grupo se rechazó.
 
-La cancelación exige un motivo y solo procede si la inscripción no tiene pagos verificados, entregas, asistencias ni constancia. En la demostración, la cancelación hecha desde Gestión conservó el registro en el historial del participante y retiró el acceso al aula (sección~\ref{sec:evidencia_flujo}). La sección~\ref{sec:resultados_pruebas} describe el comportamiento cuando dos solicitudes compiten por el último lugar.
+La cancelación exige un motivo y solo procede si la inscripción no tiene pagos revisados, intentos o entregas, asistencias ni constancia. En la demostración, la cancelación hecha desde Gestión conservó el registro en el historial del participante y retiró el acceso al aula (sección~\ref{sec:evidencia_flujo}). La sección~\ref{sec:resultados_pruebas} describe el comportamiento cuando dos solicitudes compiten por el último lugar.
 
 \subsection{Pagos simulados}
 
@@ -51,7 +51,7 @@ En la demostración se reservó un lugar en un grupo con costo, con un plazo de 
 \includegraphics[width=0.88\linewidth]{imagenes/demostracion/inscripcion-confirmada.png}
 \caption{Inscripción confirmada tras la revisión de un pago simulado.}
 \label{fig:res_pago}
-\par\smallskip{\footnotesize Fuente: demostración local con datos ficticios.\par}
+\par\smallskip{\footnotesize Fuente: demostración local de una versión candidata con cambios locales y datos ficticios.\par}
 \end{figure}
 
 \subsection{Lista de espera y requisitos de ingreso}
@@ -79,7 +79,7 @@ En la demostración, la coordinación programó una sesión virtual para un grup
 \includegraphics[width=0.88\linewidth]{imagenes/demostracion/agenda-instructor.png}
 \caption{Agenda del instructor con la sesión del grupo asignado.}
 \label{fig:res_agenda}
-\par\smallskip{\footnotesize Fuente: demostración local con datos ficticios.\par}
+\par\smallskip{\footnotesize Fuente: demostración local de una versión candidata con cambios locales y datos ficticios.\par}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -87,7 +87,7 @@ En la demostración, la coordinación programó una sesión virtual para un grup
 \includegraphics[width=0.88\linewidth]{imagenes/demostracion/avisos-academicos.png}
 \caption{Avisos de la cuenta participante después de la emisión de la constancia.}
 \label{fig:res_avisos}
-\par\smallskip{\footnotesize Fuente: demostración local con datos ficticios.\par}
+\par\smallskip{\footnotesize Fuente: demostración local de una versión candidata con cambios locales y datos ficticios.\par}
 \end{figure}
 
 \subsection{Reforzamiento}
@@ -117,7 +117,7 @@ El 27 de diciembre se corrigieron dos resultados (PR \#78). Los grupos inactivos
 \includegraphics[width=0.88\linewidth]{imagenes/demostracion/ocupacion-json.png}
 \caption{Indicadores de ocupación obtenidos del endpoint JSON.}
 \label{fig:res_ocupacion}
-\par\smallskip{\footnotesize Fuente: demostración local con datos ficticios.\par}
+\par\smallskip{\footnotesize Fuente: demostración local de una versión candidata con cambios locales y datos ficticios.\par}
 \end{figure}
 
 \section{Resultados de seguridad y control de acceso}
