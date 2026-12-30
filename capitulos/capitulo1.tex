@@ -17,16 +17,16 @@ La formación es exclusivamente virtual. Las sedes que se registran en el sistem
 
 El escenario que motivó el proyecto, identificado por el equipo durante el análisis, es el de un centro que coordina su oferta virtual con herramientas de uso general. La convocatoria se difunde por redes sociales o mensajería. Las solicitudes llegan por mensaje o por correo. Los comprobantes de pago se guardan como archivos adjuntos y la ocupación de cada grupo se anota en una hoja de cálculo. Los materiales se comparten mediante enlaces y las calificaciones se registran en otro documento.
 
-En este proceso, cada decisión requiere cotejar varias fuentes. Para confirmar una inscripción, el personal revisa el mensaje del aspirante, busca su comprobante y consulta la hoja de cupos. Si dos personas consultan el último lugar antes de actualizar la hoja, ambas pueden asignarlo. Si una cancelación no se registra a tiempo, el lugar queda vacío mientras otros aspirantes esperan. La descripción anterior no procede de una medición en una organización concreta. Corresponde al proceso tipo que el sistema busca sustituir y se utilizó para derivar los requisitos del capítulo~\ref{cap:desarrollo}.
+En este proceso, cada decisión requiere cotejar varias fuentes. Para confirmar una inscripción, el personal revisa el mensaje del aspirante, busca su comprobante y consulta la hoja de cupos. Si dos personas consultan el último lugar antes de actualizar la hoja, ambas pueden asignarlo. Si una cancelación no se registra a tiempo, el lugar queda vacío mientras otros aspirantes esperan. Esta descripción no procede de una medición en una organización concreta: corresponde al proceso tipo que el sistema busca sustituir y se utilizó para derivar los requisitos del capítulo~\ref{cap:desarrollo}.
 
 \section{Antecedentes}
 \label{sec:antecedentes}
 
-La capacitación en línea se ha extendido como una forma de atender a personas que se encuentran lejos de los centros educativos, aunque depende del acceso a la conectividad y de las condiciones de uso de la tecnología \cite{unesco2023technology}. En este ámbito existen plataformas consolidadas. Los sistemas de gestión del aprendizaje, como Moodle y Open edX, organizan contenidos, actividades, evaluaciones y matrícula \cite{moodle2024enrolment,openedx2024platform}. Los programas institucionales, como Cisco Networking Academy y Capacítate para el Empleo, ofrecen catálogos de cursos en línea a gran escala \cite{cisco2024netacad,fundacion2024capacitate}. El capítulo~\ref{cap:marco} compara sus funciones con las de Aula Verde.
+En el ámbito de la capacitación en línea existen plataformas consolidadas. Los sistemas de gestión del aprendizaje, como Moodle y Open edX, organizan contenidos, actividades, evaluaciones y matrícula \cite{moodle2024enrolment,openedx2024platform}. Los programas institucionales, como Cisco Networking Academy y Capacítate para el Empleo, ofrecen catálogos de cursos en línea a gran escala \cite{cisco2024netacad,fundacion2024capacitate}. El capítulo~\ref{cap:marco} compara sus funciones con las de Aula Verde.
 
 Estas plataformas están pensadas para organizaciones que pueden instalarlas, configurarlas y mantenerlas, o bien forman parte de programas propios de una institución. Un centro pequeño que solo necesita publicar su oferta, controlar sus cupos y dar seguimiento a sus participantes suele recurrir a las herramientas de uso general descritas en la sección anterior.
 
-El proyecto se planteó con objetivos aprobados por el comité asesor. Su desarrollo inició en octubre de 2026 en un repositorio público de GitHub y se organizó en incrementos, cada uno asociado a Issues y solicitudes de integración (\textit{pull requests}). El capítulo~\ref{cap:desarrollo} describe esa metodología.
+El proyecto se planteó con objetivos aprobados por el comité asesor. Su desarrollo comenzó en octubre de 2026 en un repositorio público de GitHub y se organizó en incrementos, cada uno asociado a Issues y solicitudes de integración (\textit{pull requests}). El capítulo~\ref{cap:desarrollo} describe esa metodología.
 
 \section{Planteamiento del problema}
 \label{sec:problema}
@@ -52,11 +52,11 @@ Desde el punto de vista técnico, una capa de servicios permite reunir las opera
 
 Para el equipo, el proyecto integra los conocimientos de la carrera y de la microcredencial: análisis de requisitos, modelado relacional, desarrollo web, seguridad, contenedores y la publicación de un servicio en Internet con HTTPS. La definición de responsabilidades y criterios de aceptación facilita, además, verificar cada requisito \cite{sommerville2011software}.
 
-\section{Objetivo General}
+\section{Objetivo general}
 
 Desarrollar un sistema web de gestión de cursos e inscripciones en línea para la optimización de los procesos académicos y administrativos de instituciones de capacitación, mediante el framework Laravel, una base de datos MariaDB y una arquitectura Modelo-Vista-Controlador (MVC) complementada con una capa de servicios y mecanismos de control de acceso basados en roles y permisos.
 
-\section{Objetivos Específicos}
+\section{Objetivos específicos}
 
 \begin{enumerate}
 
@@ -93,7 +93,7 @@ El alcance corresponde a la línea base de la entrega descrita en la sección~\r
 
 \begin{itemize}
     \item \textbf{Portal público.} Inicio, catálogo con búsqueda y filtros, ficha de cada curso, información de contacto y horario de atención, y aviso de privacidad.
-    \item \textbf{Cuentas y acceso.} Autorregistro de participantes, inicio y cierre de sesión con límite de intentos, verificación del correo, activable por configuración, y recuperación de la contraseña mediante códigos temporales enviados por correo, y alta del personal mediante invitaciones de un solo uso. Las cuentas administrativas no se crean mediante el registro público.
+    \item \textbf{Cuentas y acceso.} Autorregistro de participantes; inicio y cierre de sesión con límite de intentos; verificación del correo, activable por configuración, y recuperación de la contraseña, ambas mediante códigos temporales enviados por correo; y alta del personal mediante invitaciones de un solo uso. Las cuentas administrativas no se crean desde el registro público.
     \item \textbf{Roles y permisos.} Superadministrador, Administrador, Coordinador, Instructor y Participante. La autorización combina el rol, el permiso, la institución y la titularidad del registro, y se comprueba en el servidor.
     \item \textbf{Oferta educativa.} Categorías, cursos, ediciones y grupos con estados de publicación, cupo y fechas, que pueden desactivarse sin borrar su historial, y módulos con materiales por enlace.
     \item \textbf{Inscripción.} Inscripción gratuita con control transaccional del cupo, reserva con pago administrativo simulado, requisitos con entrega y revisión de evidencias o con reconocimiento automático de acreditaciones internas, lista de espera con oferta de lugares y cancelación con conservación del historial.
@@ -108,8 +108,8 @@ El alcance corresponde a la línea base de la entrega descrita en la sección~\r
 \begin{itemize}
     \item \textbf{Modalidad.} La formación es exclusivamente virtual. Quedan fuera la administración de aulas físicas, la asistencia presencial y los inventarios o préstamos de equipo.
     \item \textbf{Pagos.} Los pagos son simulados o administrativos. El sistema registra referencias y comprobantes y permite su revisión manual, pero no se conecta con una pasarela de pago ni realiza cobros automáticos.
-    \item \textbf{Funciones configurables.} El pago simulado, la lista de espera y los requisitos documentales se activan mediante opciones de configuración, de modo que cada instalación habilita solo los procesos que utiliza. Las tres funciones están implementadas y se validaron con pruebas automatizadas y en la demostración local. En la instalación pública, la comprobación interna del 19 de diciembre de 2026 registró habilitado el pago simulado y desactivados la lista de espera y los requisitos documentales (Anexo~\ref{anexo:infraestructura}, E.4); la del 26 de diciembre registró habilitadas las tres funciones (E.8). La lista de espera y los requisitos documentales no se han validado en producción con solicitudes reales.
-    \item \textbf{Versión publicada.} El 29 de diciembre de 2026, la instalación pública conservaba la revisión \texttt{d73659d} (E.9). La normalización del esquema, el versionado de actividades, la desactivación de la oferta, el reconocimiento de acreditaciones internas, las correcciones de los reportes, la actualización de dependencias del 27 de diciembre y los cambios de interfaz posteriores se validaron en entornos aislados, no en producción. Ese día se ensayó la migración del esquema con una copia de los datos de producción, sin modificar la instalación pública.
+    \item \textbf{Funciones configurables.} El pago simulado, la lista de espera y los requisitos documentales se activan por configuración, de modo que cada instalación habilita solo los procesos que utiliza. Se validaron con pruebas automatizadas y en la demostración local. El 26 de diciembre de 2026 las tres estaban habilitadas en la instalación pública (Anexo~\ref{anexo:infraestructura}, E.8), pero la lista de espera y los requisitos documentales no se han validado allí con solicitudes reales.
+    \item \textbf{Versión publicada.} El 29 de diciembre de 2026 la instalación pública conservaba la revisión \texttt{d73659d}, anterior a la línea base. Las funciones y correcciones posteriores, entre ellas el versionado de actividades, la desactivación de la oferta y las acreditaciones internas, se validaron en entornos aislados, no en producción. La actualización se ensayó ese día con una copia de los datos de producción, sin modificar la instalación pública (E.9).
     \item \textbf{Oferta y actividades.} La interfaz no permite reactivar una categoría, un curso, una edición o un grupo desactivado. El versionado comprende las actividades y sus criterios, no los módulos ni los materiales (sección~\ref{sec:backend_evaluaciones}).
     \item \textbf{Prerrequisitos.} Los requisitos de ingreso se acreditan con evidencias revisadas por la institución o con acreditaciones obtenidas en Aula Verde dentro de la misma institución. El sistema no reconoce automáticamente acreditaciones de otras instituciones ni evalúa la afinidad entre los contenidos de dos cursos: autorizar esa equivalencia es una decisión administrativa. La acreditación de prerrequisitos mediante un examen diagnóstico queda fuera del alcance de la versión entregada.
     \item \textbf{Constancias.} Las constancias son internas de la institución que imparte el curso y no tienen validez oficial ante autoridades educativas.
