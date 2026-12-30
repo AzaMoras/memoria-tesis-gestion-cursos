@@ -1,7 +1,7 @@
 \chapter{Evidencia de infraestructura}
 \label{anexo:infraestructura}
 
-Este anexo reúne la evidencia que respalda las afirmaciones técnicas de la memoria sobre la línea base \texttt{3120304} (sección~\ref{sec:linea_base}), sobre la revisión integrada anterior, \texttt{7ca44b3}, y sobre la versión publicada, \texttt{d73659d}. En los apartados E.2 a E.8, «línea base» designa la revisión \texttt{d73659d}, vigente cuando se hicieron esas comprobaciones. Se distinguen estos orígenes: E.1, ejecuciones en un entorno aislado sobre una copia exacta de cada revisión; E.2 y E.3, consultas de solo lectura a la instalación pública desde el exterior; E.4, la comprobación interna fechada del servidor; E.5, el alcance y los límites de la verificación; E.6, las comprobaciones posteriores del 19 de diciembre de 2026; E.7, los recorridos autenticados con una cuenta de prueba en producción; E.8, la comprobación interna del 26 de diciembre de 2026; y E.9, el ensayo de migración y el estado de producción del 29 de diciembre de 2026. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo, las claves públicas DKIM y los datos de la cuenta de prueba se sustituyeron por marcadores entre ángulos o se cubrieron. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
+Este anexo reúne la evidencia técnica de la memoria sobre la línea base \texttt{3120304} (sección~\ref{sec:linea_base}), sobre la revisión integrada anterior, \texttt{7ca44b3}, y sobre la versión publicada, \texttt{d73659d}. En los apartados E.2 a E.8, «línea base» designa la revisión \texttt{d73659d}, vigente cuando se hicieron esas comprobaciones. Se distinguen estos orígenes: E.1, ejecuciones en un entorno aislado sobre una copia exacta de cada revisión; E.2 y E.3, consultas de solo lectura a la instalación pública desde el exterior; E.4, la comprobación interna fechada del servidor; E.5, el alcance y los límites de la verificación; E.6, las comprobaciones posteriores del 19 de diciembre de 2026; E.7, los recorridos autenticados con una cuenta de prueba en producción; E.8, la comprobación interna del 26 de diciembre de 2026; y E.9, el ensayo de migración y el estado de producción del 29 de diciembre de 2026. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo, las claves públicas DKIM y los datos de la cuenta de prueba se sustituyeron por marcadores entre ángulos o se cubrieron. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
 
 \section*{E.1 Ejecuciones en entorno aislado}
 \addcontentsline{toc}{section}{E.1 Ejecuciones en entorno aislado}
@@ -62,7 +62,7 @@ Los registros completos se conservan en la carpeta \texttt{evidencias/\allowbrea
 
 \subsection*{Versión publicada (\texttt{d73659d}, 18 de diciembre de 2026)}
 
-Se obtuvo una copia de la revisión \texttt{d73659d} y se comprobó que sus 512 archivos versionados coinciden byte a byte con el árbol de esa revisión. Sobre ella se ejecutaron la suite completa con SQLite en memoria, las auditorías de dependencias, las migraciones y el Seeder de demostración en un contenedor desechable de MariaDB 11.8.9, el script de integridad referencial y el ensayo de concurrencia del repositorio. Ninguna de estas ejecuciones se realizó en el servidor de producción.
+Se obtuvo una copia de la revisión \texttt{d73659d} y se comprobó que sus 512 archivos versionados coinciden byte a byte con el árbol de esa revisión. Sobre ella se ejecutaron la suite completa con SQLite en memoria, las auditorías de dependencias, las migraciones y el \emph{seeder} de demostración en un contenedor desechable de MariaDB 11.8.9, el script de integridad referencial y el ensayo de concurrencia del repositorio. Ninguna de estas ejecuciones se realizó en el servidor de producción.
 
 \lstinputlisting[caption={Contexto de ejecución.},label={lst:e1_contexto}]{evidencias/linea-base-d73659d/00-contexto.txt}
 
@@ -158,6 +158,7 @@ El 19 de diciembre de 2026 a las 06:56:12 UTC (00:56:12, hora del centro de Méx
 \textbf{Resultado} & \textbf{Comprobación} & \textbf{Qué demuestra} \\
 \hline
 \endfirsthead
+\multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Resultado} & \textbf{Comprobación} & \textbf{Qué demuestra} \\
@@ -214,6 +215,7 @@ La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evid
 \textbf{Elemento} & \textbf{Alcance de la evidencia} & \textbf{Motivo} \\
 \hline
 \endfirsthead
+\multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Elemento} & \textbf{Alcance de la evidencia} & \textbf{Motivo} \\
@@ -227,7 +229,7 @@ Lista de espera y requisitos documentales en producción & El 26 de diciembre de
 Constancia interna en producción & La cuenta de prueba no encontró la opción de constancia (E.7, paso 7). & La constancia exige acreditar el curso (calificación mínima registrada de 70/100) y su emisión por una cuenta con el permiso \texttt{constancias.emitir}. \\ \hline
 Aplicación sobre la base restaurada & El ensayo de restauración del volcado en un entorno aislado comprobó tablas, filas y migraciones (E.6, comprobación 5). & No se ejecutó la aplicación contra esa base y el respaldo de \texttt{storage} estaba vacío. En el ensayo del 29 de diciembre la aplicación sí respondió sobre la copia migrada, pero solo se consultaron páginas públicas (E.9). \\ \hline
 Copia del respaldo fuera del servidor & Una copia cifrada, en un solo equipo del equipo de trabajo (E.6, comprobación 4). & No existe una segunda copia ni otro medio de almacenamiento. \\ \hline
-Acceso por IPv6 & El registro AAAA se retiró provisionalmente el 29 de diciembre de 2026 (E.9). & La solución propuesta en el PR \#82 está en corrección tras una auditoría independiente. No se ha integrado ni comprobado en el servidor. \\ \hline
+Acceso por IPv6 & El registro AAAA se retiró provisionalmente el 29 de diciembre de 2026 (E.9). & La corrección (PR \#82, \texttt{f07e1f9}) se integró después de la línea base y se comprobó en un entorno aislado. No se ha aplicado ni comprobado en el servidor. \\ \hline
 Autenticación del correo & Un mensaje de verificación recibido en Gmail con \texttt{spf}, \texttt{dkim} y \texttt{dmarc} en \texttt{pass} (E.7). & El resultado corresponde a un solo mensaje y a un solo proveedor de correo; no se midió la entregabilidad. \\ \hline
 Carga, penetración y uso por participantes reales & --- & Quedan fuera del alcance de esta entrega (sección~\ref{sec:limitaciones}). \\ \hline
 \end{longtable}
@@ -248,6 +250,7 @@ Las comprobaciones de esta sección se realizaron el 19 de diciembre de 2026, de
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Fecha y hora} & \textbf{Qué demuestra y qué no} \\
 \hline
 \endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Fecha y hora} & \textbf{Qué demuestra y qué no} \\
@@ -277,6 +280,7 @@ archivo 7z      b09c8a7a1d92d230a02c742a21a8d1d8f99cf36a8914932f5b4e8c66fc66928a
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Fecha y hora} & \textbf{Qué demuestra y qué no} \\
 \hline
 \endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Fecha y hora} & \textbf{Qué demuestra y qué no} \\
@@ -309,6 +313,7 @@ La franja superior de cada captura se añadió después con la URL de la pestañ
 \textbf{Paso} & \textbf{Hora UTC} & \textbf{Resultado} & \textbf{Figura} \\
 \hline
 \endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Paso} & \textbf{Hora UTC} & \textbf{Resultado} & \textbf{Figura} \\
@@ -413,6 +418,7 @@ El 26 de diciembre de 2026, entre las 07:13 y las 07:23 UTC (de 01:13 a 01:23, h
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
 \hline
 \endfirsthead
+\multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
@@ -456,6 +462,7 @@ El 29 de diciembre de 2026 el equipo ensayó en el servidor de Hostinger la actu
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
 \hline
 \endfirsthead
+\multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
@@ -472,4 +479,4 @@ El 29 de diciembre de 2026 el equipo ensayó en el servidor de Hostinger la actu
 \end{longtable}
 \endgroup
 
-El registro AAAA se retiró porque las conexiones por IPv6 llegaban a Nginx con la dirección interna de Docker, de modo que todas esas visitas compartían los mismos límites de intentos. La solución definitiva se propone en el PR \#82. Una auditoría independiente detectó en él un problema en la agrupación de direcciones IPv6 de Nginx, que está en corrección. El PR no se ha integrado ni aplicado en producción.
+El registro AAAA se retiró porque las conexiones por IPv6 llegaban a Nginx con la dirección interna de Docker, de modo que todas esas visitas compartían los mismos límites de intentos. La corrección se integró ese mismo día en la rama principal (PR \#82, \texttt{f07e1f9}), posterior a la línea base. Con ella, los límites se aplican a cada dirección IPv4 o a cada red \texttt{/64} de IPv6. No se ha aplicado en producción y el registro AAAA sigue retirado.

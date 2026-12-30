@@ -80,7 +80,7 @@ docker compose exec -T app php scripts/check-mariadb.php
 \end{enumerate}
 \end{sloppypar}
 
-\paragraph{Datos de demostración.} El seeder \texttt{Demostracion\allowbreak{}Seeder} crea instituciones, cuentas y cursos ficticios. Exige \texttt{AULA\_VERDE\_DEMO\_SEED=1} y una base aislada: un archivo SQLite nuevo o un esquema de MariaDB llamado \texttt{aula\_demo\_seeder}. Repetirlo no duplica los registros. Los comandos están en \texttt{docs/DEMO\_SEEDER.md}. No debe ejecutarse sobre una base con datos reales.
+\paragraph{Datos de demostración.} El \emph{seeder} \texttt{Demostracion\allowbreak{}Seeder} crea instituciones, cuentas y cursos ficticios. Exige \texttt{AULA\_VERDE\_DEMO\_SEED=1} y una base aislada: un archivo SQLite nuevo o un esquema de MariaDB llamado \texttt{aula\_demo\_seeder}. Repetirlo no duplica los registros. Los comandos están en \texttt{docs/DEMO\_SEEDER.md}. No debe ejecutarse sobre una base con datos reales.
 
 \paragraph{Pruebas.} Desde PowerShell, en la raíz del repositorio, los comandos siguientes construyen una imagen de pruebas y ejecutan la suite sin red y sin usar los volúmenes de la aplicación:
 \begin{lstlisting}[numbers=none,upquote=true]
@@ -148,7 +148,7 @@ dc config --quiet
     \item \emph{Error común:} los correos quedan en cola porque se omitió el perfil \texttt{mail} al recrear los servicios. Solución: repetir la orden con \texttt{-{}-profile mail}.
 \end{enumerate}
 
-\paragraph{Estado.} Al 29 de diciembre de 2026 esta actualización no se ha aplicado. Se ensayó en una réplica local con datos ficticios, incluida la vuelta a la versión anterior, y ese día se ensayó en Hostinger, en un entorno aislado, la migración de una copia real de producción, con las cifras esperadas (Anexo~\ref{anexo:infraestructura}, E.9). Si el candidato definitivo no es \texttt{3120304}, el ensayo debe repetirse con las imágenes nuevas y un respaldo reciente. El registro AAAA se retiró provisionalmente, porque las visitas por IPv6 llegaban con una misma dirección interna y compartían los límites de intentos. No debe restaurarse hasta desplegar y comprobar la solución del PR \#82, que está en corrección tras una auditoría independiente y no se ha integrado.
+\paragraph{Estado.} Al 29 de diciembre de 2026 esta actualización no se ha aplicado. Se ensayó en una réplica local con datos ficticios, incluida la vuelta a la versión anterior, y en Hostinger, en un entorno aislado, con una copia de producción (Anexo~\ref{anexo:infraestructura}, E.9). Si el candidato definitivo no es \texttt{3120304}, el ensayo debe repetirse con las imágenes nuevas y un respaldo reciente. El registro AAAA está retirado y no debe restaurarse hasta desplegar la corrección del acceso por IPv6 y comprobarla en el servidor.
 
 \section{Manual de respaldo y restauración}
 \label{sec:manual_respaldo}
