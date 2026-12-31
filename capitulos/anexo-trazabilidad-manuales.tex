@@ -50,7 +50,7 @@ RF-22 & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Politica\allowbreak
 \chapter{Manuales de Aula Verde}
 \label{anexo:manuales-demo}
 
-Los manuales técnico, de despliegue, de respaldo, de coordinación académica, de instructor, de administración institucional y de superadministración describen la revisión \texttt{3120304}. El del visitante y del participante conserva la revisión \texttt{d73659d}. Cada procedimiento indica la precondición, la ruta en la interfaz o el comando, el resultado esperado y el error más común con su solución. Los nombres de menú se escriben con mayúscula inicial.
+Los manuales técnico, de despliegue, de respaldo, de coordinación académica, de instructor, de administración institucional y de superadministración describen la revisión \texttt{3120304}. El del visitante y del participante describe la revisión \texttt{41ede30}. Cada procedimiento indica la precondición, la ruta en la interfaz o el comando, el resultado esperado y el error más común con su solución. Los nombres de menú se escriben con mayúscula inicial.
 
 \paragraph{Funciones aún no publicadas.} La instalación pública, \url{https://aulaverde.tech}, conservaba \texttt{d73659d}, con 46 migraciones, el 29 de diciembre de 2026 (Anexo~\ref{anexo:infraestructura}, E.9). La desactivación de la oferta, las versiones de las actividades y las acreditaciones internas estarán disponibles allí después de la actualización descrita en la sección~\ref{sec:manual_despliegue}. Las opciones que dependen de la configuración solo aparecen en el menú si la instalación las tiene habilitadas.
 
@@ -180,16 +180,56 @@ dc config --quiet
 \end{enumerate}
 
 \section{Manual del visitante y del participante}
+\label{sec:manual_participante}
 
 \begin{enumerate}
-    \item \textbf{Consultar la oferta.} \emph{Ruta:} Cursos. Filtrar por nombre, categoría o modalidad. \emph{Resultado:} la ficha muestra objetivos, fechas, costo, cupo y requisitos.
-    \item \textbf{Crear la cuenta.} \emph{Ruta:} Crear cuenta. Capturar nombre, correo y una contraseña de al menos 12 caracteres. \emph{Resultado:} la sesión se inicia con perfil de Participante. Si la instalación exige verificar el correo, introducir el código recibido. \emph{Error común:} respuesta de demasiados intentos (HTTP 429) tras varios envíos seguidos; esperar un minuto.
-    \item \textbf{Recuperar la contraseña.} \emph{Ruta:} Iniciar sesión, enlace de recuperación. Solicitar el código y escribirlo en el formulario \say{Ya tengo un código}. \emph{Error común:} el código venció (30 minutos); solicitar otro después de 60 segundos.
-    \item \textbf{Inscribirse.} \emph{Precondición:} sesión iniciada y grupo con plazo abierto. \emph{Ruta:} ficha del curso, botón del grupo, confirmación. Si el curso exige requisitos, entregar la evidencia en PDF, JPG o PNG de hasta 5 MB. \emph{Resultado:} en un curso gratuito la inscripción se confirma; en uno con costo se reserva el lugar y se registra la referencia del pago simulado. \emph{Errores comunes:} \say{El grupo ya no tiene lugares disponibles} (otro participante ocupó el último lugar) y \say{Ya tienes historial de inscripción en este grupo} (no se admite reinscribirse en el mismo grupo).
-    \item \textbf{Lista de espera.} \emph{Precondición:} grupo lleno y función habilitada en la instalación. Solicitar el lugar y aceptar la oferta desde los avisos antes de que venza.
-    \item \textbf{Estudiar.} \emph{Ruta:} Mis cursos, Aula. Consultar materiales, presentar prácticas, entregar actividades y presentar las evaluaciones finales. \emph{Resultado:} si se agotan los intentos sin aprobar, el módulo pasa a reforzamiento; al acreditar las actividades indicadas se abre un nuevo ciclo.
-    \item \textbf{Constancia y cancelación.} Descargar la constancia desde el aula cuando haya sido emitida. Para cancelar, abrir la confirmación y escribir el motivo. \emph{Error común:} \say{Esta inscripción tiene historial académico o pagos revisados y no se puede cancelar}.
+    \item \textbf{Consultar la oferta.} \emph{Ruta:} desde Inicio, abrir Cursos. Escribir el nombre del curso o elegir categoría o modalidad. Pulsar \say{Buscar cursos} y luego \say{Ver detalles}. \emph{Resultado:} la ficha del curso muestra ediciones abiertas, fechas y horas en la zona indicada, precio, capacidad máxima registrada (que no equivale a plazas disponibles), horarios de sesiones virtuales en modalidad acompañada, objetivos y requisitos. Cuando existe un requisito académico interno, la ficha indica qué curso, edición, grupo o módulo previo y qué revisiones de actividades acepta cada alternativa. Si la sesión está iniciada, muestra \say{Cumples este requisito.} o \say{Todavía no cumples este requisito.} (Figuras~\ref{fig:manual_req_sin_sesion}, \ref{fig:manual_req_cumple} y \ref{fig:manual_req_no_cumple}); si existen varias alternativas, basta con cumplir una en una misma inscripción de origen.
+    \item \textbf{Crear la cuenta, iniciar y cerrar sesión.} En Crear cuenta, escribir el nombre y el correo. Elegir una contraseña de al menos 12 caracteres con mayúsculas, minúsculas, números y símbolos. Repetirla y pulsar Crear cuenta. La sesión se inicia con perfil de Participante. Si se solicita verificar el correo, introducir el código y pulsar \say{Confirmar mi correo} o seguir el enlace recibido, según la configuración. Si el mensaje no llega, revisar el correo no deseado y pulsar \say{Reenviar correo de verificación}. Para salir, pulsar Cerrar sesión en la barra superior. Para volver, elegir Iniciar sesión e introducir el correo y la contraseña.
+    \item \textbf{Recuperar la contraseña.} Si la recuperación está habilitada, en Iniciar sesión elegir \say{¿Olvidaste tu contraseña?}, escribir el correo y pulsar \say{Solicitar código}. En \say{Ya tengo un código}, introducir el correo y el código, escribir la nueva contraseña dos veces y pulsar \say{Guardar contraseña}. Iniciar sesión con la nueva contraseña. Si el código vence, solicitar otro. Por defecto dura 30 minutos y deben transcurrir 60 segundos entre solicitudes.
+    \item \textbf{Cumplir los requisitos.} Con la sesión iniciada, revisar en la ficha qué pide la institución para cada requisito obligatorio.
+    \begin{itemize}
+        \item \textbf{Evidencia documental.} Abrir \say{Entregar o consultar evidencias de requisitos}, adjuntar un PDF, JPG o PNG de hasta 5~MB por requisito y pulsar \say{Entregar evidencia}. Consultar allí la decisión de la institución antes de inscribirse.
+        \item \textbf{Acreditación interna.} Si se aprobó el curso o módulo indicado en Aula Verde en la misma institución, no se entrega archivo. El sistema comprueba la acreditación al inscribirse y al confirmar el pago. Si no la reconoce, comprobar que la inscripción de origen no esté cancelada y que la revisión aprobada esté autorizada. Los módulos de grupos distintos no se suman. En caso de duda, contactar a la institución.
+    \end{itemize}
+    \item \textbf{Inscribirse.} Con los requisitos cumplidos y el plazo abierto, elegir el grupo en la ficha y marcar la casilla de confirmación. Pulsar \say{Inscribirme gratis} para confirmar la inscripción gratuita. Si ya no hay lugares, consultar la lista de espera. Si ya se tiene historial de inscripción en el grupo, elegir otro.
+    \item \textbf{Registrar un pago simulado.} Si la instalación lo permite, pulsar \say{Reservar para pago simulado} en el grupo con costo. En Mis cursos, abrir \say{Consultar pago simulado}, marcar la confirmación sin cargo monetario y pulsar \say{Registrar pago simulado}. El pago es ficticio. Para acceder al aula, la institución debe aprobarlo antes de que venza la reserva. En la demostración de las figuras esta opción está deshabilitada.
+    \item \textbf{Lista de espera.} \emph{Precondición:} grupo lleno y función habilitada en la instalación. \emph{Ruta:} en la ficha, pulsar \say{Solicitar lugar en lista de espera}. En Mis cursos, abrir \say{Consultar lista de espera}. \emph{Resultado:} si se libera un cupo, elegir \say{Aceptar oferta} o \say{Rechazar oferta} cuando aparezca la oferta. La oferta vence a las 24 horas; además, si termina el plazo de inscripción del grupo, las solicitudes pendientes vencen automáticamente y no se envía un aviso.
+    \item \textbf{Estudiar, presentar actividades y consultar vigencia.} \emph{Ruta:} Mis cursos, \say{Entrar al aula} (materiales por módulo y sesiones virtuales en hora de Ciudad de México cuando el curso es acompañado y tiene vigencia) y \say{Actividades y resultados}. Antes de responder cualquier actividad es necesario pulsar \textbf{Iniciar intento} (Figura~\ref{fig:manual_iniciar_intento}); cuando la actividad tiene límite de tiempo, este comienza a correr desde ese momento, y cada intento conserva sus preguntas aunque posteriormente se publique otra versión de la actividad. Las entregas admiten texto, enlace HTTPS, cuestionario o archivo PDF, JPG o PNG de hasta 5~MB mediante \say{Enviar entrega}. \emph{Resultado:} consultar en el historial la calificación sobre el puntaje máximo de la versión y la retroalimentación, si la hay. Si se agotan los intentos de la evaluación final sin aprobar, el módulo pasa a reforzamiento para habilitar un nuevo ciclo al acreditar las actividades indicadas. En ediciones con vigencia limitada, el acceso corre desde que Administración lo activa y puede admitir una prórroga gratuita opcional desde Mis cursos; vencer no borra el progreso ni el historial.
+    \item \textbf{Constancia y cancelación.} \emph{Ruta:} en \say{Actividades y resultados}, pulsar \say{Descargar constancia PDF} cuando haya sido emitida. Para cancelar, abrir \say{Cancelar inscripción} en Mis cursos, revisar el resumen, escribir el motivo, marcar la casilla y pulsar \say{Confirmar cancelación}. Se libera el lugar y se conserva el historial. \emph{Restricción:} haber iniciado un intento en cualquier actividad impide cancelar la inscripción, incluso si la entrega todavía no se ha enviado. \emph{Error común:} \say{Esta inscripción tiene historial académico o pagos revisados y no se puede cancelar}.
 \end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 95bp 0 0,clip]{imagenes/evidencias/manual-participante-20261231/ficha-requisito-interno-sin-sesion.png}
+\caption{Ficha pública del curso con un requisito académico interno sin sesión iniciada.}
+\label{fig:manual_req_sin_sesion}
+\par\smallskip{\footnotesize Fuente: demostración local aislada (\texttt{DemostracionSeeder}), revisión \texttt{41ede30}, 31 de diciembre de 2026.\par}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 501bp 565bp 95bp,clip]{imagenes/evidencias/manual-participante-20261231/ficha-requisito-interno-cumple.png}
+\caption{Ficha del curso con participante que cumple el requisito académico interno.}
+\label{fig:manual_req_cumple}
+\par\smallskip{\footnotesize Fuente: demostración local aislada (\texttt{DemostracionSeeder}), revisión \texttt{41ede30}, 31 de diciembre de 2026.\par}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 501bp 565bp 95bp,clip]{imagenes/evidencias/manual-participante-20261231/ficha-requisito-interno-no-cumple.png}
+\caption{Ficha del curso con participante que todavía no cumple el requisito académico interno.}
+\label{fig:manual_req_no_cumple}
+\par\smallskip{\footnotesize Fuente: demostración local aislada (\texttt{DemostracionSeeder}), revisión \texttt{41ede30}, 31 de diciembre de 2026.\par}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 287bp 500bp 82bp,clip]{imagenes/evidencias/manual-participante-20261231/iniciar-intento-actividad.png}
+\caption{Inicio de un intento de evaluación con un límite de 30 minutos.}
+\label{fig:manual_iniciar_intento}
+\par\smallskip{\footnotesize Fuente: demostración local aislada (\texttt{DemostracionSeeder}), revisión \texttt{41ede30}, 31 de diciembre de 2026.\par}
+\end{figure}
+\FloatBarrier
 
 \section{Manual de coordinación académica}
 \label{sec:manual_coordinacion}
