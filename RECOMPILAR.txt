@@ -1,4 +1,4 @@
-﻿Fuentes de Aula Verde, 18 de diciembre de 2026
+﻿Fuentes de la memoria de Aula Verde
 
 Requisitos: una distribución TeX Live o TinyTeX con latexmk, pdfLaTeX, Biber,
 babel español, biblatex, TikZ, longtable, tabularx, graphicx y pdfpages.
@@ -9,9 +9,10 @@ La memoria usa las rutas relativas de este directorio.
 3. pdflatex -interaction=nonstopmode -halt-on-error -jobname=Aula-Verde-Portada-Empastado portada-empastado.tex
 
 El segundo paso extrae la hoja de autorizacion de impresion (pagina II) del PDF principal.
-El interior usa papel Carta. La cubierta separada mide 250 x 290 mm.
+El interior usa papel Carta. La cubierta separada mide 250 x 290 mm y usa
+una sola tinta, para el grabado en dorado.
 
 4. bash herramientas/generar-word.sh
 
-El cuarto paso genera build/tesis.docx con Docker (TeX Live y pandoc). Las versiones
-entregadas del documento se encuentran en la carpeta entregables.
+El cuarto paso genera build/tesis.docx con Docker (TeX Live y pandoc). Con Microsoft
+Word instalado, herramientas/finalizar-word.ps1 rellena el índice de ese documento.

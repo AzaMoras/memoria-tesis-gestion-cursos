@@ -41,6 +41,9 @@ function Pandoc(doc)
       portada:insert(b)
     elseif s == 'ZZSALTOZZ' then
       salida:insert(salto)
+    elseif s == 'ZZARABIGOSZZ' then
+      -- El ajuste final lo sustituye por el cambio de sección.
+      salida:insert(pandoc.RawBlock('openxml', '<w:p><w:r><w:t>ZZARABIGOSZZ</w:t></w:r></w:p>'))
     elseif s == 'ZZAUTORIZACIONZZ' then
       local f = assert(io.open('build/word-src/autorizacion.xml', 'r'))
       salida:insert(pandoc.RawBlock('openxml', f:read('a')))

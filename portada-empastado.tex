@@ -1,18 +1,40 @@
+% Cubierta para el empastado: 25 x 29 cm, letras y logotipo en una sola tinta (dorado).
+% Con \muestra definida, el fondo se pinta de azul para ver el resultado; el arte para
+% el taller se compila sin ella. El lomo se define según el grosor del ejemplar.
+% La muestra usa build/cubierta/logo_claro.png, que genera herramientas/logo_una_tinta.py
+% con el color D9B44A.
 \documentclass[12pt]{article}
 \usepackage[paperwidth=25cm,paperheight=29cm,margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
 \usepackage{lmodern,graphicx,xcolor}
 \definecolor{oro}{HTML}{8C690F}
+\newcommand{\logocubierta}{imagenes/logo_uptex_dorado.png}
+\ifdefined\muestra
+  \definecolor{oro}{HTML}{D9B44A}
+  \pagecolor[HTML]{14284B}
+  \renewcommand{\logocubierta}{build/cubierta/logo_claro.png}
+\fi
 \pagestyle{empty}
 \begin{document}
-\centering\color{oro}
-\includegraphics[width=7.4cm]{imagenes/logo_uptex_nuevo.png}\par
-\vfill{\LARGE\bfseries UNIVERSIDAD POLITÉCNICA DE TEXCOCO\par}
-\vfill{\LARGE\bfseries Aula Verde\\[2mm]Sistema de Gestión de Cursos e Inscripciones en Línea\par}
-\vfill{\Large MEMORIA DE TITULACIÓN\par}\medskip
-{\large Técnico Superior Universitario en Infraestructura de Redes Digitales\par}
-\vfill{\large\input{capitulos/_integrantes}}\vfill
-TEXCOCO, ESTADO DE MÉXICO\hfill DICIEMBRE DE 2026
+\centering\bfseries\color{oro}
+\includegraphics[width=8cm]{\logocubierta}\par
+\vfill
+{\LARGE UNIVERSIDAD POLITÉCNICA\\[2mm] DE TEXCOCO\par}
+\vfill
+{\LARGE Aula Verde: Sistema de Gestión de Cursos\\[2mm] e Inscripciones en Línea\par}
+\vfill
+{\LARGE M E M O R I A\par}
+\bigskip
+{\large Requisito parcial para obtener el título de:\par}
+\medskip
+{\large TÉCNICO SUPERIOR UNIVERSITARIO\\[1mm] EN INFRAESTRUCTURA DE REDES DIGITALES\par}
+\medskip
+{\large Microcredencial en desarrollo web\par}
+\vfill
+{\large P R E S E N T A N:\par\medskip
+\input{capitulos/_integrantes}\par}
+\vfill
+{\large TEXCOCO, EDO. MÉX.\hfill DICIEMBRE 2026\par}
 \end{document}
-
