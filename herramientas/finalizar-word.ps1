@@ -1,0 +1,18 @@
+﻿# Abre el DOCX en Microsoft Word, rellena el índice y exporta una copia en PDF para revisarla.
+# Uso: powershell -ExecutionPolicy Bypass -File herramientas/finalizar-word.ps1 ENTRADA.docx SALIDA.docx REVISION.pdf
+param([string]$Entrada, [string]$Salida, [string]$Pdf)
+$ErrorActionPreference = 'Stop'
+$word = New-Object -ComObject Word.Application
+try {
+    $word.Visible = $false
+    $word.DisplayAlerts = 0
+    $doc = $word.Documents.Open($Entrada, $false, $true)
+    foreach ($indice in $doc.TablesOfContents) { $indice.Update() }
+    $doc.SaveAs([ref]$Salida, [ref]16)
+    $doc.ExportAsFixedFormat($Pdf, 17)
+    "Páginas en Word: $($doc.ComputeStatistics(2)); índices: $($doc.TablesOfContents.Count)"
+    $doc.Close($false)
+} finally {
+    $word.Quit()
+    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($word)
+}

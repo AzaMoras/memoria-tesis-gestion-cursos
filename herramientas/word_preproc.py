@@ -151,6 +151,14 @@ def aplanar(raiz, ruta, visitados=None):
     return re.sub(r'\\input\{([^}]*)\}', sub, texto)
 
 
+def insertar_listados(raiz, texto):
+    """Copia el contenido de cada \\lstinputlisting, que pandoc no resuelve."""
+    def sub(m):
+        contenido = leer(os.path.join(raiz, m.group(2))).lstrip('\ufeff').strip('\n')
+        return '\\begin{lstlisting}%s\n%s\n\\end{lstlisting}' % (m.group(1) or '', contenido)
+    return re.sub(r'\\lstinputlisting(\[(?:[^\[\]{}]|\{[^{}]*\})*\])?\{([^}]*)\}', sub, texto)
+
+
 # ------------------------------------------------------- datos de compilación
 
 def leer_aux(ruta):
@@ -695,6 +703,8 @@ def etapa_prep(raiz):
     m = re.search(r'\\renewcommand\{\\lstlistingname\}\{([^}]*)\}', tesis)
     nombre_listado = m.group(1) if m else 'Listado'
     cuerpo = tesis.split('\\begin{document}', 1)[1].rsplit('\\end{document}', 1)[0]
+    cuerpo = cuerpo.replace('\\let\\clearpage\\relax', '')
+    cuerpo = cuerpo.replace('\\pagenumbering{arabic}', '\n\nZZARABIGOSZZ\n\n')
     cuerpo = re.sub(r'\\input\{capitulos/_autorizacion\}', '\n\nZZAUTORIZACIONZZ\n\n', cuerpo)
     cuerpo = re.sub(r'\\input\{([^}]*)\}', lambda mm: aplanar(raiz, mm.group(1)), cuerpo)
 
@@ -719,7 +729,7 @@ def etapa_prep(raiz):
     rend = Renderizador(figs, librerias, bloques)
     cuerpo = procesar_figuras(cuerpo, raiz, lof, rend)
     cuerpo = procesar_tablas(cuerpo, lot)
-    cuerpo = procesar_listados(cuerpo, etiquetas, nombre_listado)
+    cuerpo = procesar_listados(insertar_listados(raiz, cuerpo), etiquetas, nombre_listado)
     cuerpo = resolver_refs(cuerpo, etiquetas)
     cuerpo = numerar_anexos(cuerpo)
 
@@ -837,6 +847,9 @@ def etapa_ref(raiz):
         '<w:style w:type="paragraph" w:customStyle="1" w:styleId="Portada"><w:name w:val="Portada"/>'
         '<w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:jc w:val="center"/>'
         '<w:spacing w:before="120" w:after="200" w:line="276" w:lineRule="auto"/></w:pPr></w:style>'
+        '<w:style w:type="paragraph" w:customStyle="1" w:styleId="TextoTabla"><w:name w:val="Texto de tabla"/>'
+        '<w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr>'
+        '<w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:style>'
         '<w:style w:type="character" w:customStyle="1" w:styleId="Pendiente"><w:name w:val="Pendiente"/>'
         '<w:rPr><w:b/><w:color w:val="C00000"/></w:rPr></w:style>'
         '<w:style w:type="paragraph" w:customStyle="1" w:styleId="Autorizacion"><w:name w:val="Autorizacion"/>'
@@ -876,6 +889,63 @@ def sombrear_celdas(doc):
     return re.sub(r'<w:tc>.*?</w:tc>', celda, doc, flags=re.S)
 
 
+PIE = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+       '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr>'
+       '<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>'
+       '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>'
+       '<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'
+       '</w:p></w:ftr>')
+
+
+def seccion(formato, inicio=False, portada=False):
+    """Página carta con márgenes de 2.54 cm y el número centrado al pie, como en el PDF."""
+    return ('<w:sectPr><w:footerReference w:type="default" r:id="rIdPie"/>'
+            '<w:footnotePr><w:numRestart w:val="eachSect"/></w:footnotePr>'
+            '<w:type w:val="nextPage"/><w:pgSz w:w="12240" w:h="15840"/>'
+            '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>'
+            '<w:pgNumType w:fmt="%s"%s/>%s</w:sectPr>'
+            % (formato, ' w:start="1"' if inicio else '', '<w:titlePg/>' if portada else ''))
+
+
+def paginar(doc):
+    """Romanos en los preliminares y arábigos desde la introducción; pandoc crea una sección por capítulo."""
+    marca = re.compile(r'<w:p>(?:(?!</w:p>).)*ZZARABIGOSZZ(?:(?!</w:p>).)*</w:p>', re.S)
+    partes = marca.split(doc)
+    if len(partes) != 2:
+        raise SystemExit('No se encontró el cambio a números arábigos')
+    patron = re.compile(r'<w:sectPr\b.*?</w:sectPr>', re.S)
+
+    def numerar(parte, formato, portada):
+        n = [0]
+
+        def fn(_m):
+            n[0] += 1
+            return seccion(formato, n[0] == 1, portada and n[0] == 1)
+        return patron.sub(fn, parte)
+    preliminares = numerar(partes[0] + '<w:p><w:pPr><w:sectPr></w:sectPr></w:pPr></w:p>', 'upperRoman', True)
+    doc = preliminares + numerar(partes[1], 'decimal', False)
+    if 'xmlns:r=' not in doc[:doc.index('<w:body')]:
+        doc = doc.replace('<w:document ', '<w:document xmlns:r='
+                          '"http://schemas.openxmlformats.org/officeDocument/2006/relationships" ', 1)
+    return doc
+
+
+ANCHO_TEXTO = 9360  # 6.5 pulgadas, en veinteavos de punto
+
+
+def ajustar_tablas(doc):
+    """Reparte las columnas en el ancho del texto y usa la letra pequeña de las tablas del PDF."""
+    def fn(m):
+        t = m.group(0).replace('<w:pStyle w:val="Compact" />', '<w:pStyle w:val="TextoTabla" />')
+        anchos = [int(v) for v in re.findall(r'<w:gridCol w:w="(\d+)"', t)]
+        if 'w:type="pct"' not in t or not anchos or 'w:type="fixed"' not in t:
+            return t
+        total = sum(anchos)
+        t = re.sub(r'<w:gridCol w:w="(\d+)"', lambda g: '<w:gridCol w:w="%d"' % (int(g.group(1)) * ANCHO_TEXTO // total), t)
+        return re.sub(r'<w:tblW w:type="pct" w:w="\d+" ?/>', '<w:tblW w:type="pct" w:w="5000"/>', t, count=1)
+    return re.sub(r'<w:tbl>.*?</w:tbl>', fn, doc, flags=re.S)
+
+
 def etapa_post(raiz):
     ruta = os.path.join(raiz, 'build', 'tesis.docx')
     tmp = ruta + '.tmp'
@@ -884,13 +954,20 @@ def etapa_post(raiz):
     with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as z:
         for info, datos in archivos:
             if info.filename == 'word/document.xml':
-                datos = sombrear_celdas(datos.decode('utf-8')).encode('utf-8')
+                datos = paginar(ajustar_tablas(sombrear_celdas(datos.decode('utf-8')))).encode('utf-8')
+            if info.filename == 'word/_rels/document.xml.rels':
+                datos = datos.replace(b'</Relationships>', b'<Relationship Id="rIdPie" Type="http://schemas.openxmlformats.org/'
+                                      b'officeDocument/2006/relationships/footer" Target="pie.xml"/></Relationships>')
+            if info.filename == '[Content_Types].xml':
+                datos = datos.replace(b'</Types>', b'<Override PartName="/word/pie.xml" ContentType="application/vnd.'
+                                      b'openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>')
             if info.filename == 'word/settings.xml':
                 s = datos.decode('utf-8')
                 if 'w:updateFields' not in s:
                     s = re.sub(r'(<w:settings\b[^>]*>)', r'\1<w:updateFields w:val="true"/>', s, count=1)
                 datos = s.encode('utf-8')
             z.writestr(info, datos)
+        z.writestr('word/pie.xml', PIE)
     os.replace(tmp, ruta)
 
 
