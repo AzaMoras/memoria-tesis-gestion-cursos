@@ -66,6 +66,19 @@ function Pandoc(doc)
   return doc
 end
 
+function Figure(f)
+  -- Pandoc reparte en celdas una figura con varias imágenes y las reduce; aquí se apilan como en el PDF.
+  local imagenes = 0
+  f:walk({Image = function() imagenes = imagenes + 1 end})
+  if imagenes < 2 then return nil end
+  local salida = pandoc.List()
+  for _, b in ipairs(f.content) do
+    salida:insert(pandoc.Div({b}, {['custom-style'] = 'Captioned Figure'}))
+  end
+  salida:insert(pandoc.Div(f.caption.long, {['custom-style'] = 'Image Caption'}))
+  return pandoc.Div(salida, pandoc.Attr(f.identifier))
+end
+
 function Header(h)
   -- En la clase report solo se numeran capítulos, secciones y subsecciones.
   if h.level >= 4 then h.classes:insert('unnumbered') end

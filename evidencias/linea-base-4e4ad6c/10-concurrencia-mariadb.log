@@ -1,0 +1,7 @@
+OK MariaDB 11.8.9: una cancelación auditada y una de dos altas concurrentes ocupó el cupo.
+OK MariaDB 11.8.9: la entrega concurrente impidió cancelar y conservó la ocupación.
+OK MariaDB 11.8.9: 8 solicitudes simultáneas para 20 lugares, 8 inscritas y ningún error.
+OK MariaDB 11.8.9: 8 solicitudes simultáneas para 5 lugares, 5 inscritas y ningún error.
+OK MariaDB 11.8.9: 8 solicitudes simultáneas en dos ediciones, 8 inscritas y ningún error.
+OK MariaDB 11.8.9: 4 solicitudes simultáneas de la misma persona, una sola inscripción.
+OK MariaDB 11.8.9: 8 solicitudes simultáneas a la lista de espera, 8 lugares consecutivos.

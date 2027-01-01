@@ -16,6 +16,7 @@ import zipfile
 
 TEXTO_ANCHO_CM = 16.51
 TEXTO_ALTO_CM = 21.5
+PANEL_ALTO_CM = 8.6  # en las figuras de varias imágenes, para que dos quepan en una página
 DPI = 200
 
 
@@ -338,6 +339,19 @@ class Renderizador:
         return '\\includegraphics[width=ZZANCHO-%s]{build/word-src/figs/%s.png}' % (nombre, nombre)
 
 
+def ajustar_paneles(contenido, raiz):
+    """Las imágenes de una figura con varias van apiladas: limita su alto."""
+    pat = re.compile(r'\\includegraphics\[width=([\d.]+)\\textwidth\]\{([^}]*\.png)\}')
+    if contenido.count('\\includegraphics') < 2:
+        return contenido
+
+    def fn(m):
+        w, h = tam_png(os.path.join(raiz, m.group(2)))
+        ancho = min(float(m.group(1)), 0.86) * TEXTO_ANCHO_CM
+        return '\\includegraphics[width=%.2fcm]{%s}' % (min(ancho, PANEL_ALTO_CM * w / h), m.group(2))
+    return pat.sub(fn, contenido)
+
+
 def procesar_figuras(texto, raiz, entradas_lof, rend):
     pat = re.compile(r'\\begin\{figure\*?\}(\[[^\]]*\])?(.*?)\\end\{figure\*?\}', re.S)
     idx = [0]
@@ -377,6 +391,7 @@ def procesar_figuras(texto, raiz, entradas_lof, rend):
             contenido = normalizar_imagenes(resto, raiz, '0.80\\textwidth' if pareja else None)
             if pareja:
                 contenido = re.sub(r'(\\includegraphics[^\n]*?\})', r'\n\n\1\n\n', contenido)
+            contenido = ajustar_paneles(contenido, raiz)
         else:
             contenido = rend.agregar(resto)
         r = '\\begin{figure}[htbp]\n\\centering\n' + contenido.strip() + '\n'
@@ -592,6 +607,7 @@ def portada(cuerpo_titulo):
     t = re.sub(r'\\(vspace|hspace)\*?\{[^}]*\}', '\n\n', t)
     t = re.sub(r'\\(medskip|smallskip|bigskip|centering|vfill)\b', '\n\n', t)
     t = t.replace('\\hfill', ', ')
+    t = re.sub(r'\s*\\quad\b\s*', '~~~', t)
     t = normalizar_imagenes(t, '', None)
     return '\nZZPORTADAINIZZ\n\n' + t + '\n\nZZPORTADAFINZZ\n\nZZSALTOZZ\n\n'
 
@@ -917,6 +933,8 @@ def paginar(doc):
     if len(partes) != 2:
         raise SystemExit('No se encontró el cambio a números arábigos')
     patron = re.compile(r'<w:sectPr\b.*?</w:sectPr>', re.S)
+    # La sección que pandoc abre antes del primer capítulo quedaría vacía, como una página en blanco.
+    partes[1] = re.sub(r'^\s*<w:p>\s*<w:pPr>\s*<w:sectPr\b.*?</w:sectPr>\s*</w:pPr>\s*</w:p>', '', partes[1], count=1, flags=re.S)
 
     def numerar(parte, formato, portada):
         n = [0]
@@ -949,6 +967,26 @@ def ajustar_tablas(doc):
     return re.sub(r'<w:tbl>.*?</w:tbl>', fn, doc, flags=re.S)
 
 
+def evitar_cortes(doc):
+    """No parte filas entre páginas ni separa el encabezado de una tabla o el pie de un código."""
+    def tabla(m):
+        n = [0]
+
+        def fila(f):
+            n[0] += 1
+            tr = f.group(0)
+            if '<w:trPr>' in tr:
+                tr = tr.replace('<w:trPr>', '<w:trPr><w:cantSplit/>', 1)
+            else:
+                tr = re.sub(r'(<w:tr\b[^>]*>)', r'\1<w:trPr><w:cantSplit/></w:trPr>', tr, count=1)
+            if n[0] <= 2:
+                tr = re.sub(r'(<w:pStyle w:val="[^"]*" ?/>)', r'\1<w:keepNext/>', tr)
+            return tr
+        return re.sub(r'<w:tr\b(?!P).*?</w:tr>', fila, m.group(0), flags=re.S)
+    doc = re.sub(r'<w:tbl>.*?</w:tbl>', tabla, doc, flags=re.S)
+    return re.sub(r'(<w:pStyle w:val="SourceCode" ?/>)', r'\1<w:keepNext/>', doc)
+
+
 def etapa_post(raiz):
     ruta = os.path.join(raiz, 'build', 'tesis.docx')
     tmp = ruta + '.tmp'
@@ -957,7 +995,7 @@ def etapa_post(raiz):
     with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as z:
         for info, datos in archivos:
             if info.filename == 'word/document.xml':
-                datos = paginar(ajustar_tablas(sombrear_celdas(datos.decode('utf-8')))).encode('utf-8')
+                datos = paginar(evitar_cortes(ajustar_tablas(sombrear_celdas(datos.decode('utf-8'))))).encode('utf-8')
             if info.filename == 'word/_rels/document.xml.rels':
                 datos = datos.replace(b'</Relationships>', b'<Relationship Id="rIdPie" Type="http://schemas.openxmlformats.org/'
                                       b'officeDocument/2006/relationships/footer" Target="pie.xml"/></Relationships>')

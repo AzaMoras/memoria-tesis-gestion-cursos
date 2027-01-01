@@ -1,0 +1,415 @@
+actividades	1	id	bigint(20) unsigned	NO	PRI
+actividades	2	curso_id	bigint(20) unsigned	YES	MUL
+actividades	3	modulo_id	bigint(20) unsigned	YES	MUL
+actividades	4	grupo_id	bigint(20) unsigned	YES	MUL
+actividades	5	titulo	varchar(180)	NO	
+actividades	6	tipo	varchar(25)	NO	
+actividades	7	puntaje_maximo	decimal(8,2)	NO	
+actividades	8	ponderacion	decimal(5,2)	NO	
+actividades	9	intentos_maximos	smallint(5) unsigned	NO	
+actividades	10	plazo_dias	smallint(5) unsigned	YES	
+actividades	11	configuracion_json	longtext	YES	
+actividades	12	estado	varchar(25)	NO	
+actividades	13	created_at	timestamp	YES	
+actividades	14	updated_at	timestamp	YES	
+actividades	15	deleted_at	timestamp	YES	
+actividad_opciones	1	pregunta_id	bigint(20) unsigned	NO	PRI
+actividad_opciones	2	posicion	smallint(5) unsigned	NO	PRI
+actividad_opciones	3	texto	varchar(250)	NO	
+actividad_opciones	4	correcta	tinyint(1)	NO	
+actividad_preguntas	1	id	bigint(20) unsigned	NO	PRI
+actividad_preguntas	2	version_id	bigint(20) unsigned	NO	MUL
+actividad_preguntas	3	posicion	smallint(5) unsigned	NO	
+actividad_preguntas	4	enunciado	varchar(500)	NO	
+actividad_versiones	1	id	bigint(20) unsigned	NO	PRI
+actividad_versiones	2	actividad_id	bigint(20) unsigned	NO	MUL
+actividad_versiones	3	titulo	varchar(180)	NO	
+actividad_versiones	4	instrucciones	text	NO	
+actividad_versiones	5	criterios	text	YES	
+actividad_versiones	6	formato	varchar(15)	NO	
+actividad_versiones	7	obligatoria	tinyint(1)	NO	
+actividad_versiones	8	puntaje_maximo	decimal(8,2)	NO	
+actividad_versiones	9	ponderacion	decimal(5,2)	NO	
+actividad_versiones	10	intentos_maximos	smallint(5) unsigned	NO	
+actividad_versiones	11	plazo_dias	smallint(5) unsigned	YES	
+actividad_versiones	12	minutos	smallint(5) unsigned	NO	
+actividad_versiones	13	publicada_at	timestamp	YES	
+asistencias	1	id	bigint(20) unsigned	NO	PRI
+asistencias	2	sesion_id	bigint(20) unsigned	NO	MUL
+asistencias	3	inscripcion_id	bigint(20) unsigned	NO	MUL
+asistencias	4	estado	varchar(25)	NO	
+asistencias	5	registrado_por	bigint(20) unsigned	YES	MUL
+asistencias	6	fecha_registro	timestamp	NO	
+asistencias	7	created_at	timestamp	YES	
+asistencias	8	updated_at	timestamp	YES	
+bitacora	1	id	bigint(20) unsigned	NO	PRI
+bitacora	2	institucion_id	bigint(20) unsigned	YES	MUL
+bitacora	3	usuario_id	bigint(20) unsigned	YES	MUL
+bitacora	4	accion	varchar(120)	NO	
+bitacora	5	entidad	varchar(100)	NO	MUL
+bitacora	6	registro_id	bigint(20) unsigned	YES	
+bitacora	7	detalles_json	longtext	YES	
+bitacora	8	fecha_accion	timestamp	NO	MUL
+cache	1	key	varchar(255)	NO	PRI
+cache	2	value	mediumtext	NO	
+cache	3	expiration	bigint(20)	NO	MUL
+cache_locks	1	key	varchar(255)	NO	PRI
+cache_locks	2	owner	varchar(255)	NO	
+cache_locks	3	expiration	bigint(20)	NO	MUL
+categorias_curso	1	id	bigint(20) unsigned	NO	PRI
+categorias_curso	2	institucion_id	bigint(20) unsigned	NO	MUL
+categorias_curso	3	nombre	varchar(120)	NO	
+categorias_curso	4	slug	varchar(150)	NO	
+categorias_curso	5	descripcion	text	YES	
+categorias_curso	6	estado	varchar(25)	NO	
+categorias_curso	7	created_at	timestamp	YES	
+categorias_curso	8	updated_at	timestamp	YES	
+categorias_curso	9	deleted_at	timestamp	YES	
+constancias	1	id	bigint(20) unsigned	NO	PRI
+constancias	2	inscripcion_id	bigint(20) unsigned	NO	UNI
+constancias	3	folio	varchar(100)	NO	UNI
+constancias	4	codigo_verificacion	varchar(100)	NO	UNI
+constancias	5	calificacion_final	decimal(5,2)	NO	
+constancias	6	porcentaje_asistencia	decimal(5,2)	NO	
+constancias	7	ruta_pdf	varchar(500)	NO	
+constancias	8	fecha_emision	timestamp	NO	
+constancias	9	estado	varchar(25)	NO	
+constancias	10	created_at	timestamp	YES	
+constancias	11	updated_at	timestamp	YES	
+cuotas_recuperacion	1	clave	varchar(64)	NO	PRI
+cuotas_recuperacion	2	intentos	text	NO	
+cuotas_recuperacion	3	vence	bigint(20) unsigned	YES	MUL
+cursos	1	id	bigint(20) unsigned	NO	PRI
+cursos	2	categoria_id	bigint(20) unsigned	NO	MUL
+cursos	3	titulo	varchar(180)	NO	
+cursos	4	descripcion	longtext	NO	
+cursos	5	objetivos	text	YES	
+cursos	6	estado	varchar(25)	NO	
+cursos	7	created_at	timestamp	YES	
+cursos	8	updated_at	timestamp	YES	
+cursos	9	deleted_at	timestamp	YES	
+curso_requisito	1	curso_id	bigint(20) unsigned	NO	PRI
+curso_requisito	2	requisito_id	bigint(20) unsigned	NO	PRI
+curso_requisito	3	obligatorio	tinyint(1)	NO	
+documentos_solicitud	1	id	bigint(20) unsigned	NO	PRI
+documentos_solicitud	2	solicitud_registro_id	bigint(20) unsigned	NO	MUL
+documentos_solicitud	3	tipo_documento	varchar(60)	NO	
+documentos_solicitud	4	ruta_archivo	varchar(500)	NO	
+documentos_solicitud	5	nombre_original	varchar(255)	NO	
+documentos_solicitud	6	tipo_mime	varchar(100)	NO	
+documentos_solicitud	7	tamano_bytes	bigint(20) unsigned	NO	
+documentos_solicitud	8	estado_revision	varchar(25)	NO	
+documentos_solicitud	9	created_at	timestamp	YES	
+documentos_solicitud	10	updated_at	timestamp	YES	
+ediciones	1	id	bigint(20) unsigned	NO	PRI
+ediciones	2	curso_id	bigint(20) unsigned	NO	MUL
+ediciones	3	clave	varchar(60)	NO	
+ediciones	4	modalidad	varchar(25)	NO	
+ediciones	5	fecha_inicio	date	NO	
+ediciones	6	fecha_fin	date	NO	
+ediciones	7	cierre_inscripciones_at	timestamp	YES	
+ediciones	8	precio	decimal(12,2)	NO	
+ediciones	9	moneda	char(3)	NO	
+ediciones	10	asistencia_minima	decimal(5,2)	NO	
+ediciones	11	calificacion_minima	decimal(5,2)	NO	
+ediciones	12	estado	varchar(25)	NO	
+ediciones	13	created_at	timestamp	YES	
+ediciones	14	updated_at	timestamp	YES	
+ediciones	15	deleted_at	timestamp	YES	
+ediciones	16	tipo_vigencia	varchar(25)	YES	
+ediciones	17	duracion_acceso_dias	smallint(5) unsigned	YES	
+ediciones	18	prorroga_gratuita_dias	smallint(5) unsigned	YES	
+entregas	1	id	bigint(20) unsigned	NO	PRI
+entregas	2	actividad_id	bigint(20) unsigned	NO	MUL
+entregas	3	inscripcion_id	bigint(20) unsigned	NO	MUL
+entregas	4	numero_intento	smallint(5) unsigned	NO	
+entregas	5	ruta_evidencia	varchar(500)	YES	
+entregas	6	respuestas_json	longtext	YES	
+entregas	7	fecha_entrega	timestamp	NO	
+entregas	8	estado	varchar(25)	NO	
+entregas	9	created_at	timestamp	YES	
+entregas	10	updated_at	timestamp	YES	
+entregas	11	actividad_version_id	bigint(20) unsigned	YES	
+entrega_respuestas	1	entrega_id	bigint(20) unsigned	NO	PRI
+entrega_respuestas	2	pregunta_id	bigint(20) unsigned	NO	PRI
+entrega_respuestas	3	opcion	smallint(5) unsigned	NO	
+evaluaciones	1	id	bigint(20) unsigned	NO	PRI
+evaluaciones	2	entrega_id	bigint(20) unsigned	NO	UNI
+evaluaciones	3	calificado_por	bigint(20) unsigned	YES	MUL
+evaluaciones	4	calificacion	decimal(8,2)	NO	
+evaluaciones	5	retroalimentacion	text	YES	
+evaluaciones	6	tipo_calificacion	varchar(25)	NO	
+evaluaciones	7	fecha_evaluacion	timestamp	NO	
+evaluaciones	8	created_at	timestamp	YES	
+evaluaciones	9	updated_at	timestamp	YES	
+evidencias_requisito	1	id	bigint(20) unsigned	NO	PRI
+evidencias_requisito	2	participante_id	bigint(20) unsigned	NO	MUL
+evidencias_requisito	3	requisito_id	bigint(20) unsigned	NO	MUL
+evidencias_requisito	4	curso_id	bigint(20) unsigned	NO	MUL
+evidencias_requisito	5	ruta	varchar(250)	NO	UNI
+evidencias_requisito	6	formato	varchar(5)	NO	
+evidencias_requisito	7	bytes	int(10) unsigned	NO	
+evidencias_requisito	8	estado	varchar(25)	NO	
+evidencias_requisito	9	revisado_por	bigint(20) unsigned	YES	MUL
+evidencias_requisito	10	motivo_revision	text	YES	
+evidencias_requisito	11	revisado_at	timestamp	YES	
+evidencias_requisito	12	created_at	timestamp	YES	
+evidencias_requisito	13	updated_at	timestamp	YES	
+failed_jobs	1	id	bigint(20) unsigned	NO	PRI
+failed_jobs	2	uuid	varchar(255)	NO	UNI
+failed_jobs	3	connection	text	NO	
+failed_jobs	4	queue	text	NO	
+failed_jobs	5	payload	longtext	NO	
+failed_jobs	6	exception	longtext	NO	
+failed_jobs	7	failed_at	timestamp	NO	
+grupos	1	id	bigint(20) unsigned	NO	PRI
+grupos	2	edicion_id	bigint(20) unsigned	NO	MUL
+grupos	3	codigo	varchar(60)	NO	
+grupos	4	cupo_maximo	int(10) unsigned	YES	
+grupos	5	estado	varchar(25)	NO	
+grupos	6	created_at	timestamp	YES	
+grupos	7	updated_at	timestamp	YES	
+grupos	8	deleted_at	timestamp	YES	
+grupo_instructor	1	grupo_id	bigint(20) unsigned	NO	MUL
+grupo_instructor	2	instructor_id	bigint(20) unsigned	NO	MUL
+grupo_instructor	3	funcion	varchar(40)	NO	
+grupo_instructor	4	fecha_asignacion	timestamp	NO	
+grupo_instructor	5	id	bigint(20) unsigned	NO	PRI
+grupo_instructor	6	finalizada_at	timestamp	YES	
+grupo_instructor	7	finalizada_por	bigint(20) unsigned	YES	MUL
+grupo_instructor	8	motivo_finalizacion	varchar(500)	YES	
+grupo_instructor	9	vigente_unico	tinyint(4)	YES	
+inactivos	1	id	bigint(20) unsigned	NO	PRI
+inactivos	2	institucion_id	bigint(20) unsigned	YES	MUL
+inactivos	3	entidad	varchar(100)	NO	MUL
+inactivos	4	registro_id	bigint(20) unsigned	NO	
+inactivos	5	motivo	text	NO	
+inactivos	6	desactivado_por	bigint(20) unsigned	NO	MUL
+inactivos	7	desactivado_en	timestamp	NO	
+inactivos	8	restaurado_por	bigint(20) unsigned	YES	MUL
+inactivos	9	restaurado_en	timestamp	YES	
+inactivos	10	created_at	timestamp	YES	
+inactivos	11	updated_at	timestamp	YES	
+inscripciones	1	id	bigint(20) unsigned	NO	PRI
+inscripciones	2	participante_id	bigint(20) unsigned	NO	MUL
+inscripciones	3	grupo_id	bigint(20) unsigned	NO	MUL
+inscripciones	4	estado	varchar(30)	NO	
+inscripciones	5	precio_acordado	decimal(12,2)	NO	
+inscripciones	6	reserva_vence_at	timestamp	YES	
+inscripciones	7	fecha_inscripcion	timestamp	YES	
+inscripciones	8	fecha_cancelacion	timestamp	YES	
+inscripciones	9	created_at	timestamp	YES	
+inscripciones	10	updated_at	timestamp	YES	
+inscripciones	11	acceso_inicia_at	timestamp	YES	
+inscripciones	12	acceso_vence_at	timestamp	YES	
+inscripciones	13	prorroga_gratuita_dias	smallint(5) unsigned	YES	
+inscripciones	14	prorroga_gratuita_aplicada_at	timestamp	YES	
+instituciones	1	id	bigint(20) unsigned	NO	PRI
+instituciones	2	sede_id	bigint(20) unsigned	YES	MUL
+instituciones	3	nombre	varchar(180)	NO	
+instituciones	4	slug	varchar(150)	NO	UNI
+instituciones	5	correo_contacto	varchar(190)	YES	
+instituciones	6	estado	varchar(25)	NO	
+instituciones	7	created_at	timestamp	YES	
+instituciones	8	updated_at	timestamp	YES	
+instituciones	9	deleted_at	timestamp	YES	
+instructores	1	id	bigint(20) unsigned	NO	PRI
+instructores	2	user_id	bigint(20) unsigned	NO	UNI
+instructores	3	especialidad	varchar(180)	NO	
+instructores	4	biografia	text	YES	
+instructores	5	estado_validacion	varchar(25)	NO	
+instructores	6	validado_por	bigint(20) unsigned	YES	MUL
+instructores	7	created_at	timestamp	YES	
+instructores	8	updated_at	timestamp	YES	
+instructores	9	deleted_at	timestamp	YES	
+invitaciones_cuenta	1	id	bigint(20) unsigned	NO	PRI
+invitaciones_cuenta	2	user_id	bigint(20) unsigned	YES	MUL
+invitaciones_cuenta	3	asignacion_id	bigint(20) unsigned	YES	MUL
+invitaciones_cuenta	4	token_hash	char(64)	NO	UNI
+invitaciones_cuenta	5	correo_hash	char(64)	NO	
+invitaciones_cuenta	6	emitida_en	bigint(20) unsigned	NO	
+invitaciones_cuenta	7	expira_en	bigint(20) unsigned	NO	
+invitaciones_cuenta	8	aceptada_at	timestamp	YES	
+invitaciones_cuenta	9	revocada_at	timestamp	YES	
+invitaciones_cuenta	10	enviada_at	timestamp	YES	
+jobs	1	id	bigint(20) unsigned	NO	PRI
+jobs	2	queue	varchar(255)	NO	MUL
+jobs	3	payload	longtext	NO	
+jobs	4	attempts	tinyint(3) unsigned	NO	
+jobs	5	reserved_at	int(10) unsigned	YES	
+jobs	6	available_at	int(10) unsigned	NO	
+jobs	7	created_at	int(10) unsigned	NO	
+job_batches	1	id	varchar(255)	NO	PRI
+job_batches	2	name	varchar(255)	NO	
+job_batches	3	total_jobs	int(11)	NO	
+job_batches	4	pending_jobs	int(11)	NO	
+job_batches	5	failed_jobs	int(11)	NO	
+job_batches	6	failed_job_ids	longtext	NO	
+job_batches	7	options	mediumtext	YES	
+job_batches	8	cancelled_at	int(11)	YES	
+job_batches	9	created_at	int(11)	NO	
+job_batches	10	finished_at	int(11)	YES	
+lista_espera	1	id	bigint(20) unsigned	NO	PRI
+lista_espera	2	grupo_id	bigint(20) unsigned	NO	MUL
+lista_espera	3	participante_id	bigint(20) unsigned	NO	MUL
+lista_espera	4	posicion	int(10) unsigned	NO	
+lista_espera	5	estado	varchar(25)	NO	
+lista_espera	6	fecha_solicitud	timestamp	NO	
+lista_espera	7	oferta_enviada_at	timestamp	YES	
+lista_espera	8	oferta_vence_at	timestamp	YES	
+lista_espera	9	created_at	timestamp	YES	
+lista_espera	10	updated_at	timestamp	YES	
+materiales_curso	1	id	bigint(20) unsigned	NO	PRI
+materiales_curso	2	modulo_id	bigint(20) unsigned	NO	MUL
+materiales_curso	3	titulo	varchar(180)	NO	
+materiales_curso	4	tipo	varchar(25)	NO	
+materiales_curso	5	ruta_archivo	varchar(500)	YES	
+materiales_curso	6	url_externa	varchar(1000)	YES	
+materiales_curso	7	orden	smallint(5) unsigned	NO	
+materiales_curso	8	publicado	tinyint(1)	NO	
+materiales_curso	9	created_at	timestamp	YES	
+materiales_curso	10	updated_at	timestamp	YES	
+materiales_curso	11	deleted_at	timestamp	YES	
+migrations	1	id	int(10) unsigned	NO	PRI
+migrations	2	migration	varchar(255)	NO	
+migrations	3	batch	int(11)	NO	
+modulos_curso	1	id	bigint(20) unsigned	NO	PRI
+modulos_curso	2	curso_id	bigint(20) unsigned	NO	MUL
+modulos_curso	3	titulo	varchar(180)	NO	
+modulos_curso	4	descripcion	text	YES	
+modulos_curso	5	orden	smallint(5) unsigned	NO	
+modulos_curso	6	obligatorio	tinyint(1)	NO	
+modulos_curso	7	created_at	timestamp	YES	
+modulos_curso	8	updated_at	timestamp	YES	
+modulos_curso	9	deleted_at	timestamp	YES	
+notifications	1	id	uuid	NO	PRI
+notifications	2	type	varchar(255)	NO	
+notifications	3	notifiable_type	varchar(255)	NO	MUL
+notifications	4	notifiable_id	bigint(20) unsigned	NO	
+notifications	5	data	text	NO	
+notifications	6	read_at	timestamp	YES	
+notifications	7	created_at	timestamp	YES	
+notifications	8	updated_at	timestamp	YES	
+pagos	1	id	bigint(20) unsigned	NO	PRI
+pagos	2	inscripcion_id	bigint(20) unsigned	NO	MUL
+pagos	3	referencia_interna	varchar(120)	NO	UNI
+pagos	4	referencia_externa	varchar(180)	YES	UNI
+pagos	5	monto	decimal(12,2)	NO	
+pagos	6	moneda	char(3)	NO	
+pagos	7	metodo	varchar(40)	NO	
+pagos	8	proveedor	varchar(80)	YES	
+pagos	9	estado	varchar(25)	NO	
+pagos	10	ruta_comprobante	varchar(500)	YES	
+pagos	11	monto_reembolsado	decimal(12,2)	NO	
+pagos	12	fecha_pago	timestamp	YES	
+pagos	13	verificado_por	bigint(20) unsigned	YES	MUL
+pagos	14	created_at	timestamp	YES	
+pagos	15	updated_at	timestamp	YES	
+participantes	1	id	bigint(20) unsigned	NO	PRI
+participantes	2	user_id	bigint(20) unsigned	NO	UNI
+participantes	3	telefono	varchar(25)	YES	
+participantes	4	fecha_alta	date	NO	
+participantes	5	created_at	timestamp	YES	
+participantes	6	updated_at	timestamp	YES	
+participantes	7	deleted_at	timestamp	YES	
+participante_requisito	1	participante_id	bigint(20) unsigned	NO	PRI
+participante_requisito	2	requisito_id	bigint(20) unsigned	NO	PRI
+participante_requisito	3	estado	varchar(25)	NO	
+participante_requisito	4	ruta_evidencia	varchar(500)	YES	
+participante_requisito	5	revisado_por	bigint(20) unsigned	YES	MUL
+participante_requisito	6	fecha_validacion	timestamp	YES	
+password_reset_tokens	1	email	varchar(255)	NO	PRI
+password_reset_tokens	2	token	varchar(255)	NO	
+password_reset_tokens	3	created_at	timestamp	YES	
+permisos	1	id	bigint(20) unsigned	NO	PRI
+permisos	2	clave	varchar(100)	NO	UNI
+permisos	3	descripcion	varchar(255)	YES	
+permisos	4	created_at	timestamp	YES	
+permisos	5	updated_at	timestamp	YES	
+requisitos	1	id	bigint(20) unsigned	NO	PRI
+requisitos	2	institucion_id	bigint(20) unsigned	NO	MUL
+requisitos	3	nombre	varchar(160)	NO	
+requisitos	4	descripcion	text	YES	
+requisitos	5	requiere_documento	tinyint(1)	NO	
+requisitos	6	estado	varchar(25)	NO	
+requisitos	7	created_at	timestamp	YES	
+requisitos	8	updated_at	timestamp	YES	
+requisitos_internos	1	id	bigint(20) unsigned	NO	PRI
+requisitos_internos	2	requisito_id	bigint(20) unsigned	NO	MUL
+requisitos_internos	3	grupo_origen_id	bigint(20) unsigned	NO	MUL
+requisitos_internos	4	modulo_origen_id	bigint(20) unsigned	YES	MUL
+requisito_interno_versiones	1	requisito_interno_id	bigint(20) unsigned	NO	PRI
+requisito_interno_versiones	2	actividad_version_id	bigint(20) unsigned	NO	PRI
+roles	1	id	bigint(20) unsigned	NO	PRI
+roles	2	clave	varchar(60)	NO	UNI
+roles	3	nombre	varchar(100)	NO	
+roles	4	descripcion	varchar(255)	YES	
+roles	5	created_at	timestamp	YES	
+roles	6	updated_at	timestamp	YES	
+roles	7	inicializado_global_at	timestamp	YES	
+rol_permiso	1	rol_id	bigint(20) unsigned	NO	PRI
+rol_permiso	2	permiso_id	bigint(20) unsigned	NO	PRI
+sedes	1	id	bigint(20) unsigned	NO	PRI
+sedes	2	nombre	varchar(150)	NO	
+sedes	3	proveedor	varchar(150)	YES	
+sedes	4	region	varchar(150)	YES	
+sedes	5	tipo	varchar(40)	NO	
+sedes	6	estado	varchar(25)	NO	
+sedes	7	created_at	timestamp	YES	
+sedes	8	updated_at	timestamp	YES	
+sedes	9	deleted_at	timestamp	YES	
+sesiones	1	id	bigint(20) unsigned	NO	PRI
+sesiones	2	grupo_id	bigint(20) unsigned	NO	MUL
+sesiones	3	titulo	varchar(180)	NO	
+sesiones	4	inicio_at	timestamp	NO	
+sesiones	5	fin_at	timestamp	NO	
+sesiones	6	enlace_virtual	varchar(500)	YES	
+sesiones	7	estado	varchar(25)	NO	
+sesiones	8	created_at	timestamp	YES	
+sesiones	9	updated_at	timestamp	YES	
+sesiones	10	instructor_id	bigint(20) unsigned	YES	MUL
+sessions	1	id	varchar(255)	NO	PRI
+sessions	2	user_id	bigint(20) unsigned	YES	MUL
+sessions	3	ip_address	varchar(45)	YES	
+sessions	4	user_agent	text	YES	
+sessions	5	payload	longtext	NO	
+sessions	6	last_activity	int(11)	NO	MUL
+solicitudes_registro	1	id	bigint(20) unsigned	NO	PRI
+solicitudes_registro	2	institucion_id	bigint(20) unsigned	NO	MUL
+solicitudes_registro	3	nombre	varchar(120)	NO	
+solicitudes_registro	4	apellidos	varchar(160)	NO	
+solicitudes_registro	5	correo	varchar(190)	NO	MUL
+solicitudes_registro	6	estado	varchar(25)	NO	MUL
+solicitudes_registro	7	revisado_por	bigint(20) unsigned	YES	MUL
+solicitudes_registro	8	usuario_vinculado_id	bigint(20) unsigned	YES	MUL
+solicitudes_registro	9	motivo_revision	text	YES	
+solicitudes_registro	10	fecha_revision	timestamp	YES	
+solicitudes_registro	11	created_at	timestamp	YES	
+solicitudes_registro	12	updated_at	timestamp	YES	
+users	1	id	bigint(20) unsigned	NO	PRI
+users	2	name	varchar(255)	NO	
+users	3	email	varchar(255)	NO	UNI
+users	4	email_verified_at	timestamp	YES	
+users	5	password	varchar(255)	NO	
+users	6	remember_token	varchar(100)	YES	
+users	7	created_at	timestamp	YES	
+users	8	updated_at	timestamp	YES	
+users	9	estado_cuenta	varchar(25)	NO	MUL
+users	10	ultimo_acceso_at	timestamp	YES	
+users	11	deleted_at	timestamp	YES	
+users	12	version_acceso	bigint(20) unsigned	NO	
+users	13	activacion_pendiente	tinyint(1)	NO	
+usuario_rol	1	id	bigint(20) unsigned	NO	PRI
+usuario_rol	2	user_id	bigint(20) unsigned	NO	MUL
+usuario_rol	3	rol_id	bigint(20) unsigned	NO	MUL
+usuario_rol	4	institucion_id	bigint(20) unsigned	NO	MUL
+usuario_rol	5	asignado_por	bigint(20) unsigned	YES	MUL
+usuario_rol	6	created_at	timestamp	YES	
+usuario_rol	7	updated_at	timestamp	YES	
+usuario_rol_global	1	id	bigint(20) unsigned	NO	PRI
+usuario_rol_global	2	user_id	bigint(20) unsigned	NO	MUL
+usuario_rol_global	3	rol_id	bigint(20) unsigned	NO	MUL
+usuario_rol_global	4	asignado_por	bigint(20) unsigned	YES	MUL
+usuario_rol_global	5	revocado_at	timestamp	YES	
+usuario_rol_global	6	created_at	timestamp	YES	
+usuario_rol_global	7	updated_at	timestamp	YES	

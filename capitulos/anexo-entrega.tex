@@ -1,22 +1,23 @@
 \chapter{Evidencia de la instalación pública y correspondencia con la rúbrica}
 \label{anexo:entrega}
 
-Las figuras siguientes muestran las páginas públicas de Aula Verde en \url{https://aulaverde.tech}, capturadas el 18 de diciembre de 2026 sin iniciar sesión ni enviar formularios. Los recorridos autenticados se muestran en la sección~\ref{sec:evidencias_funcionamiento}, en el capítulo~\ref{cap:resultados} y, en producción, en el Anexo~\ref{anexo:infraestructura} (E.7).
+Las figuras siguientes muestran las páginas públicas de Aula Verde en \url{https://aulaverde.tech}, capturadas el 31 de diciembre de 2026 sin iniciar sesión ni enviar formularios. Los recorridos autenticados se muestran en la sección~\ref{sec:evidencias_funcionamiento}, en el capítulo~\ref{cap:resultados} y, en producción, en el Anexo~\ref{anexo:infraestructura} (E.7 y E.10).
 
 \newcommand{\capturaprod}[4][!htbp]{%
   \begin{figure}[#1]\centering
-  \includegraphics[width=0.94\linewidth,height=.31\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261218/#2.png}
+  \includegraphics[width=0.94\linewidth,height=.31\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/#2.png}
   \caption{#3.}\label{fig:prod-#2}
-  \smallskip\par\footnotesize Fuente: Aula Verde en Hostinger, 18 de diciembre de 2026. #4
+  \smallskip\par\footnotesize Fuente: Aula Verde en Hostinger, 31 de diciembre de 2026. #4
   \end{figure}}
 \capturaprod{inicio}{Página de inicio de Aula Verde en producción}{Portada pública consultada mediante HTTPS.}
 \capturaprod{catalogo}{Catálogo público en producción}{Consulta de la oferta educativa ficticia incorporada.}
 \capturaprod{ficha}{Ficha pública de un curso ficticio en producción}{Consulta del detalle y de sus condiciones de oferta.}
-\capturaprod{registro}{Formulario de registro público en producción}{Pantalla consultada sin enviar datos. La captura muestra la parte del formulario visible en la ventana, hasta el campo de confirmación de la contraseña.}
+\capturaprod{registro}{Formulario de registro público en producción}{Pantalla consultada sin enviar datos. La captura muestra el formulario completo.}
 \capturaprod{ingreso}{Formulario de autenticación en producción}{Pantalla consultada sin iniciar sesión.}
 \capturaprod[!ht]{recuperacion}{Formulario público de solicitud de recuperación}{Pantalla consultada sin solicitar un código.}
 
-\section{Correspondencia con la rúbrica de sexto cuatrimestre}
+\FloatBarrier
+\section{Correspondencia con la rúbrica}
 
 La tabla~\ref{tab:rubrica} indica dónde se atiende cada frente de la rúbrica de sexto cuatrimestre~\cite{uptexReq6}.
 
@@ -43,6 +44,6 @@ Seguridad & Autenticación, autorización en el servidor, CSRF, validación, cab
 Pruebas & Estrategia, cobertura funcional, resultados y concurrencia (sección~\ref{sec:pruebas_validacion}); trazabilidad (anexo~\ref{anexo:verificacion-demo}). \\ \hline
 Contenedores y despliegue & Docker, redes, volúmenes, HTTPS, correo y respaldo (sección~\ref{sec:despliegue_docker}). \\ \hline
 Documentación & Manual técnico y manuales por rol (anexo~\ref{anexo:manuales-demo}); diagramas editables en TikZ dentro de las fuentes LaTeX. \\ \hline
-Colaboración & Organización del equipo, Issues con criterios de aceptación y solicitudes de integración (sección~\ref{sec:metodologia}). \\ \hline
+Colaboración & Equipo, Issues y solicitudes de integración (sección~\ref{sec:metodologia}). \\ \hline
 \end{longtable}
 \endgroup

@@ -1,12 +1,34 @@
 \chapter{Evidencia de infraestructura}
 \label{anexo:infraestructura}
 
-Este anexo reúne la evidencia técnica de la memoria sobre la línea base \texttt{3120304} (sección~\ref{sec:linea_base}), sobre la revisión integrada anterior, \texttt{7ca44b3}, y sobre la versión publicada, \texttt{d73659d}. En los apartados E.2 a E.8, «línea base» designa la revisión \texttt{d73659d}, vigente cuando se hicieron esas comprobaciones. Se distinguen estos orígenes: E.1, ejecuciones en un entorno aislado sobre una copia exacta de cada revisión; E.2 y E.3, consultas de solo lectura a la instalación pública desde el exterior; E.4, la comprobación interna fechada del servidor; E.5, el alcance y los límites de la verificación; E.6, las comprobaciones posteriores del 19 de diciembre de 2026; E.7, los recorridos autenticados con una cuenta de prueba en producción; E.8, la comprobación interna del 26 de diciembre de 2026; y E.9, el ensayo de migración y el estado de producción del 29 de diciembre de 2026. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo, las claves públicas DKIM y los datos de la cuenta de prueba se sustituyeron por marcadores entre ángulos o se cubrieron. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
+Este anexo reúne la evidencia técnica de la memoria sobre la versión final, \texttt{4e4ad6c} (sección~\ref{sec:linea_base}), y sobre las revisiones \texttt{3120304}, \texttt{7ca44b3} y \texttt{d73659d}, que se conservan como antecedente. En los apartados E.2 a E.8, «línea base» designa la revisión \texttt{d73659d}, vigente cuando se hicieron esas comprobaciones. Se distinguen estos orígenes: E.1, ejecuciones en un entorno aislado sobre una copia exacta de cada revisión; E.2 y E.3, consultas de solo lectura a la instalación pública desde el exterior; E.4, la comprobación interna fechada del servidor; E.5, el alcance y los límites de la verificación; E.6, las comprobaciones posteriores del 19 de diciembre de 2026; E.7, los recorridos autenticados con una cuenta de prueba en producción; E.8, la comprobación interna del 26 de diciembre de 2026; E.9, el ensayo de migración del 29 de diciembre; y E.10, el despliegue y los recorridos del 31 de diciembre de 2026. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo, las claves públicas DKIM y los datos de la cuenta de prueba se sustituyeron por marcadores entre ángulos o se cubrieron. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
 
 \section*{E.1 Ejecuciones en entorno aislado}
 \addcontentsline{toc}{section}{E.1 Ejecuciones en entorno aislado}
 
-\subsection*{Línea base integrada (\texttt{3120304}, 28 de diciembre de 2026)}
+\subsection*{Versión final (\texttt{4e4ad6c}, 31 de diciembre de 2026)}
+
+Se exportó la revisión y se ejecutaron en contenedores desechables la suite completa, la instalación del esquema, los ensayos en MariaDB y las auditorías de dependencias. Ninguna de estas ejecuciones se realizó en producción.
+
+\lstinputlisting[caption={Contexto de ejecución sobre la versión final.},label={lst:e1d_contexto}]{evidencias/linea-base-4e4ad6c/00-contexto.txt}
+
+\begin{lstlisting}[caption={Resultado de la suite completa sobre la versión final (extracto de 01-phpunit.log).},label={lst:e1d_phpunit}]
+OK (728 tests, 7650 assertions)
+\end{lstlisting}
+
+\lstinputlisting[caption={Esquema de la versión final en MariaDB 11.8.9.},label={lst:e1d_esquema}]{evidencias/linea-base-4e4ad6c/05-integridad-mariadb.log}
+
+\lstinputlisting[caption={Acreditaciones internas de la versión final en MariaDB 11.8.9.},label={lst:e1d_acreditaciones}]{evidencias/linea-base-4e4ad6c/13-acreditaciones-mariadb.log}
+
+\lstinputlisting[caption={Concurrencia de la versión final en MariaDB 11.8.9.},label={lst:e1d_concurrencia}]{evidencias/linea-base-4e4ad6c/10-concurrencia-mariadb.log}
+
+\lstinputlisting[caption={Desactivación e inscripción simultáneas en la versión final.},label={lst:e1d_desactivacion}]{evidencias/linea-base-4e4ad6c/11-desactivacion-mariadb.log}
+
+\lstinputlisting[caption={Auditorías de dependencias de la versión final.},label={lst:e1d_dependencias}]{evidencias/linea-base-4e4ad6c/02-dependencias.txt}
+
+Los registros completos se conservan en la carpeta \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}4e4ad6c} de las fuentes de la memoria.
+
+\subsection*{Revisión \texttt{3120304} (28 de diciembre de 2026)}
 
 El equipo ejecutó la suite completa y los ensayos en MariaDB sobre la versión candidata, y después aplicó la migración en la base local. Los 532 archivos de la revisión integrada coinciden con los del candidato, salvo un documento que no interviene en las pruebas. Para esta memoria se comprobó esa coincidencia, se extrajo de nuevo el esquema y se repitieron el ensayo de concurrencia y las auditorías de dependencias. Ninguna de estas ejecuciones se realizó en producción.
 
@@ -30,7 +52,7 @@ OK (648 tests, 6501 assertions)
 
 Los registros completos se conservan en la carpeta \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}3120304} de las fuentes de la memoria.
 
-\subsection*{Revisión integrada anterior (\texttt{7ca44b3}, 27 de diciembre de 2026)}
+\subsection*{Revisión \texttt{7ca44b3} (27 de diciembre de 2026)}
 
 Estos resultados se conservan como evidencia histórica. El equipo validó la revisión \texttt{7ca44b3} con la suite completa, una instalación limpia y la actualización de un respaldo local restaurado. Para esta memoria se extrajo de nuevo el esquema, se repitió el ensayo de concurrencia, se ejecutó el de desactivación y se auditaron las dependencias. Las ejecuciones se hicieron en entornos aislados.
 
@@ -60,7 +82,7 @@ OK: 49 tablas, 50 migraciones, 68 FK y 23 disparadores. El esquema coincide en a
 
 Los registros completos se conservan en la carpeta \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}7ca44b3} de las fuentes de la memoria.
 
-\subsection*{Versión publicada (\texttt{d73659d}, 18 de diciembre de 2026)}
+\subsection*{Revisión \texttt{d73659d} (18 de diciembre de 2026)}
 
 Se obtuvo una copia de la revisión \texttt{d73659d} y se comprobó que sus 512 archivos versionados coinciden byte a byte con el árbol de esa revisión. Sobre ella se ejecutaron la suite completa con SQLite en memoria, las auditorías de dependencias, las migraciones y el \emph{seeder} de demostración en un contenedor desechable de MariaDB 11.8.9, el script de integridad referencial y el ensayo de concurrencia del repositorio. Ninguna de estas ejecuciones se realizó en el servidor de producción.
 
@@ -203,7 +225,7 @@ location = /_demo-tesis { return 404; }
 \section*{E.5 Alcance y límites de la verificación}
 \addcontentsline{toc}{section}{E.5 Alcance y límites de la verificación}
 
-La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evidencia de E.1 a E.9 cubre solo en parte o que quedó fuera de ella, hasta dónde llegó la verificación y por qué.
+La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evidencia de E.1 a E.10 cubre solo en parte o que quedó fuera de ella, hasta dónde llegó la verificación y por qué.
 
 \begingroup
 \setstretch{1}
@@ -221,15 +243,15 @@ La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evid
 \textbf{Elemento} & \textbf{Alcance de la evidencia} & \textbf{Motivo} \\
 \hline
 \endhead
-Funciones integradas después de \texttt{d73659d} & Suite completa y ensayos en MariaDB sobre \texttt{7ca44b3} y \texttt{3120304} (E.1). & El 29 de diciembre de 2026 no se habían desplegado (E.9). \\ \hline
-Migración de 46 a 51 & De 46 a 50, un respaldo local restaurado y datos sintéticos (E.1). De 46 a 51, una copia de producción restaurada en Hostinger, en un entorno aislado (E.9). & El respaldo local no contenía actividades, invitaciones, entregas, evaluaciones, constancias ni solicitudes en espera. En la copia de producción se compararon los conteos por tabla y el esquema; no se comprobó individualmente el contenido de cada fila. \\ \hline
-Acreditaciones internas & Nueve pruebas funcionales, ensayo en MariaDB, migración de la base local y revisión de las pantallas en una copia desechable (E.1). & La base local no tenía requisitos internos guardados. El aviso de cumplimiento que ve el participante se comprobó con pruebas automatizadas, no en el navegador. La función no se ha desplegado. \\ \hline
-Aprobación del pago simulado y aula de un curso con costo & El recorrido llegó hasta el registro del pago simulado (E.7, paso 5); el aula de ese curso mostró «Aula no disponible». & La aprobación corresponde a una cuenta con el permiso \texttt{pagos.verificar} del panel institucional, fuera de lo autorizado para la cuenta de prueba. \\ \hline
-Lista de espera y requisitos documentales en producción & El 26 de diciembre de 2026 estaban habilitados y el planificador ejecutaba sus tareas (E.8). & No se recorrieron con solicitudes reales; a esa hora no había ninguna en espera. \\ \hline
-Constancia interna en producción & La cuenta de prueba no encontró la opción de constancia (E.7, paso 7). & La constancia exige acreditar el curso (calificación mínima registrada de 70/100) y su emisión por una cuenta con el permiso \texttt{constancias.emitir}. \\ \hline
-Aplicación sobre la base restaurada & El ensayo de restauración del volcado en un entorno aislado comprobó tablas, filas y migraciones (E.6, comprobación 5). & No se ejecutó la aplicación contra esa base y el respaldo de \texttt{storage} estaba vacío. En el ensayo del 29 de diciembre la aplicación sí respondió sobre la copia migrada, pero solo se consultaron páginas públicas (E.9). \\ \hline
+Reglas de negocio de la versión final & Suite completa y ensayos en MariaDB (E.1). & En la instalación pública se comprobaron el esquema, los servicios, las páginas y los recorridos principales (E.10), no cada regla. \\ \hline
+Migración de 46 a 51 & De 46 a 50, un respaldo local restaurado y datos sintéticos (E.1). De 46 a 51, una copia de producción restaurada en Hostinger, en un entorno aislado (E.9), y la instalación pública (E.10). & El respaldo local no contenía actividades, invitaciones, entregas, evaluaciones, constancias ni solicitudes en espera. En la copia de producción se compararon los conteos por tabla y el esquema; no se comprobó individualmente el contenido de cada fila. \\ \hline
+Acreditaciones internas & Nueve pruebas funcionales, ensayo en MariaDB, migración de la base local y revisión de las pantallas en una copia desechable (E.1). & La base local no tenía requisitos internos guardados. El aviso de cumplimiento que ve el participante se comprobó con pruebas automatizadas, no en el navegador. \\ \hline
+Aprobación del pago simulado y aula de un curso con costo & El recorrido llegó hasta el registro del pago simulado (E.7, paso 5); el aula de ese curso mostró «Aula no disponible». El 31 de diciembre una cuenta de administración aprobó otro pago simulado y la inscripción quedó confirmada (E.10). & Se aprobó un solo pago de prueba. El recorrido terminó en la confirmación, sin abrir el aula de ese curso. \\ \hline
+Lista de espera y requisitos documentales en producción & El 26 de diciembre de 2026 estaban habilitados y el planificador ejecutaba sus tareas (E.8). & El 31 de diciembre se recorrieron con cuentas de prueba (E.10): oferta y aceptación de un lugar, y entrega y validación de una evidencia. No se comprobaron el vencimiento de una oferta ni el rechazo de una evidencia. \\ \hline
+Constancia interna en producción & La cuenta de prueba no encontró la opción de constancia (E.7, paso 7). El 31 de diciembre se emitió una en un curso de prueba y su titular la descargó en PDF (E.10). & Corresponde a un solo curso de prueba con un módulo. \\ \hline
+Aplicación sobre la base restaurada & El ensayo de restauración del volcado en un entorno aislado comprobó tablas, filas y migraciones (E.6, comprobación 5). & No se ejecutó la aplicación contra esa base y el respaldo de \texttt{storage} estaba vacío. En el ensayo del 29 de diciembre la aplicación sí respondió sobre la copia migrada, pero solo se consultaron páginas públicas (E.9). El 31 de diciembre se comprobaron además, sobre otra copia migrada, los accesos de los cinco roles (E.10). \\ \hline
 Copia del respaldo fuera del servidor & Una copia cifrada, en un solo equipo del equipo de trabajo (E.6, comprobación 4). & No existe una segunda copia ni otro medio de almacenamiento. \\ \hline
-Acceso por IPv6 & El registro AAAA se retiró provisionalmente el 29 de diciembre de 2026 (E.9). & La corrección (PR \#82, \texttt{f07e1f9}) se integró después de la línea base y se comprobó en un entorno aislado. No se ha aplicado ni comprobado en el servidor. \\ \hline
+Acceso por IPv6 & El registro AAAA está retirado desde el 29 de diciembre de 2026 (E.9). & La corrección forma parte de la versión publicada y se comprobó en un entorno aislado, no con visitas reales por IPv6. \\ \hline
 Autenticación del correo & Un mensaje de verificación recibido en Gmail con \texttt{spf}, \texttt{dkim} y \texttt{dmarc} en \texttt{pass} (E.7). & El resultado corresponde a un solo mensaje y a un solo proveedor de correo; no se midió la entregabilidad. \\ \hline
 Carga, penetración y uso por participantes reales & --- & Quedan fuera del alcance de esta entrega (sección~\ref{sec:limitaciones}). \\ \hline
 \end{longtable}
@@ -444,13 +466,13 @@ recuperacion:limpiar: correctas=2 fallidas=0
   2026-12-26 07:15:00 Running ['artisan' recuperacion:limpiar]  177.38ms DONE
 \end{lstlisting}
 
-Ese día no se realizó una validación funcional con solicitudes reales de lista de espera ni con evidencias de requisitos. El comportamiento de ambas funciones se acredita con las pruebas automatizadas y la demostración local (capítulo~\ref{cap:resultados}).
+Ese día no se realizó una validación funcional con solicitudes reales de lista de espera ni con evidencias de requisitos. Ambas funciones se recorrieron en producción el 31 de diciembre (E.10).
 
 \FloatBarrier
 \section*{E.9 Ensayo de migración y estado de producción del 29 de diciembre de 2026}
 \addcontentsline{toc}{section}{E.9 Ensayo de migración y estado de producción del 29 de diciembre de 2026}
 
-El 29 de diciembre de 2026 el equipo ensayó en el servidor de Hostinger la actualización de \texttt{d73659d} a \texttt{3120304} con una copia real de producción, en un entorno aislado, y proporcionó sus resultados. La tabla~\ref{tabla:ensayo_20261229} los resume. El ensayo no actualizó la instalación pública. La revisión \texttt{3120304} es la línea base ensayada, pero no necesariamente será el candidato definitivo; si cambia, habrá que repetir el ensayo con las imágenes nuevas.
+El 29 de diciembre de 2026 el equipo ensayó en el servidor de Hostinger la actualización de \texttt{d73659d} a \texttt{3120304} con una copia real de producción, en un entorno aislado, y proporcionó sus resultados. La tabla~\ref{tabla:ensayo_20261229} los resume. El ensayo no actualizó la instalación pública.
 
 \begingroup
 \setstretch{1}
@@ -479,4 +501,61 @@ El 29 de diciembre de 2026 el equipo ensayó en el servidor de Hostinger la actu
 \end{longtable}
 \endgroup
 
-El registro AAAA se retiró porque las conexiones por IPv6 llegaban a Nginx con la dirección interna de Docker, de modo que todas esas visitas compartían los mismos límites de intentos. La corrección se integró ese mismo día en la rama principal (PR \#82, \texttt{f07e1f9}), posterior a la línea base. Con ella, los límites se aplican a cada dirección IPv4 o a cada red \texttt{/64} de IPv6. No se ha aplicado en producción y el registro AAAA sigue retirado.
+El registro AAAA se retiró porque las conexiones por IPv6 llegaban a Nginx con la dirección interna de Docker, de modo que todas esas visitas compartían los mismos límites de intentos. La corrección se integró ese mismo día en la rama principal (PR \#82, \texttt{f07e1f9}). Con ella, los límites se aplican a cada dirección IPv4 o a cada red \texttt{/64} de IPv6. Forma parte de la versión final (E.10); el registro AAAA sigue retirado hasta comprobarla con visitas reales.
+
+\section*{E.10 Despliegue y recorridos en producción del 31 de diciembre de 2026}
+\addcontentsline{toc}{section}{E.10 Despliegue y recorridos en producción del 31 de diciembre de 2026}
+
+El 31 de diciembre de 2026 el equipo publicó en \url{https://aulaverde.tech} la revisión \texttt{41ede30}, después de ensayarla en el mismo servidor con una copia de producción. El sitio estuvo detenido 27 segundos. La tabla~\ref{tabla:despliegue_final} resume las comprobaciones y las figuras~\ref{fig:e10_requisito_pago} y~\ref{fig:e10_espera_constancia} muestran parte de los recorridos.
+
+\begingroup
+\setstretch{1}
+\small
+\begin{longtable}{|L{3.0cm}|L{6.2cm}|L{5.6cm}|}
+\caption{Despliegue y recorridos en producción (31 de diciembre de 2026).}\label{tabla:despliegue_final}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
+\hline
+\endhead
+1. Ensayo previo (de 22:24 a 22:25 UTC) & Con las imágenes finales y una copia de ese día se aplicaron las cinco migraciones sin diferencias de filas en las tablas comparadas. Respondieron las páginas públicas y 14 accesos de los cinco roles, permitidos y denegados. & La actualización se comprobó en un entorno aislado antes de aplicarla. \\ \hline
+2. Respaldo & Base, archivos, configuración y versión, con sumas verificadas; copia cifrada con AES-256 fuera del servidor. & Permite volver al estado anterior. La copia externa se verificó por su suma, sin restaurarla en otro equipo. \\ \hline
+3. Revisión y esquema (22:56 UTC) & Imágenes con la etiqueta \texttt{main-41ede30686c7}; 51 migraciones, 51 tablas, 73 claves foráneas y 23 disparadores. & Las cifras coinciden con las de E.1. \\ \hline
+4. Servicios y tareas & Aplicación, trabajador de correo, planificador, Nginx y MariaDB activos. En 40 minutos, 46 ejecuciones correctas de las tres tareas programadas y ninguna fallida. Lista de espera, requisitos documentales y pagos simulados habilitados. & Describe ese periodo, no la disponibilidad sostenida. \\ \hline
+5. HTTPS y red & Ocho rutas con respuesta 200, HTTP redirigido, certificado válido hasta el 18 de marzo de 2027 y puerto de MariaDB cerrado desde Internet. Se corrigió el método de renovación del certificado y el simulacro terminó correctamente. & La primera renovación real aún no ha ocurrido. \\ \hline
+6. Cinco roles & Cada rol abrió sus pantallas y recibió 403 en las ajenas. & Solo hay una institución activa: el acceso a otra se probó con un identificador inexistente. \\ \hline
+7. Correo & El código de verificación y el de recuperación llegaron a un buzón real. Un envío falló por SMTP y el trabajador lo completó al reintentarlo. La contraseña anterior dejó de funcionar. & No se conoce la causa externa de ese fallo. \\ \hline
+8. Recorridos con datos (de 00:36 a 00:45 UTC del 1 de enero) & Inscripción gratuita, aula, entrega y calificación; evaluación final acreditada en el segundo intento; constancia, denegada antes de acreditar y con 404 para otra cuenta; evidencia de un requisito; pago simulado aprobado; oferta y aceptación de un lugar en espera; cancelación, y aviso de vencimiento creado por el planificador. & Los procesos funcionan en \texttt{41ede30} con cuentas y cursos de prueba. La calificación la registró la administración, no el instructor. \\ \hline
+9. Registro AAAA & Continúa retirado. & La versión publicada incluye la corrección, sin comprobar con visitas reales por IPv6. \\ \hline
+\end{longtable}
+\endgroup
+
+Las comprobaciones de la tabla se hicieron desde un equipo de escritorio. El sitio se revisó además desde un teléfono con datos móviles, solo visualmente y sin registro. Los cursos de prueba se desactivaron al terminar y sus registros se conservan como historial, por lo que cuentan en los reportes. Ningún registro de negocio anterior cambió.
+
+Ese mismo día, a las 20:10 (02:10 UTC del 1 de enero), se publicó la versión final, \texttt{4e4ad6c}, con la etiqueta \texttt{main-4e4ad6cef9be}. Incluye la corrección del PR \#98: una edición guardada sin calificación o asistencia mínimas toma los valores predeterminados, 70 y 0, en lugar de producir un error. En producción se comprobó con cinco casos, dentro de una transacción que se deshizo para no dejar datos. No cambia el esquema ni la interfaz; los recorridos no se repitieron.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/evidencia-validada.png}\par\small (a) Evidencia ficticia validada por la administración.\par\medskip
+\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/pago-revision.png}\par\small (b) Pago simulado en espera de la revisión.
+\caption{Requisito documental y pago simulado en producción.}
+\label{fig:e10_requisito_pago}
+\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 31 de diciembre de 2026 (hora del centro de México), con cuentas y cursos de prueba.\par}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/lista-espera-oferta.png}\par\small (a) Lugar ofrecido a la primera persona en espera.\par\medskip
+\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/constancia.png}\par\small (b) Constancia disponible después de acreditar el módulo.
+\caption{Lista de espera y constancia en producción.}
+\label{fig:e10_espera_constancia}
+\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 31 de diciembre de 2026 (hora del centro de México), con cuentas y cursos de prueba.\par}
+\end{figure}
+
+\FloatBarrier

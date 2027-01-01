@@ -1,0 +1,11 @@
+Revisión: 4e4ad6cef9be4f3c2a84bd8f09dc31e66e6a0c0d
+Fecha: 2026-12-31T20:24:00-06:00
+Motor: 11.8.9-MariaDB-ubu2404 (contenedor efímero, sin puertos públicos)
+Migraciones registradas: 51
+Tablas totales: 51
+Columnas: 415
+Claves foráneas: 73
+  ON DELETE CASCADE: 3
+  ON DELETE RESTRICT: 56
+  ON DELETE SET NULL: 14
+Disparadores: 23

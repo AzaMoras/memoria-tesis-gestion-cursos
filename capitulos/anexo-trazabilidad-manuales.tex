@@ -1,9 +1,9 @@
 \chapter{Matriz de trazabilidad}
 \label{anexo:verificacion-demo}
 
-La tabla~\ref{tabla:trazabilidad} relaciona cada requisito funcional del capítulo~\ref{cap:desarrollo} con los componentes que lo implementan, las clases de prueba que lo comprueban y la evidencia que lo muestra. Los componentes y las pruebas corresponden a la línea base \texttt{3120304}. Las rutas de los componentes son relativas al repositorio del sistema; las clases de prueba se encuentran en \texttt{tests/}.
+La tabla~\ref{tabla:trazabilidad} relaciona cada requisito funcional del capítulo~\ref{cap:desarrollo} con los componentes que lo implementan, las clases de prueba que lo comprueban y la evidencia que lo muestra. Los componentes y las pruebas corresponden a la versión final. Las rutas de los componentes son relativas al repositorio del sistema; las clases de prueba se encuentran en \texttt{tests/}.
 
-Las figuras citadas son anteriores a esa revisión y se conservan como evidencia histórica: las de producción muestran \texttt{d73659d} y las de la demostración local se describen en la sección~\ref{sec:evidencias_funcionamiento} y en el capítulo~\ref{cap:resultados}. Por ello, la desactivación de la oferta (RF-05), las versiones de las actividades (RF-12) y las acreditaciones internas (RF-18) no aparecen en ellas ni en la versión publicada; las respaldan las pruebas y los ensayos del Anexo~\ref{anexo:infraestructura} (E.1).
+Las figuras de la demostración local tienen el origen y la fecha que indica su pie. La desactivación de la oferta (RF-05) y las versiones de las actividades (RF-12) no aparecen en ellas; las respaldan las pruebas y los ensayos del Anexo~\ref{anexo:infraestructura} (E.1). Las acreditaciones internas (RF-18) se muestran en las figuras~\ref{fig:manual_req_cumple} y~\ref{fig:manual_req_no_cumple}.
 
 \begingroup
 \setstretch{1}
@@ -50,9 +50,9 @@ RF-22 & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Politica\allowbreak
 \chapter{Manuales de Aula Verde}
 \label{anexo:manuales-demo}
 
-Los manuales técnico, de despliegue, de respaldo, de coordinación académica, de instructor, de administración institucional y de superadministración describen la revisión \texttt{3120304}. El del visitante y del participante describe la revisión \texttt{41ede30}. Cada procedimiento indica la precondición, la ruta en la interfaz o el comando, el resultado esperado y el error más común con su solución. Los nombres de menú se escriben con mayúscula inicial.
+Los manuales describen la versión \texttt{v1.0.0}. Cada procedimiento indica la precondición, la ruta en la interfaz o el comando, el resultado esperado y el error más común con su solución. Los nombres de menú se escriben con mayúscula inicial.
 
-\paragraph{Funciones aún no publicadas.} La instalación pública, \url{https://aulaverde.tech}, conservaba \texttt{d73659d}, con 46 migraciones, el 29 de diciembre de 2026 (Anexo~\ref{anexo:infraestructura}, E.9). La desactivación de la oferta, las versiones de las actividades y las acreditaciones internas estarán disponibles allí después de la actualización descrita en la sección~\ref{sec:manual_despliegue}. Las opciones que dependen de la configuración solo aparecen en el menú si la instalación las tiene habilitadas.
+\paragraph{Opciones configurables.} Las opciones que dependen de la configuración solo aparecen en el menú si la instalación las tiene habilitadas.
 
 \section{Manual técnico}
 \label{sec:manual_tecnico}
@@ -93,7 +93,7 @@ docker run --rm --network none -e "APP_KEY=$clave" -e APP_ENV=testing `
   php vendor/bin/phpunit --display-warnings --do-not-cache-result
 \end{lstlisting}
 \begin{sloppypar}
-\emph{Resultado esperado:} \texttt{OK (648 tests, 6501 assertions)}. Con las dependencias instaladas en el equipo también puede usarse \texttt{php artisan test}. \emph{Error común:} la suite se niega a ejecutarse si la configuración está en caché; solución: \texttt{php artisan config:clear}. SQLite no reproduce los bloqueos simultáneos. La compatibilidad con MariaDB se comprueba con \texttt{scripts/\allowbreak{}mariadb-\allowbreak{}migration-\allowbreak{}test.ps1} o \texttt{.sh}, y la concurrencia, con \texttt{php scripts/\allowbreak{}probar-\allowbreak{}concurrencia-\allowbreak{}cancelacion.php}, que crea y elimina su propio contenedor.
+\emph{Resultado esperado:} \texttt{OK (728 tests, 7650 assertions)}. Con las dependencias instaladas en el equipo también puede usarse \texttt{php artisan test}. \emph{Error común:} la suite se niega a ejecutarse si la configuración está en caché; solución: \texttt{php artisan config:clear}. SQLite no reproduce los bloqueos simultáneos. La compatibilidad con MariaDB se comprueba con \texttt{scripts/\allowbreak{}mariadb-\allowbreak{}migration-\allowbreak{}test.ps1} o \texttt{.sh}, y la concurrencia, con \texttt{php scripts/\allowbreak{}probar-\allowbreak{}concurrencia-\allowbreak{}cancelacion.php}, que crea y elimina su propio contenedor.
 \end{sloppypar}
 
 \paragraph{Opciones de configuración.} Se definen en el archivo privado de la aplicación y están desactivadas en una instalación nueva.
@@ -137,18 +137,18 @@ dc config --quiet
     \item \emph{Error común:} Nginx no arranca porque falta el certificado o su ruta no coincide con el dominio configurado. Solución: revisar el resultado de \texttt{nginx -t} y la ruta en \texttt{certs}.
 \end{enumerate}
 
-\paragraph{Actualización de la instalación pública.} \emph{Precondición:} revisión aprobada, ventana de mantenimiento autorizada y ensayo previo con un respaldo reciente. Pasar de \texttt{d73659d} a \texttt{3120304} añade cinco migraciones. El código anterior no funciona con el esquema nuevo.
+\paragraph{Actualización de la instalación pública.} \emph{Precondición:} revisión aprobada, ventana de mantenimiento autorizada y ensayo previo con un respaldo reciente. Revisar si la versión nueva añade migraciones: si las añade, el código anterior puede no funcionar con el esquema nuevo.
 \begin{enumerate}
     \item Identificar los archivos de Compose registrados en el contenedor \texttt{app} y usarlos en el mismo orden. Comprobar que \texttt{nginx}, \texttt{scheduler} y \texttt{mail-worker} registran los mismos; si difieren, aclarar el motivo antes de seguir.
     \item Contar las discrepancias en cursos, actividades e invitaciones con la consulta de solo lectura de la guía. Las tres deben ser cero; si no, detenerse sin corregir datos.
     \item Construir las imágenes de \texttt{app} y \texttt{nginx} con una etiqueta nueva y conservar las anteriores.
-    \item Restaurar una copia reciente en un proyecto de Compose separado, migrarla y comprobar 51 migraciones, 51 tablas, 73 claves foráneas y 23 disparadores. No iniciar allí el planificador ni el trabajador de correo, porque procesarían datos de la copia.
+    \item Restaurar una copia reciente en un proyecto de Compose separado, migrarla y comprobar que el esquema coincide con el de la tabla~\ref{tabla:linea_base}. No iniciar allí el planificador ni el trabajador de correo, porque procesarían datos de la copia.
     \item Detener los servicios y tomar un respaldo nuevo (sección~\ref{sec:manual_respaldo}). Cambiar \texttt{AULA\_RELEASE}, migrar y recrear, en orden, \texttt{app}, \texttt{nginx}, \texttt{scheduler} y \texttt{mail-worker}.
     \item \emph{Resultado esperado:} los cinco servicios están activos; los cuatro de la aplicación usan la etiqueta nueva; \texttt{/up}, el catálogo y el inicio de sesión responden 200. Después se comprueban con cuentas autorizadas los cinco roles, la entrega de un correo, la lista de espera y un requisito documental.
     \item \emph{Error común:} los correos quedan en cola porque se omitió el perfil \texttt{mail} al recrear los servicios. Solución: repetir la orden con \texttt{-{}-profile mail}.
 \end{enumerate}
 
-\paragraph{Estado.} Al 29 de diciembre de 2026 esta actualización no se ha aplicado. Se ensayó en una réplica local con datos ficticios, incluida la vuelta a la versión anterior, y en Hostinger, en un entorno aislado, con una copia de producción (Anexo~\ref{anexo:infraestructura}, E.9). Si el candidato definitivo no es \texttt{3120304}, el ensayo debe repetirse con las imágenes nuevas y un respaldo reciente. El registro AAAA está retirado y no debe restaurarse hasta desplegar la corrección del acceso por IPv6 y comprobarla en el servidor.
+\paragraph{Estado.} La versión \texttt{v1.0.0} se publicó con este procedimiento el 31 de diciembre de 2026 (Anexo~\ref{anexo:infraestructura}, E.10). El registro AAAA está retirado y no debe restaurarse hasta comprobar en el servidor que se conserva la dirección de origen.
 
 \section{Manual de respaldo y restauración}
 \label{sec:manual_respaldo}
@@ -169,7 +169,7 @@ dc config --quiet
 \paragraph{Reversión tras una actualización.}
 \begin{enumerate}
     \item Si la falla ocurre \emph{antes de migrar}, recuperar la etiqueta anterior en \texttt{AULA\_RELEASE}, conservar los volúmenes y recrear \texttt{app}, \texttt{nginx}, \texttt{scheduler} y \texttt{mail-worker}.
-    \item Si ocurre \emph{después de migrar} a \texttt{3120304}, cambiar solo la etiqueta no basta. Se restaura el respaldo en volúmenes nuevos junto con las imágenes anteriores y se conservan los volúmenes actuales. Las escrituras posteriores al respaldo se pierden, por lo que debe acordarse antes cómo recuperarlas.
+    \item Si ocurre \emph{después de migrar}, cambiar solo la etiqueta no basta. Se restaura el respaldo en volúmenes nuevos junto con las imágenes anteriores y se conservan los volúmenes actuales. Las escrituras posteriores al respaldo se pierden, por lo que debe acordarse antes cómo recuperarlas.
 \end{enumerate}
 
 \paragraph{Restauración.}
@@ -259,7 +259,7 @@ dc config --quiet
 \begin{enumerate}
     \item \emph{Ruta:} Categorías, Crear categoría. Si ya existe una adecuada, se omite este paso.
     \item \emph{Ruta:} Cursos, Crear curso. Elegir la categoría y escribir título, descripción y objetivos. El curso se guarda como borrador.
-    \item \emph{Ruta:} Ediciones, Crear edición. Definir clave, fechas, cierre de inscripciones, precio, modalidad, vigencia académica, calificación mínima y, en una edición acompañada, asistencia mínima. Revisar todo antes de abrirla, porque una edición abierta ya no se puede editar.
+    \item \emph{Ruta:} Ediciones, Crear edición. Definir clave, fechas, cierre de inscripciones, precio, modalidad, vigencia académica, calificación mínima y, en una edición acompañada, asistencia mínima. Si los mínimos se dejan vacíos, se guardan 70 y 0. Revisar todo antes de abrirla, porque una edición abierta ya no se puede editar.
     \item \emph{Ruta:} Grupos, Crear grupo. Escribir el código y un cupo positivo.
     \item Publicar en este orden: Publicar curso, Abrir edición y Abrir grupo. \emph{Resultado:} la ficha aparece en el catálogo público.
     \item \emph{Errores comunes:} \say{Publica el curso y abre su edición antes del grupo} indica que no se siguió el orden. Si la edición se abrió sin vigencia, no se puede activar el acceso académico y los participantes solo consultan materiales. Si se abrió sin calificación mínima, no admite evaluaciones finales ni constancias.
@@ -355,7 +355,7 @@ Un curso publicado admite cambios en el título, la descripción y los objetivos
 \begin{enumerate}
     \item En Actividades y entregas, pulsar Ver entregas en la actividad.
     \item Comprobar el número de intento y la versión de la actividad. Calificar con los criterios que se muestran junto a la entrega, porque son los de la versión con la que se hizo, aunque después se haya publicado otra.
-    \item Abrir la respuesta o Descargar evidencia, escribir una calificación de 0 a 100 y la retroalimentación, y pulsar Guardar calificación. \emph{Resultado:} el participante recibe un aviso y el resultado se refleja en su avance.
+    \item Abrir la respuesta o Descargar evidencia, escribir una calificación entre 0 y el máximo de la actividad, y la retroalimentación, y pulsar Guardar calificación. \emph{Resultado:} el participante recibe un aviso y el resultado se refleja en su avance.
     \item \emph{Límites:} una calificación guardada no se puede corregir desde la interfaz. Los cuestionarios se califican automáticamente y los intentos sin enviar no admiten calificación.
 \end{enumerate}
 
