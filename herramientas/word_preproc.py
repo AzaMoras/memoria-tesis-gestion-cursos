@@ -330,6 +330,7 @@ class Renderizador:
             '\\IfFileExists{lmodern.sty}{\\usepackage{lmodern}}{}\n'
             '\\usepackage[spanish]{babel}\n\\usepackage[table]{xcolor}\n'
             '\\usepackage{amsmath,amssymb,graphicx,setspace,array}\n'
+            '\\graphicspath{{../../../}}\n'
             '\\usepackage{tikz}\n%s\n%s\n'
             '\\begin{document}\n%s\n\\end{document}\n'
         ) % (TEXTO_ANCHO_CM, self.preambulo, '\n'.join(self.bloques), cuerpo.strip())
@@ -365,7 +366,9 @@ def procesar_figuras(texto, raiz, entradas_lof, rend):
         if cap is not None and idx[0] < len(entradas_lof):
             numero = entradas_lof[idx[0]][0]
             idx[0] += 1
-        if '\\includegraphics' in resto and '\\begin{tikzpicture}' not in resto:
+        # pandoc ignora trim y clip: las figuras recortadas se renderizan con LaTeX, como los diagramas.
+        recortada = re.search(r'\btrim\s*=', resto)
+        if '\\includegraphics' in resto and '\\begin{tikzpicture}' not in resto and not recortada:
             resto = resto.replace('\\centering', '')
             pareja = '\\begin{minipage}' in resto
             resto = re.sub(r'\\begin\{minipage\}(\[[^\]]*\])?\{[^}]*\}', '\n\n', resto)
