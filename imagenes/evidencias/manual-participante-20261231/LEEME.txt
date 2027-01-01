@@ -1,0 +1,42 @@
+Evidencias del manual del visitante y del participante (Issue #12)
+
+Fecha: 2026-12-31
+Revisión del sistema: 41ede30 (incluye PR #96 / 3c046fd de la Issue #37 y PR #95 / 41ede30 del diseño Nervadura)
+Entorno: Demostración local aislada en Docker (proyecto temporal aula-issue12-41ede30, base aula_demo_seeder poblada mediante Database\Seeders\DemostracionSeeder con datos y cuentas ficticias).
+
+Archivos:
+- ficha-requisito-interno-sin-sesion.png: Ficha pública del curso con requisito académico interno sin sesión iniciada.
+- ficha-requisito-interno-cumple.png: Misma ficha con sesión de participante que cumple el requisito («Cumples este requisito.»).
+- ficha-requisito-interno-no-cumple.png: Misma ficha con sesión de participante que no lo cumple («Todavía no cumples este requisito.»).
+- iniciar-intento-actividad.png: Vista de «Actividades y resultados» en el aula virtual mostrando el botón «Iniciar intento» y el tiempo límite de la evaluación.
+
+Alcance de la verificación del 31 de diciembre de 2026
+
+Las tres fichas corresponden al mismo curso. La demostración tenía deshabilitados los pagos simulados. Las figuras del manual amplían detalles mediante LaTeX y conservan los PNG completos en esta carpeta.
+
+Se contrastaron las instrucciones con las vistas y los servicios de 41ede30. Las capturas documentan los estados visibles, sin acreditar por sí solas el envío de una entrega ni un recorrido manual completo.
+
+Pruebas automatizadas en la copia Docker aislada, con APP_ENV=testing, DB_CONNECTION=sqlite, DB_DATABASE=:memory: y DB_URL vacío. PHPUnit 12.5.39 completó 217 pruebas con 2768 aserciones sin fallos.
+
+Selección ejecutada desde la raíz de la copia aislada con la configuración de pruebas indicada:
+php vendor/bin/phpunit --do-not-cache-result --filter 'AcreditacionInternaInscripcionTest|AulaVirtualTest|AutenticacionTest|CancelacionInscripcionHttpTest|CatalogoCursosTest|EntregasAcademicasTest|IntentosReforzamientoVigenciaTest|PagosSimuladosHttpTest|RecorridoAcademicoTest|RecuperacionContrasenaTest|RegistroPublicoTest|VerificacionCorreoPrivadoTest|ConstanciaServiceTest|ListaEsperaHttpTest|RequisitosInscripcionHttpTest|InscripcionGratuitaTest' tests/Feature
+
+Recorrido funcional en Chrome del 31 de diciembre de 2026
+
+Se usó una ventana de incógnito y la demostración Docker de 41ede30. Para correo verificado, pagos simulados, lista de espera y requisitos documentales se utilizó una instancia temporal de la misma imagen con esas opciones habilitadas. Ambas usaron únicamente la base ficticia aula_demo_seeder y Mailpit local. Para la recuperación se procesó la cola de correo de la demo. No se repitieron las pruebas PHPUnit ni se sustituyeron las capturas.
+
+Resultados observados en el navegador, en el orden del manual
+
+1. Oferta. Desde Inicio se abrió Cursos. Buscar cursos con «Linux» devolvió Fundamentos de Linux. Ver detalles mostró LIN-G01, precio gratuito, fechas en UTC, capacidad máxima de 18 y ausencia de requisitos. Al combinar Infraestructura digital con Con acompañamiento aparecieron dos cursos, ciberseguridad y computación en la nube.
+2. Cuenta. Crear cuenta inició la sesión y devolvió a la ficha. Cerrar sesión devolvió al inicio público. En la instancia con verificación, Mi cuenta indicó que el acceso académico estaba restringido. Se siguió Verificar mi correo, Reenviar correo de verificación y Confirmar mi correo con el código de Mailpit. El perfil confirmó la verificación.
+3. Recuperación. En Iniciar sesión se siguió ¿Olvidaste tu contraseña?, Solicitar código y Ya tengo un código. Se introdujeron el correo, el código de Mailpit y la nueva contraseña por duplicado. Guardar contraseña confirmó el cambio. El nuevo acceso abrió Mi cuenta.
+4. Requisitos. Se conservaron las tres evidencias anteriores de acreditación interna. La demo tenía un único requisito, interno. Aunque se habilitó la opción documental, no había un requisito de archivo para probar la carga ni la revisión.
+5. Inscripción. En LIN-G01 se marcó la confirmación y se pulsó Inscribirme gratis. Mis cursos indicó inscripción confirmada. Entrar al aula mostró tres módulos y sus enlaces de lectura con vigencia académica pendiente. No se abrieron sitios externos.
+6. Pago ficticio. Reservar para pago simulado en AMB-G01 abrió directamente Pago simulado. También se comprobó la ruta del manual mediante Volver a Mis cursos y Consultar pago simulado. Tras confirmar el registro sin cargo monetario y pulsar Registrar pago simulado, el historial mostró 180.00 MXN pendientes. Mis cursos mantuvo la inscripción pendiente de pago, sin acceso al aula. No se realizó aprobación administrativa.
+7. Espera. RED-G01 indicó que no había lugares. Solicitar lugar en lista de espera abrió la lista. Mis cursos y Consultar lista de espera mostraron de nuevo la posición 1 y el estado «esperando». No se liberó un lugar ni se generó una oferta. Quedan sin probar su aceptación, rechazo, vencimiento y el cierre del plazo sin aviso.
+8. Estudio. En WEB-G01 se abrió Mis cursos, Entrar al aula y Actividades y resultados. Iniciar intento habilitó el cuestionario, mostró el intento 1 en curso y una hora límite de 09:37 UTC para los 30 minutos anunciados. Al volver desde Mis cursos se conservaron la pregunta y el límite. Enviar entrega mostró «Entrega recibida», 100.00 de 100, una respuesta correcta de una y el módulo acreditado. Solicitar prórroga gratuita de 14 días cambió el vencimiento del 30/01/2027 al 13/02/2027 a la misma hora.
+9. Cancelación y constancia. En LIN-G01 se revisó el resumen, se escribió un motivo, se marcó la confirmación y se pulsó Confirmar cancelación. La inscripción quedó cancelada en el historial y el aula dejó de estar disponible. En WEB-G01 se vio Cancelar inscripción antes de iniciar el intento. El enlace desapareció al iniciarlo, antes de enviar la respuesta. No se provocó el mensaje de rechazo del servidor. No había constancias emitidas para probar la descarga.
+
+Otros límites. No se probaron el enlace alternativo de verificación, la caducidad o los límites de reenvío de códigos, la publicación de una versión durante el intento, el reforzamiento, las entregas por texto, enlace o archivo, las sesiones virtuales ni el fin de vigencia. La evaluación disponible para el recorrido era un cuestionario. No se alteraron plazos, oferta ni decisiones institucionales para simular estos resultados.
+
+Se cerró la ventana privada y se retiró la instancia temporal. Los registros ficticios del recorrido permanecen en la demo, incluidos el pago pendiente, la solicitud de espera, el intento enviado y la prórroga. No se modificaron el manual ni las imágenes.
