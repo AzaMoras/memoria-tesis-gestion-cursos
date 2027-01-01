@@ -1,0 +1,59 @@
+
+   INFO  Preparing database.  
+
+  Creating migration table ...................................... 49.27ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_users_table .......................... 46.52ms DONE
+  0001_01_01_000001_create_cache_table .......................... 11.94ms DONE
+  0001_01_01_000002_create_jobs_table ........................... 16.42ms DONE
+  2026_10_26_100001_create_sedes_table ........................... 4.75ms DONE
+  2026_10_26_100002_create_instituciones_table .................. 78.97ms DONE
+  2026_10_26_100003_add_account_fields_to_users_table ........... 32.47ms DONE
+  2026_10_26_100004_create_roles_table .......................... 21.12ms DONE
+  2026_10_26_100005_create_permisos_table ....................... 14.32ms DONE
+  2026_10_26_100006_create_usuario_rol_table ................... 119.10ms DONE
+  2026_10_26_100007_create_rol_permiso_table .................... 22.21ms DONE
+  2026_10_26_100008_create_solicitudes_registro_table ........... 38.98ms DONE
+  2026_10_26_100009_create_documentos_solicitud_table ........... 14.27ms DONE
+  2026_10_26_100010_create_participantes_table .................. 22.93ms DONE
+  2026_10_26_100011_create_instructores_table ................... 57.55ms DONE
+  2026_10_26_100012_create_bitacora_table ....................... 56.11ms DONE
+  2026_10_26_100013_create_inactivos_table ...................... 55.83ms DONE
+  2026_10_26_100014_create_categorias_curso_table ............... 25.46ms DONE
+  2026_10_26_100015_create_cursos_table ......................... 37.54ms DONE
+  2026_10_26_100016_create_ediciones_table ...................... 15.46ms DONE
+  2026_10_26_100017_create_grupos_table ......................... 25.66ms DONE
+  2026_10_26_100018_create_grupo_instructor_table ............... 23.21ms DONE
+  2026_10_26_100019_create_sesiones_table ....................... 29.79ms DONE
+  2026_10_26_100020_create_requisitos_table ..................... 25.50ms DONE
+  2026_10_26_100021_create_curso_requisito_table ................ 43.58ms DONE
+  2026_10_26_100022_create_participante_requisito_table ......... 42.99ms DONE
+  2026_10_26_100023_create_inscripciones_table .................. 20.43ms DONE
+  2026_10_26_100024_create_lista_espera_table ................... 49.71ms DONE
+  2026_10_26_100025_create_modulos_curso_table .................. 24.92ms DONE
+  2026_10_26_100026_create_materiales_curso_table ............... 11.53ms DONE
+  2026_10_26_100027_create_actividades_table .................... 39.03ms DONE
+  2026_10_26_100028_create_entregas_table ....................... 20.68ms DONE
+  2026_10_26_100029_create_evaluaciones_table ................... 27.16ms DONE
+  2026_10_26_100030_create_asistencias_table .................... 34.33ms DONE
+  2026_10_26_100031_create_constancias_table .................... 20.49ms DONE
+  2026_10_26_100032_create_pagos_table .......................... 20.23ms DONE
+  2026_11_10_000001_add_vigencia_to_ediciones_and_inscripciones . 18.10ms DONE
+  2026_12_06_000001_add_periodos_to_grupo_instructor ............ 21.73ms DONE
+  2026_12_06_000002_add_instructor_to_sesiones ................... 9.90ms DONE
+  2026_12_07_000001_add_controles_recuperacion_contrasena ....... 16.61ms DONE
+  2026_12_07_000001_register_academic_session_permissions ........ 3.25ms DONE
+  2026_12_14_000001_add_superadministracion_global .............. 39.47ms DONE
+  2026_12_14_000002_add_version_acceso_to_users .................. 3.57ms DONE
+  2026_12_15_000001_add_invitaciones_cuenta ..................... 24.80ms DONE
+  2026_12_17_000001_create_evidencias_requisito_table ........... 30.60ms DONE
+  2026_12_17_000002_register_academic_and_reporting_permissions .. 1.54ms DONE
+  2026_12_17_000003_create_notifications_table ................... 7.90ms DONE
+  2026_12_23_000001_normalizar_institucion_cursos ................ 9.26ms DONE
+  2026_12_23_000002_normalizar_curso_actividades ................ 34.24ms DONE
+  2026_12_23_000003_normalizar_destinatario_invitaciones ........ 27.62ms DONE
+  2026_12_24_000001_versionar_actividades_academicas ........... 136.74ms DONE
+  2026_12_27_000001_create_requisitos_internos .................. 51.69ms DONE
+

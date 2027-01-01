@@ -54,8 +54,11 @@ function Pandoc(doc)
       salida:insert(pandoc.Div({}, {id = 'refs'}))
     elseif s and s:match('^ZZSINTOC') then
       salida:insert(pandoc.Div({pandoc.Para(sin_marcador(b))}, {['custom-style'] = 'TOC Heading'}))
+    elseif s and s:match('^ZZENTRADA') then
+      salida:insert(pandoc.Div({pandoc.Para(sin_marcador(b))}, {['custom-style'] = 'Entrada de lista'}))
     elseif s and s:match('^ZZLEYENDA') then
-      salida:insert(pandoc.Div({pandoc.Para(sin_marcador(b))}, {['custom-style'] = 'Image Caption'}))
+      local estilo = s:match('^ZZLEYENDA%s+Fuente:') and 'Fuente' or 'Leyenda de código'
+      salida:insert(pandoc.Div({pandoc.Para(sin_marcador(b))}, {['custom-style'] = estilo}))
     elseif s and s:match('^ZZ') then
       io.stderr:write('Marcador sin tratar: ' .. s .. '\n')
     else
@@ -64,6 +67,19 @@ function Pandoc(doc)
   end
   doc.blocks = salida
   return doc
+end
+
+function Figure(f)
+  -- Pandoc reparte en celdas una figura con varias imágenes y las reduce; aquí se apilan como en el PDF.
+  local imagenes = 0
+  f:walk({Image = function() imagenes = imagenes + 1 end})
+  if imagenes < 2 then return nil end
+  local salida = pandoc.List()
+  for _, b in ipairs(f.content) do
+    salida:insert(pandoc.Div({b}, {['custom-style'] = 'Captioned Figure'}))
+  end
+  salida:insert(pandoc.Div(f.caption.long, {['custom-style'] = 'Image Caption'}))
+  return pandoc.Div(salida, pandoc.Attr(f.identifier))
 end
 
 function Header(h)

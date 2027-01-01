@@ -16,6 +16,8 @@ import zipfile
 
 TEXTO_ANCHO_CM = 16.51
 TEXTO_ALTO_CM = 21.5
+# Alto de las imágenes de una figura doble, para que quepa en una página con su texto.
+PANEL_ALTO_CM = {'apaisada': 6.4, 'vertical': 7.5}
 DPI = 200
 
 
@@ -338,6 +340,19 @@ class Renderizador:
         return '\\includegraphics[width=ZZANCHO-%s]{build/word-src/figs/%s.png}' % (nombre, nombre)
 
 
+def ajustar_paneles(contenido, raiz):
+    """Las imágenes de una figura con varias van apiladas: limita su alto."""
+    pat = re.compile(r'\\includegraphics\[width=([\d.]+)\\textwidth\]\{([^}]*\.png)\}')
+    if contenido.count('\\includegraphics') < 2:
+        return contenido
+
+    def fn(m):
+        w, h = tam_png(os.path.join(raiz, m.group(2)))
+        ancho = min(float(m.group(1)), 0.86) * TEXTO_ANCHO_CM
+        return '\\includegraphics[width=%.2fcm]{%s}' % (min(ancho, PANEL_ALTO_CM['apaisada' if w > h else 'vertical'] * w / h), m.group(2))
+    return pat.sub(fn, contenido)
+
+
 def procesar_figuras(texto, raiz, entradas_lof, rend):
     pat = re.compile(r'\\begin\{figure\*?\}(\[[^\]]*\])?(.*?)\\end\{figure\*?\}', re.S)
     idx = [0]
@@ -377,6 +392,7 @@ def procesar_figuras(texto, raiz, entradas_lof, rend):
             contenido = normalizar_imagenes(resto, raiz, '0.80\\textwidth' if pareja else None)
             if pareja:
                 contenido = re.sub(r'(\\includegraphics[^\n]*?\})', r'\n\n\1\n\n', contenido)
+            contenido = ajustar_paneles(contenido, raiz)
         else:
             contenido = rend.agregar(resto)
         r = '\\begin{figure}[htbp]\n\\centering\n' + contenido.strip() + '\n'
@@ -592,6 +608,7 @@ def portada(cuerpo_titulo):
     t = re.sub(r'\\(vspace|hspace)\*?\{[^}]*\}', '\n\n', t)
     t = re.sub(r'\\(medskip|smallskip|bigskip|centering|vfill)\b', '\n\n', t)
     t = t.replace('\\hfill', ', ')
+    t = re.sub(r'\s*\\quad\b\s*', '~~~', t)
     t = normalizar_imagenes(t, '', None)
     return '\nZZPORTADAINIZZ\n\n' + t + '\n\nZZPORTADAFINZZ\n\nZZSALTOZZ\n\n'
 
@@ -618,7 +635,7 @@ def limpieza_general(texto):
     texto = re.sub(r'\\\\\*', r'\\\\', texto)
     texto = re.sub(r'\\\\\s*\[[^\]]*\]', r'\\\\', texto)
     for c in ['phantomsection', 'noindent', 'medskip', 'smallskip', 'bigskip', 'clearpage',
-              'newpage', 'cleardoublepage', 'begingroup', 'endgroup', 'vfill', 'hfill',
+              'newpage', 'pagebreak', 'cleardoublepage', 'begingroup', 'endgroup', 'vfill', 'hfill',
               'raggedright', 'arraybackslash', 'small', 'footnotesize', 'scriptsize', 'tiny',
               'normalsize', 'large', 'Large', 'LARGE', 'protect']:
         texto = re.sub(r'\\' + c + r'(?![A-Za-z])\s?', '', texto)
@@ -663,7 +680,8 @@ def autorizacion_xml(raiz):
         return ('<w:p><w:pPr><w:spacing w:before="%d" w:after="%d" w:line="276" w:lineRule="auto"/>'
                 '<w:ind w:firstLine="0"/><w:jc w:val="%s"/>%s</w:pPr>%s</w:p>') % (antes, despues, jc, extra_ppr, contenido)
 
-    x = [par(run(titulo, '<w:b/><w:sz w:val="40"/>'), 'center', 1600, 600)]
+    # El nivel de esquema incluye la hoja en el índice general, como en el PDF.
+    x = [par(run(titulo, '<w:b/><w:sz w:val="40"/>'), 'center', 1600, 600, '<w:outlineLvl w:val="0"/>')]
     x.append(par(run(limpio(aprobacion)), 'both', 0, 360))
     x.append(par(run(grado, '<w:b/><w:sz w:val="28"/>'), 'center', 120, 60))
     x.append(par(run(mencion), 'center', 0, 360))
@@ -739,7 +757,7 @@ def etapa_prep(raiz):
     def lista(titulo, entradas, prefijo):
         r = '\n\nZZSINTOC %s\n\n' % titulo
         for n, t in entradas:
-            r += '%s %s: %s\n\n' % (prefijo, n, resolver_refs(t, etiquetas))
+            r += 'ZZENTRADA %s %s: %s\n\n' % (prefijo, n, resolver_refs(t, etiquetas))
         return r + 'ZZSALTOZZ\n\n'
     cuerpo = cuerpo.replace('\\tableofcontents', '\n\nZZTOCZZ\n\nZZSALTOZZ\n\n')
     cuerpo = cuerpo.replace('\\listoffigures', lista('Índice de figuras', lof, 'Figura'))
@@ -838,7 +856,22 @@ def etapa_ref(raiz):
             c, '<w:jc w:val="center"/><w:spacing w:before="60" w:after="200" w:line="276" w:lineRule="auto"/>',
             ('jc', 'spacing')))
     st = ajustar_estilo(st, 'CaptionedFigure', lambda c: poner_ppr(c, '<w:jc w:val="center"/>', ('jc',)))
+    st = ajustar_estilo(st, 'ImageCaption', lambda c: poner_ppr(
+        c, '<w:keepNext/><w:jc w:val="center"/><w:spacing w:before="60" w:after="40" w:line="276" w:lineRule="auto"/>',
+        ('keepNext', 'jc', 'spacing')))
     st = ajustar_estilo(st, 'Heading1', lambda c: poner_ppr(c, '<w:pageBreakBefore/>', ('pageBreakBefore',)))
+
+    # Negrita, y un tabulador tras el número que deja espacio a los de tres niveles.
+    def titulo(pos):
+        def fn(c):
+            c = re.sub(r'<w:tabs>.*?</w:tabs>', '', c, flags=re.S)
+            tab = '<w:tabs><w:tab w:val="left" w:pos="%d"/></w:tabs>' % pos
+            c = c.replace('<w:spacing', tab + '<w:spacing', 1) if '<w:spacing' in c else poner_ppr(c, tab)
+            c = re.sub(r'<w:b(Cs)?\b[^>]*/>', '', c)
+            return re.sub(r'(<w:rPr>(?:\s*<w:rFonts\b[^>]*/>)?)', r'\1<w:b/><w:bCs/>', c, count=1)
+        return fn
+    for sid, pos in (('Heading1', 560), ('Heading2', 720), ('Heading3', 960)):
+        st = ajustar_estilo(st, sid, titulo(pos))
 
     def tabla(c):
         c = re.sub(r'<w:tblBorders>.*?</w:tblBorders>', '', c, flags=re.S)
@@ -853,6 +886,19 @@ def etapa_ref(raiz):
         '<w:style w:type="paragraph" w:customStyle="1" w:styleId="TextoTabla"><w:name w:val="Texto de tabla"/>'
         '<w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr>'
         '<w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:style>'
+        '<w:style w:type="paragraph" w:customStyle="1" w:styleId="Fuente"><w:name w:val="Fuente"/>'
+        '<w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="240" w:line="252" w:lineRule="auto"/>'
+        '<w:jc w:val="center"/></w:pPr><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>'
+        '<w:style w:type="paragraph" w:customStyle="1" w:styleId="Leyendadecdigo"><w:name w:val="Leyenda de código"/>'
+        '<w:basedOn w:val="Caption"/><w:pPr><w:keepNext w:val="0"/><w:spacing w:before="60" w:after="240" w:line="276" w:lineRule="auto"/>'
+        '<w:jc w:val="center"/></w:pPr></w:style>'
+        '<w:style w:type="paragraph" w:customStyle="1" w:styleId="TrasTabla"><w:name w:val="Tras tabla"/>'
+        '<w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="240" w:after="160" w:line="360" w:lineRule="auto"/>'
+        '<w:jc w:val="both"/></w:pPr></w:style>'
+        '<w:style w:type="paragraph" w:customStyle="1" w:styleId="EntradaLista"><w:name w:val="Entrada de lista"/>'
+        '<w:basedOn w:val="Normal"/><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9350"/></w:tabs>'
+        '<w:spacing w:before="0" w:after="80" w:line="276" w:lineRule="auto"/><w:ind w:left="360" w:right="720" w:hanging="360"/>'
+        '<w:jc w:val="left"/></w:pPr></w:style>'
         '<w:style w:type="character" w:customStyle="1" w:styleId="Pendiente"><w:name w:val="Pendiente"/>'
         '<w:rPr><w:b/><w:color w:val="C00000"/></w:rPr></w:style>'
         '<w:style w:type="paragraph" w:customStyle="1" w:styleId="Autorizacion"><w:name w:val="Autorizacion"/>'
@@ -917,6 +963,8 @@ def paginar(doc):
     if len(partes) != 2:
         raise SystemExit('No se encontró el cambio a números arábigos')
     patron = re.compile(r'<w:sectPr\b.*?</w:sectPr>', re.S)
+    # La sección que pandoc abre antes del primer capítulo quedaría vacía, como una página en blanco.
+    partes[1] = re.sub(r'^\s*<w:p>\s*<w:pPr>\s*<w:sectPr\b.*?</w:sectPr>\s*</w:pPr>\s*</w:p>', '', partes[1], count=1, flags=re.S)
 
     def numerar(parte, formato, portada):
         n = [0]
@@ -936,10 +984,71 @@ def paginar(doc):
 ANCHO_TEXTO = 9360  # 6.5 pulgadas, en veinteavos de punto
 
 
+def tabla_diccionario(t):
+    """Reparte las cinco columnas del diccionario como en el PDF, en todo el ancho."""
+    partes = (3.6, 4.4, 1.2, 1.3, 5.0)
+    anchos = [int(p * ANCHO_TEXTO / sum(partes)) for p in partes]
+    rejilla = '<w:tblGrid>%s</w:tblGrid>' % ''.join('<w:gridCol w:w="%d"/>' % a for a in anchos)
+    t = re.sub(r'<w:tblGrid>.*?</w:tblGrid>', rejilla, t, count=1, flags=re.S)
+    t = re.sub(r'<w:tblW\b[^>]*/>', '<w:tblW w:type="pct" w:w="5000"/>', t, count=1)
+    if '<w:tblLayout' in t:
+        t = re.sub(r'<w:tblLayout\b[^>]*/>', '<w:tblLayout w:type="fixed"/>', t, count=1)
+    else:
+        t = re.sub(r'(<w:tblW\b[^>]*/>)', r'\1<w:tblLayout w:type="fixed"/>', t, count=1)
+
+    def fila(f):
+        celdas = re.findall(r'<w:tc>.*?</w:tc>', f.group(0), flags=re.S)
+        if len(celdas) != 5:
+            return f.group(0)
+        n = [0]
+
+        def celda(c):
+            a = '<w:tcW w:w="%d" w:type="dxa"/>' % anchos[n[0]]
+            n[0] += 1
+            x = re.sub(r'<w:tcW\b[^>]*/>', '', c.group(0))
+            x = re.sub(r'<w:tcPr ?/>', '<w:tcPr></w:tcPr>', x)
+            return x.replace('<w:tcPr>', '<w:tcPr>' + a, 1) if '<w:tcPr>' in x else x.replace('<w:tc>', '<w:tc><w:tcPr>' + a + '</w:tcPr>', 1)
+        return re.sub(r'<w:tc>.*?</w:tc>', celda, f.group(0), flags=re.S)
+    return re.sub(r'<w:tr\b(?!P).*?</w:tr>', fila, t, flags=re.S)
+
+
+def cabeceras_y_espacio(doc):
+    """Sombrea la cabecera de las tablas, separa el texto que las sigue y da estilo a su fuente."""
+    def tabla(m):
+        t = m.group(0)
+        if '<w:insideV w:val="nil"/>' in t:
+            return t
+        objetivo = 2 if 'Referencia (ON DELETE)' in re.sub(r'<[^>]+>', '', t) else 1
+        n = [0]
+
+        def fila(f):
+            n[0] += 1
+            return f.group(0) if n[0] != objetivo else re.sub(r'<w:tc>.*?</w:tc>', celda, f.group(0), flags=re.S)
+
+        def celda(c):
+            x, gris = c.group(0), '<w:shd w:val="clear" w:color="auto" w:fill="E6E6E6"/>'
+            x = re.sub(r'<w:tcPr ?/>', '<w:tcPr></w:tcPr>', x)
+            if '<w:tcPr>' in x:
+                return x.replace('</w:tcPr>', gris + '</w:tcPr>', 1)
+            return x.replace('<w:tc>', '<w:tc><w:tcPr>' + gris + '</w:tcPr>', 1)
+        return re.sub(r'<w:tr\b(?!P).*?</w:tr>', fila, t, flags=re.S)
+    doc = re.sub(r'<w:tbl>.*?</w:tbl>', tabla, doc, flags=re.S)
+
+    def siguiente(m):
+        fuente = re.sub(r'<[^>]+>', '', m.group(2)).strip().startswith('Fuente:')
+        p = re.sub(r'<w:pStyle w:val="(BodyText|FirstParagraph)" ?/>',
+                   '<w:pStyle w:val="%s"/>' % ('Fuente' if fuente else 'TrasTabla'), m.group(2), count=1)
+        return m.group(1) + p
+    return re.sub(r'(</w:tbl>\s*(?:<w:bookmark(?:Start|End)\b[^>]*/>\s*)*)(<w:p>(?:(?!</w:p>).)*</w:p>)', siguiente, doc, flags=re.S)
+
+
 def ajustar_tablas(doc):
     """Reparte las columnas en el ancho del texto y usa la letra pequeña de las tablas del PDF."""
     def fn(m):
         t = m.group(0).replace('<w:pStyle w:val="Compact" />', '<w:pStyle w:val="TextoTabla" />')
+        t = re.sub(r'(<w:rStyle w:val="VerbatimChar" ?/>)', r'\1<w:sz w:val="17"/><w:szCs w:val="17"/>', t)
+        if 'Referencia (ON DELETE)' in re.sub(r'<[^>]+>', '', t):
+            return tabla_diccionario(t)
         anchos = [int(v) for v in re.findall(r'<w:gridCol w:w="(\d+)"', t)]
         if 'w:type="pct"' not in t or not anchos or 'w:type="fixed"' not in t:
             return t
@@ -947,6 +1056,75 @@ def ajustar_tablas(doc):
         t = re.sub(r'<w:gridCol w:w="(\d+)"', lambda g: '<w:gridCol w:w="%d"' % (int(g.group(1)) * ANCHO_TEXTO // total), t)
         return re.sub(r'<w:tblW w:type="pct" w:w="\d+" ?/>', '<w:tblW w:type="pct" w:w="5000"/>', t, count=1)
     return re.sub(r'<w:tbl>.*?</w:tbl>', fn, doc, flags=re.S)
+
+
+def evitar_cortes(doc):
+    """No parte filas entre páginas ni separa el encabezado de una tabla o el pie de un código."""
+    def tabla(m):
+        n = [0]
+
+        def fila(f):
+            n[0] += 1
+            tr = f.group(0)
+            if '<w:trPr>' in tr:
+                tr = tr.replace('<w:trPr>', '<w:trPr><w:cantSplit/>', 1)
+            else:
+                tr = re.sub(r'(<w:tr\b[^>]*>)', r'\1<w:trPr><w:cantSplit/></w:trPr>', tr, count=1)
+            if n[0] <= 2:
+                tr = re.sub(r'(<w:pStyle w:val="[^"]*" ?/>)', r'\1<w:keepNext/>', tr)
+            return tr
+        return re.sub(r'<w:tr\b(?!P).*?</w:tr>', fila, m.group(0), flags=re.S)
+    doc = re.sub(r'<w:tbl>.*?</w:tbl>', tabla, doc, flags=re.S)
+    doc = re.sub(r'(<w:pStyle w:val="SourceCode" ?/>)', r'\1<w:keepNext/>', doc)
+
+    def parrafo(m):
+        # Un párrafo solo en negrita es un subtítulo: va con lo que sigue.
+        p = m.group(0)
+        tramos = [r for r in re.findall(r'<w:r>.*?</w:r>', p, flags=re.S) if '<w:t' in r]
+        if tramos and all(re.search(r'<w:b ?/>', r) for r in tramos):
+            p = re.sub(r'(<w:pStyle w:val="(?:BodyText|FirstParagraph)" ?/>)', r'\1<w:keepNext/>', p, count=1)
+        return p
+    return re.sub(r'<w:p>(?:(?!</w:p>).)*</w:p>', parrafo, doc, flags=re.S)
+
+
+def paginas_en_listas(doc):
+    """Añade a los índices de figuras y tablas la página de cada leyenda, con campos que Word actualiza."""
+    clave = re.compile(r'^(Figura|Tabla) ([A-Z]?\.?[\d.]*\d):')
+    destinos = {}
+
+    def texto_de(p):
+        return ''.join(re.findall(r'<w:t\b[^>]*>([^<]*)</w:t>', p)).strip()
+
+    def leyenda(m):
+        p = m.group(0)
+        c = clave.match(texto_de(p))
+        if not c or not re.search(r'w:val="(ImageCaption|TableCaption)"', p) or c.group(0) in destinos:
+            return p
+        nombre = 'leyenda_%d' % (len(destinos) + 1)
+        destinos[c.group(0)] = nombre
+        n = 900000 + len(destinos)
+        ini = '<w:bookmarkStart w:id="%d" w:name="%s"/>' % (n, nombre)
+        return re.sub(r'</w:pPr>', '</w:pPr>' + ini, p, count=1)[:-len('</w:p>')] + '<w:bookmarkEnd w:id="%d"/></w:p>' % n
+    parrafo = r'<w:p>(?:(?!</w:p>).)*</w:p>'
+    doc = re.sub(parrafo, leyenda, doc, flags=re.S)
+    faltan = []
+
+    def entrada(m):
+        p = m.group(0)
+        if 'w:val="EntradaLista"' not in p:
+            return p
+        c = clave.match(texto_de(p))
+        if not c or c.group(0) not in destinos:
+            faltan.append(texto_de(p)[:60])
+            return p
+        campo = ('<w:r><w:tab/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+                 '<w:r><w:instrText xml:space="preserve"> PAGEREF %s \\h </w:instrText></w:r>'
+                 '<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>0</w:t></w:r>'
+                 '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>' % destinos[c.group(0)])
+        return p[:-len('</w:p>')] + campo
+    doc = re.sub(parrafo, entrada, doc, flags=re.S)
+    print('leyendas con marcador: %d; entradas sin leyenda: %s' % (len(destinos), faltan or 'ninguna'))
+    return doc
 
 
 def etapa_post(raiz):
@@ -957,7 +1135,7 @@ def etapa_post(raiz):
     with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as z:
         for info, datos in archivos:
             if info.filename == 'word/document.xml':
-                datos = paginar(ajustar_tablas(sombrear_celdas(datos.decode('utf-8')))).encode('utf-8')
+                datos = paginar(paginas_en_listas(cabeceras_y_espacio(evitar_cortes(ajustar_tablas(sombrear_celdas(datos.decode('utf-8'))))))).encode('utf-8')
             if info.filename == 'word/_rels/document.xml.rels':
                 datos = datos.replace(b'</Relationships>', b'<Relationship Id="rIdPie" Type="http://schemas.openxmlformats.org/'
                                       b'officeDocument/2006/relationships/footer" Target="pie.xml"/></Relationships>')

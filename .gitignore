@@ -34,3 +34,4 @@ __pycache__/
 !evidencias/linea-base-d73659d/*.log
 !evidencias/linea-base-7ca44b3/**/*.log
 !evidencias/linea-base-3120304/**/*.log
+!evidencias/linea-base-4e4ad6c/**/*.log

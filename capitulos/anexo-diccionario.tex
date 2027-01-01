@@ -1,7 +1,7 @@
 \chapter{Diccionario de datos}
 \label{anexo:diccionario}
 
-Este anexo presenta el diccionario completo de las 51 tablas de la línea base \texttt{3120304} (Anexo~\ref{anexo:infraestructura}, E.1). Se generó consultando \texttt{information\_schema} de una base MariaDB 11.8.9 vacía tras aplicar las 51 migraciones, en un entorno local aislado; no se transcribió a mano. Para cada columna se indican su tipo, si admite nulos, su tipo de clave (PRI: primaria; UNI: única; MUL: parte de un índice no único) y, en las claves foráneas, la tabla y columna referidas con su regla \texttt{ON DELETE}. Al final de cada tabla se listan sus índices únicos. Las tablas técnicas de Laravel se marcan como tales. Los precios e importes usan \texttt{DECIMAL(12,2)} y se convierten a centavos enteros en memoria antes de operar con ellos. Las reglas que no se expresan como claves o índices, como la pertenencia de una actividad, el destinatario de una invitación o la inmutabilidad de una versión publicada, se aplican mediante los disparadores resumidos al final del anexo.
+Este anexo presenta el diccionario completo de las 51 tablas de la versión final (Anexo~\ref{anexo:infraestructura}, E.1). Se generó consultando \texttt{information\_schema} de una base MariaDB 11.8.9 vacía tras aplicar las 51 migraciones, en un entorno local aislado; no se transcribió a mano. Para cada columna se indican su tipo, si admite nulos, su tipo de clave (PRI: primaria; UNI: única; MUL: parte de un índice no único) y, en las claves foráneas, la tabla y columna referidas con su regla \texttt{ON DELETE}. Al final de cada tabla se listan sus índices únicos. Las tablas técnicas de Laravel se marcan como tales. Los precios e importes usan \texttt{DECIMAL(12,2)} y se convierten a centavos enteros en memoria antes de operar con ellos. Las reglas que no se expresan como claves o índices, como la pertenencia de una actividad, el destinatario de una invitación o la inmutabilidad de una versión publicada, se aplican mediante los disparadores resumidos al final del anexo.
 
 \begingroup
 \setstretch{1}
@@ -99,6 +99,7 @@ detalles\_\allowbreak{}json & longtext & Sí &  & ---\\ \hline
 fecha\_\allowbreak{}accion & timestamp & No & MUL & ---\\ \hline
 \end{longtable}
 \vspace{-4pt}
+\pagebreak
 \begin{longtable}{|L{3.6cm}|L{4.4cm}|c|c|L{5.0cm}|}
 \hline\multicolumn{5}{|l|}{\textbf{F.7}\ \ \textbf{cache (técnica de Laravel)}}\\
 \hline\rowcolor[gray]{0.9}\textbf{Columna} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Clave} & \textbf{Referencia (ON DELETE)}\\ \hline\endfirsthead

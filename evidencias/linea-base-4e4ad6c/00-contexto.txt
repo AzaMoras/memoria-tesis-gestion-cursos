@@ -1,0 +1,9 @@
+Revision: 4e4ad6cef9be4f3c2a84bd8f09dc31e66e6a0c0d
+Integrada: 2026-12-31
+Fecha: 2026-12-31
+PHP: 8.4.29
+Laravel: 13.48.0
+PHPUnit: 12.5.39, con SQLite en memoria
+MariaDB de los ensayos: 11.8.9
+Clases de prueba: 78
+Ejecuciones para esta memoria: 01, 02, 05, 10, 11, 13 y carpeta esquema/

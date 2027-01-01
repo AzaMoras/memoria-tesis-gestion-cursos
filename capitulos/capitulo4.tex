@@ -1,23 +1,22 @@
 \chapter{Resultados}
 \label{cap:resultados}
 
-Este capítulo presenta los resultados obtenidos al verificar Aula Verde contra los requisitos y las reglas de negocio de la sección~\ref{sec:requisitos}. Primero describe las fuentes de evidencia y después los resultados funcionales, de seguridad, de pruebas, de interfaz y de despliegue. Cierra con el balance del cumplimiento de los objetivos específicos y con los límites de la evidencia.
+Este capítulo presenta los resultados obtenidos al verificar Aula Verde contra los requisitos y las reglas de negocio de la sección~\ref{sec:requisitos}. Primero describe las fuentes de evidencia y después los resultados funcionales, de seguridad, de pruebas, de interfaz y de despliegue. Cierra con el balance del cumplimiento de los objetivos específicos.
 
 \section{Fuentes de evidencia}
 \label{sec:fuentes_evidencia}
 
-Cada resultado se interpreta según el entorno en el que se obtuvo. Se distinguen seis fuentes:
+Cada resultado se interpreta según el entorno en el que se obtuvo. Se distinguen cinco fuentes:
 
 \begin{itemize}
-    \item \textbf{Pruebas automatizadas.} PHPUnit 12 con SQLite en memoria, descritas en la sección~\ref{sec:pruebas_validacion} y ejecutadas en un entorno aislado sobre la línea base \texttt{3120304} (sección~\ref{sec:linea_base}). Comprueban reglas, permisos y respuestas HTTP de forma repetible.
+    \item \textbf{Pruebas automatizadas.} PHPUnit 12 con SQLite en memoria, descritas en la sección~\ref{sec:pruebas_validacion} y ejecutadas en un entorno aislado sobre la versión final (sección~\ref{sec:linea_base}). Comprueban reglas, permisos y respuestas HTTP de forma repetible.
     \item \textbf{Ensayos en MariaDB.} Contenedores efímeros de MariaDB 11.8.9 con conexiones independientes. Se usaron para la concurrencia, la integridad referencial y la compatibilidad de las migraciones, que SQLite no reproduce.
-    \item \textbf{Demostración local.} Una composición Docker aislada, ejecutada el 17 de diciembre de 2026 sobre la revisión \texttt{929e117}, con MariaDB, Nginx, PHP 8.4 y Mailpit y con instituciones, cursos y cuentas ficticias. Los recorridos se hicieron con el navegador y con solicitudes HTTP. La lista de espera, los pagos simulados, los requisitos, las sesiones, las evaluaciones, las constancias y los reportes se ensayaron en una versión candidata con cambios locales sobre esa revisión, de la que proceden las capturas de este capítulo y la pantalla de la figura~\ref{fig:boceto_calificaciones}. No consta a qué \emph{commit} corresponde ni se comprobó que coincida con la versión integrada después en el repositorio.
-    \item \textbf{Consultas externas.} Solicitudes de solo lectura a \url{https://aulaverde.tech} el 18 y el 19 de diciembre de 2026, sin iniciar sesión ni enviar formularios (Anexo~\ref{anexo:infraestructura}, E.2 y E.3).
-    \item \textbf{Comprobaciones internas del servidor.} Las realizó el equipo por SSH el 19 de diciembre de 2026 (E.4 y E.6), el 26 de diciembre (E.8) y el 29 de diciembre, cuando ensayó además la migración con una copia de producción en un entorno aislado (E.9). Cada una describe el estado del servidor en su fecha.
-    \item \textbf{Recorridos autenticados en producción.} Registro, confirmación del correo, inicio de sesión, inscripción, pago simulado y aula, recorridos la noche del 19 de diciembre de 2026 con una cuenta de prueba y solo por la interfaz pública (E.7).
+    \item \textbf{Demostración local.} Una composición Docker aislada, ejecutada el 17 de diciembre de 2026 sobre la revisión \texttt{929e117}, con instituciones, cursos y cuentas ficticias. De ella se citan el registro, las invitaciones, la cancelación, los rechazos por permisos y la vista móvil.
+    \item \textbf{Comprobaciones de la instalación pública.} Consultas de solo lectura desde el exterior y comprobaciones internas del servidor, hechas entre el 19 y el 31 de diciembre de 2026 (Anexo~\ref{anexo:infraestructura}, E.2 a E.10). Cada una describe el estado de su fecha.
+    \item \textbf{Recorridos en producción.} Los hizo el equipo con cuentas y cursos de prueba. El principal es del 31 de diciembre, sobre la revisión \texttt{41ede30}, publicada justo antes de la versión final (E.10).
 \end{itemize}
 
-Ninguna fuente sustituye a las otras. Una prueba automatizada demuestra que una regla se cumple en un caso definido; la demostración muestra que el recorrido completo funciona con datos persistentes; y la instalación pública acredita disponibilidad, no uso por participantes reales. El apartado E.5 resume el alcance de cada comprobación. La memoria no incorpora credenciales, direcciones privadas ni archivos de respaldo.
+Ninguna fuente sustituye a las otras. Una prueba automatizada demuestra que una regla se cumple en un caso definido; un recorrido muestra que el proceso funciona de principio a fin con datos persistentes, y la instalación pública acredita su disponibilidad en las fechas indicadas, no su uso por participantes reales. El apartado E.5 resume el alcance de cada comprobación. La memoria no incorpora credenciales, direcciones privadas ni archivos de respaldo.
 
 \section{Resultados funcionales}
 \label{sec:resultados_funcionales}
@@ -26,11 +25,11 @@ Ninguna fuente sustituye a las otras. Una prueba automatizada demuestra que una 
 
 Las pruebas de registro público rechazan un correo duplicado y revierten el alta cuando falla la creación del perfil, de modo que no queda una cuenta sin su perfil de Participante. En la demostración se crearon cuatro cuentas por el registro público; cada una inició sesión inmediatamente con el perfil de Participante y sin roles.
 
-Las cuentas de personal siguen otro ciclo. Desde los paneles institucional y global se enviaron cuatro invitaciones ficticias, que se recibieron en Mailpit. Se comprobaron el destinatario, el remitente, las partes de texto y HTML del mensaje y el enlace de activación. Las cuatro cuentas quedaron activas e iniciaron sesión con el rol asignado. El Superadministrador puede gestionar instituciones, cuentas y roles, pero no editar el catálogo de permisos.
+Las cuentas de personal siguen otro ciclo. En la misma demostración se enviaron cuatro invitaciones ficticias desde los paneles institucional y global, que se recibieron en Mailpit. Se comprobaron el destinatario, el remitente, las partes de texto y HTML del mensaje y el enlace de activación. Las cuatro cuentas quedaron activas e iniciaron sesión con el rol asignado. El Superadministrador puede gestionar instituciones, cuentas y roles, pero no editar el catálogo de permisos.
 
 \subsection{Catálogo y oferta educativa}
 
-Las pruebas de \texttt{CatalogoCursosTest} distinguen la visibilidad de un curso de la posibilidad de inscribirse. Un curso publicado puede consultarse aunque no tenga ediciones abiertas, mientras que los grupos cerrados, sin cupo o fuera de plazo se excluyen de la oferta vigente. La ficha pública no expone materiales privados ni enlaces de sesiones. En la demostración, un curso en borrador no apareció en el catálogo y sí lo hizo al publicarlo desde Gestión (sección~\ref{sec:evidencia_flujo}).
+Las pruebas de \texttt{CatalogoCursosTest} distinguen la visibilidad de un curso de la posibilidad de inscribirse. Un curso publicado puede consultarse aunque no tenga ediciones abiertas, mientras que los grupos cerrados, sin cupo o fuera de plazo se excluyen de la oferta vigente. La ficha pública no expone materiales privados ni enlaces de sesiones. Otra prueba publica un curso desde Gestión y comprueba que solo entonces aparece en el catálogo (sección~\ref{sec:evidencia_flujo}).
 
 Las pruebas de \texttt{GestionOfertaTest} recorren la desactivación desde el grupo hasta la categoría y comprueban que se rechaza sin permiso, sin motivo, con dependientes activos o con compromisos pendientes. También comprueban que un grupo inactivo conserva el acceso y el historial de sus participantes. En MariaDB, cuando una inscripción y una desactivación coincidieron sobre el mismo grupo, solo se confirmó la primera y la otra fue rechazada.
 
@@ -44,21 +43,21 @@ La cancelación exige un motivo y solo procede si la inscripción no tiene pagos
 
 Las pruebas de \texttt{PagoServiceTest} separan el registro de una referencia de su verificación manual. Un reintento con la misma referencia conservó un solo pago y un solo asiento de auditoría. La revisión exigió fecha y evidencia y rechazó una moneda incompatible. Un pago tardío no restituyó el lugar de una reserva vencida.
 
-En la demostración se reservó un lugar en un grupo con costo, con un plazo de 24 horas y un importe simulado de 240.00 MXN. Una cuenta con el permiso \texttt{pagos.verificar} aprobó el pago y la inscripción quedó confirmada (figura~\ref{fig:res_pago}). El participante accedió después a los materiales mediante la misma inscripción. No hubo transacciones monetarias: el resultado acredita el registro y la revisión administrativa del pago, no una liquidación bancaria.
+En producción se reservó un lugar en un grupo de prueba, con un importe simulado de 1.00 MXN. Una cuenta de administración aprobó el pago y la inscripción quedó confirmada (figura~\ref{fig:res_pago}). No hubo transacciones monetarias: el resultado acredita el registro y la revisión administrativa del pago, no una liquidación bancaria.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\linewidth]{imagenes/demostracion/inscripcion-confirmada.png}
+\includegraphics[width=0.88\linewidth]{imagenes/evidencias/produccion-20261231/pago-confirmado.png}
 \caption{Inscripción confirmada tras la revisión de un pago simulado.}
 \label{fig:res_pago}
-\par\smallskip{\footnotesize Fuente: demostración local de una versión candidata con cambios locales y datos ficticios.\par}
+\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 31 de diciembre de 2026 (hora del centro de México), con cuentas y cursos de prueba.\par}
 \end{figure}
 
 \subsection{Lista de espera y requisitos de ingreso}
 
-En la demostración, la lista de espera respetó el orden de llegada y ofreció el lugar liberado durante 24 horas. Cuando dos procesos intentaron aceptar a la vez la misma oferta, solo se creó una inscripción y la segunda persona permaneció en espera. La opción \texttt{LISTA\_ESPERA\_ENABLED} habilita esta función en cada instalación.
+Las pruebas de \texttt{ListaEsperaHttpTest} comprueban que la lista respeta el orden de llegada y ofrece el lugar liberado durante 24 horas. Si la primera persona lo rechaza o deja vencer la oferta, pasa a la siguiente, y aceptar dos veces la misma oferta no crea otra inscripción. En producción, un lugar liberado se ofreció a la primera persona en espera, que lo aceptó (figura~\ref{fig:e10_espera_constancia}).
 
-El flujo de requisitos bloqueó la inscripción mientras la evidencia no estaba aprobada. El documento PDF se guardó en almacenamiento privado y, tras la revisión de una cuenta con el permiso \texttt{requisitos.revisar}, la inscripción pudo completarse. La opción \texttt{REQUISITOS\_DOCUMENTALES\_ENABLED} habilita este flujo.
+La prueba de requisitos mantiene bloqueada la inscripción mientras la evidencia no está validada. Rechaza los archivos de tipo no admitido o demasiado grandes, guarda los demás en almacenamiento privado, impide que otra institución los descargue y permite la inscripción después de la revisión. En producción se validó una evidencia ficticia con el mismo resultado (figura~\ref{fig:e10_requisito_pago}).
 
 \subsection{Acreditaciones internas}
 
@@ -66,40 +65,34 @@ El flujo de requisitos bloqueó la inscripción mientras la evidencia no estaba 
 Las nueve pruebas de \texttt{Acreditacion\allowbreak{}Interna\allowbreak{}Inscripcion\allowbreak{}Test} comprueban que un curso o un módulo acreditado antes permite inscribirse sin entregar documentos ni disponer de una constancia. También comprueban la asistencia de las ediciones acompañadas, la nueva comprobación al confirmar un pago y el rechazo de cuatro casos: la inscripción de origen cancelada, las entregas repartidas entre varios grupos, las versiones no autorizadas y las dependencias circulares. Una persona ajena no puede usar la acreditación de otra.
 \end{sloppypar}
 
-En MariaDB 11.8.9 se ampliaron las alternativas de un requisito después de la primera inscripción y se confirmó que la operación quedó en la bitácora. El 28 de diciembre se revisaron también las pantallas en una copia desechable con datos ficticios. Desde los formularios se autorizó una revisión anterior y se añadió un segundo grupo; ambos cambios aparecieron en la ficha pública y en la bitácora. Ninguna de las dos pantallas se desbordó con 375 píxeles de ancho (E.1). Esta función no forma parte de la versión publicada.
+En MariaDB 11.8.9 se ampliaron las alternativas de un requisito después de la primera inscripción y se confirmó que la operación quedó en la bitácora. El 28 de diciembre se revisaron también las pantallas en una copia desechable con datos ficticios. Desde los formularios se autorizó una revisión anterior y se añadió un segundo grupo; ambos cambios aparecieron en la ficha pública y en la bitácora. Ninguna de las dos pantallas se desbordó con 375 píxeles de ancho.
 
 \subsection{Aula virtual y seguimiento académico}
 
 Las pruebas de \texttt{AulaVirtualTest} recorren el acceso desde Mis cursos hasta los materiales del grupo. Una inscripción confirmada y vigente permitió consultar el contenido; las inscripciones pendientes o canceladas no lo permitieron. La calificación manual quedó asociada al revisor y a la entrega, y se rechazaron las calificaciones fuera de rango y la evaluación de una entrega por su propio autor.
 
-En la demostración, la coordinación programó una sesión virtual para un grupo. El instructor asignado la vio en su agenda (figura~\ref{fig:res_agenda}) y el participante, en el aula. El instructor registró la asistencia de una sesión ya realizada, preparada para el ensayo en la base de demostración. Se publicaron tres evaluaciones finales; el participante inició y envió cada intento y consultó sus resultados en el aula. La acreditación toma el mejor intento válido de cada módulo, con igual peso para los módulos obligatorios. Si la edición exige asistencia, el cálculo cuenta solo las sesiones realizadas durante la vigencia. La administración emitió una constancia interna, que el titular descargó en PDF, y el aviso correspondiente apareció en su cuenta (figura~\ref{fig:res_avisos}). Otra cuenta participante recibió HTTP 404 al intentar abrir el aula, la constancia o los avisos ajenos.
+Las sesiones virtuales se comprobaron con \texttt{GestionSesionesVirtualesTest} y \texttt{AgendaInstructorTest}. Las pruebas rechazan los traslapes de un grupo o de un instructor, y la agenda de cada instructor muestra solo sus grupos asignados y sus propias sesiones. El registro de asistencia es único por sesión y cada corrección queda en la bitácora.
+
+La acreditación toma el mejor intento válido de cada módulo, con igual peso para los módulos obligatorios. Si la edición exige asistencia, el cálculo cuenta solo las sesiones realizadas durante la vigencia. En producción, el participante acreditó la evaluación final en el segundo intento, la administración emitió una constancia interna y su titular la descargó en PDF. La figura~\ref{fig:res_avisos} muestra los avisos de ese recorrido. Antes de acreditar, la emisión se denegó, y otra cuenta recibió HTTP 404 al pedir la constancia ajena.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\linewidth]{imagenes/demostracion/agenda-instructor.png}
-\caption{Agenda del instructor con la sesión del grupo asignado.}
-\label{fig:res_agenda}
-\par\smallskip{\footnotesize Fuente: demostración local de una versión candidata con cambios locales y datos ficticios.\par}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\linewidth]{imagenes/demostracion/avisos-academicos.png}
+\includegraphics[width=0.88\linewidth]{imagenes/evidencias/produccion-20261231/avisos-academicos.png}
 \caption{Avisos de la cuenta participante después de la emisión de la constancia.}
 \label{fig:res_avisos}
-\par\smallskip{\footnotesize Fuente: demostración local de una versión candidata con cambios locales y datos ficticios.\par}
+\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 31 de diciembre de 2026 (hora del centro de México), con cuentas y cursos de prueba.\par}
 \end{figure}
 
 \subsection{Reforzamiento}
 
 \begin{sloppypar}
-La prueba \texttt{test\_\allowbreak{}caducidad\_\allowbreak{}y\_\allowbreak{}reforzamiento\_\allowbreak{}conservan\_\allowbreak{}los\_\allowbreak{}intentos} de \texttt{RecorridoAcademicoTest} recorre el ciclo completo en el servicio \texttt{Actividades\allowbreak{}Academicas}: agota los intentos, rechaza un nuevo ciclo mientras falta el reforzamiento y lo abre una vez acreditado, conservando los intentos previos. Las pruebas de \texttt{PoliticasAcademicasTest} comprueban que la política de evaluación asigna el estado \emph{reforzamiento pendiente} cuando se agotan los intentos de un ciclo sin aprobar, y que solo permite abrir un nuevo ciclo cuando todas las actividades obligatorias se completaron después del cierre y antes de la hora actual del servidor. Un módulo aprobado no admite nuevos intentos finales.
+Una prueba de \texttt{RecorridoAcademicoTest} recorre el ciclo completo en el servicio \texttt{Actividades\allowbreak{}Academicas}: agota los intentos, rechaza un nuevo ciclo mientras falta el reforzamiento y lo abre una vez acreditado, conservando los intentos previos. Las pruebas de \texttt{PoliticasAcademicasTest} comprueban que la política de evaluación asigna el estado \emph{reforzamiento pendiente} cuando se agotan los intentos de un ciclo sin aprobar, y que solo permite abrir un nuevo ciclo cuando todas las actividades obligatorias se completaron después del cierre y antes de la hora actual del servidor. Un módulo aprobado no admite nuevos intentos finales.
 \end{sloppypar}
 
 \subsection{Versionado de actividades}
 
 \begin{sloppypar}
-La prueba \texttt{test\_\allowbreak{}el\_\allowbreak{}intento\_\allowbreak{}conserva\_\allowbreak{}su\_\allowbreak{}version\_\allowbreak{}y\_\allowbreak{}plazo\_\allowbreak{}al\_\allowbreak{}publicar\_\allowbreak{}otra\_\allowbreak{}revision} de \texttt{RecorridoAcademicoTest} inicia un intento, publica otra versión y comprueba que el primero conserva sus preguntas, sus criterios y su hora límite, mientras que un intento posterior de otra persona usa la versión nueva. También comprueba el rechazo de una edición basada en una versión desactualizada, de una respuesta a preguntas de otra versión, de la cancelación con un intento en curso y de los cambios directos en la base de datos a una versión publicada. Otra prueba verifica que una actividad obligatoria nueva no retire una acreditación obtenida en el grupo, y una tercera, que la migración y su reversión conserven las entregas anteriores sin asignarles una versión.
+Otra prueba de \texttt{RecorridoAcademicoTest} inicia un intento, publica otra versión y comprueba que el primero conserva sus preguntas, sus criterios y su hora límite, mientras que un intento posterior de otra persona usa la versión nueva. También comprueba el rechazo de una edición basada en una versión desactualizada, de una respuesta a preguntas de otra versión, de la cancelación con un intento en curso y de los cambios directos en la base de datos a una versión publicada. Otra prueba verifica que una actividad obligatoria nueva no retire una acreditación obtenida en el grupo, y una tercera, que la migración y su reversión conserven las entregas anteriores sin asignarles una versión.
 \end{sloppypar}
 
 \subsection{Vigencia y prórroga}
@@ -108,22 +101,22 @@ Las pruebas del servicio de vigencia mostraron que repetir la activación conser
 
 \subsection{Reportes}
 
-El tablero, la exportación CSV y la respuesta JSON que la vista consulta mediante \texttt{fetch} coincidieron en el escenario de demostración: un lugar ocupado y trece disponibles en el grupo consultado (figura~\ref{fig:res_ocupacion}). Una cuenta de otra institución recibió HTTP 403 al solicitar los mismos datos.
+Los cinco reportes coincidieron con sus registros de origen en el escenario de la tabla~\ref{tabla:reportes_origen}. Las pruebas de \texttt{ExportacionReportesTest} comprueban además que el tablero, la exportación CSV y la respuesta JSON que la vista consulta mediante \texttt{fetch} muestran los mismos registros autorizados. La figura~\ref{fig:res_ocupacion} muestra los indicadores en producción.
 
-Los grupos inactivos o en borrador muestran cero lugares disponibles y conservan sus lugares ocupados, y el conteo de entregas incluye solo las enviadas. Ambos comportamientos se corrigieron el 27 de diciembre, después de la demostración. Las fechas de los filtros se interpretan en UTC, y el tablero lo indica.
+Los grupos inactivos o en borrador muestran cero lugares disponibles y conservan sus lugares ocupados, y el conteo de entregas incluye solo las enviadas. Las fechas de los filtros se interpretan en UTC, y el tablero lo indica.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\linewidth]{imagenes/demostracion/ocupacion-json.png}
-\caption{Indicadores de ocupación obtenidos del endpoint JSON.}
+\includegraphics[width=0.88\linewidth]{imagenes/evidencias/produccion-20261231/reportes.png}
+\caption{Indicadores del tablero de reportes de una institución.}
 \label{fig:res_ocupacion}
-\par\smallskip{\footnotesize Fuente: demostración local de una versión candidata con cambios locales y datos ficticios.\par}
+\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 31 de diciembre de 2026 (hora del centro de México), con cuentas y cursos de prueba.\par}
 \end{figure}
 
 \section{Resultados de seguridad y control de acceso}
 \label{sec:resultados_seguridad}
 
-\paragraph{Identidad y sesiones.} El inicio de sesión regenera el identificador y el cierre invalida la sesión y renueva el token CSRF. Las pruebas rechazan las solicitudes que modifican estado sin ese token. La verificación del correo y la recuperación de la contraseña usan códigos cifrados de un solo uso, con vigencias de 60 y 30 minutos, que la persona introduce manualmente (sección~\ref{sec:seguridad_autenticacion}). Las pruebas dirigidas de este cambio sumaron 24 pruebas y 339 aserciones. En un entorno Docker aislado con Mailpit se recorrieron en el navegador el registro, la confirmación del correo, la recuperación y la revocación de la sesión anterior. En la instalación pública, el equipo confirmó ambos recorridos con mensajes reales enviados por Brevo; el de una cuenta de prueba, que confirmó su correo con el código recibido, está documentado en E.7. La sesión de producción se cifra en reposo desde el 19 de diciembre de 2026 (E.6).
+\paragraph{Identidad y sesiones.} El inicio de sesión regenera el identificador y el cierre invalida la sesión y renueva el token CSRF. Las pruebas rechazan las solicitudes que modifican estado sin ese token. La verificación del correo y la recuperación de la contraseña usan códigos cifrados de un solo uso, con vigencias de 60 y 30 minutos, que la persona introduce manualmente (sección~\ref{sec:seguridad_autenticacion}). En la instalación pública, los dos códigos llegaron a un buzón real enviados por Brevo y la contraseña anterior dejó de funcionar después de la recuperación (E.10). La sesión de producción se cifra en reposo desde el 19 de diciembre de 2026 (E.6).
 
 \paragraph{Cuentas de personal.} La invitación usa un enlace de un solo uso con vigencia de doce horas. Mientras la activación está pendiente, se bloquean el inicio de sesión y la recuperación de la contraseña. En las bitácoras examinadas no aparecieron contraseñas ni tokens.
 
@@ -133,30 +126,22 @@ Los grupos inactivos o en borrador muestran cero lugares disponibles y conservan
 
 \paragraph{Trazabilidad.} Las pruebas de \texttt{AuditoriaServiceTest} vinculan cada operación con el actor, la institución y la entidad afectada. Cuando la transacción se revierte, el asiento de bitácora también se revierte, por lo que la bitácora solo registra operaciones confirmadas.
 
-\paragraph{Dependencias y cabeceras.} Las auditorías de \texttt{composer} y \texttt{npm} terminaron sin avisos sobre la línea base el 28 de diciembre (sección~\ref{sec:csrf_validacion}). El día 30, Composer informó cuatro avisos nuevos, dos de gravedad alta, que afectan también a la versión publicada; las versiones corregidas aún no se han desplegado. La instalación pública redirige HTTP a HTTPS con el código 308, envía HSTS y \texttt{X-Frame-Options: DENY} y aplica una política de seguridad de contenido básica (E.2). La tabla~\ref{tabla:amenazas} relaciona cada amenaza con su control, su evidencia y su límite.
+\paragraph{Dependencias y cabeceras.} Las auditorías de \texttt{composer} y \texttt{npm} terminaron sin avisos sobre la versión final el 31 de diciembre de 2026 (sección~\ref{sec:csrf_validacion}). La instalación pública redirige HTTP a HTTPS con el código 308, envía HSTS y \texttt{X-Frame-Options: DENY} y aplica una política de seguridad de contenido básica (E.2). La tabla~\ref{tabla:amenazas} relaciona cada amenaza con su control, su evidencia y su límite.
 
 \section{Resultados de pruebas y validación}
 \label{sec:resultados_pruebas}
 
-La suite completa terminó con \texttt{OK (648 tests, 6501 assertions)} sobre la línea base \texttt{3120304}, en un entorno aislado y no en el servidor de producción (Anexo~\ref{anexo:infraestructura}, E.1). La tabla~\ref{tabla:evolucion_pruebas} muestra su crecimiento. Cada fila corresponde a una ejecución distinta y las suites comparten casos, por lo que las cifras no se suman. El número de aserciones indica cuántas comprobaciones se ejecutaron, no qué porcentaje del código cubren.
+La suite completa terminó con \texttt{OK (728 tests, 7650 assertions)} sobre la versión final, en un entorno aislado y no en el servidor de producción (Anexo~\ref{anexo:infraestructura}, E.1). El número de aserciones indica cuántas comprobaciones se ejecutaron, no qué porcentaje del código cubren.
 
-\paragraph{Competencia por el último lugar.} En los ensayos de concurrencia de la sección~\ref{sec:resultados_limites_pruebas}, solo una de dos altas simultáneas obtuvo el lugar liberado. Cuando una entrega quedó registrada antes de resolverse la cancelación, el sistema impidió la baja y conservó el historial y el lugar ocupado (E.1).
+\paragraph{Inscripciones simultáneas.} En los siete escenarios de la sección~\ref{sec:resultados_limites_pruebas} no hubo sobrecupo, registros duplicados ni solicitudes válidas rechazadas por la concurrencia.
 
-\paragraph{Integridad y compatibilidad del esquema.} Tras aplicar las 51 migraciones de la línea base en MariaDB 11.8.9, se comprobaron 51 tablas, 23 disparadores y 73 relaciones de clave foránea (56 con \texttt{RESTRICT}, 14 con \texttt{SET NULL} y 3 con \texttt{CASCADE}) sin filas huérfanas (E.1). La versión publicada tiene 46 migraciones, 45 tablas, 3 disparadores y 63 relaciones.
+\paragraph{Integridad y compatibilidad del esquema.} Tras aplicar las 51 migraciones de la versión final en MariaDB 11.8.9, se comprobaron 51 tablas, 23 disparadores y 73 relaciones de clave foránea (56 con \texttt{RESTRICT}, 14 con \texttt{SET NULL} y 3 con \texttt{CASCADE}) (E.1).
 
-\paragraph{Actualización de una base existente.} Las migraciones posteriores a la versión publicada se ensayaron en tres pasos:
-
-\begin{itemize}
-    \item \textbf{Respaldo local restaurado (27 de diciembre).} Se aplicaron cuatro migraciones a una base con 46 migraciones, 10 cursos, 13 usuarios y 6 inscripciones. Se conservaron los datos de sus 44 tablas y el esquema resultó idéntico al de una instalación nueva (E.1). El respaldo no contenía actividades, invitaciones, entregas, evaluaciones, constancias ni solicitudes en espera, por lo que la migración de esos registros solo se comprobó con datos sintéticos.
-    \item \textbf{Base local (28 de diciembre).} La migración de las acreditaciones internas pasó de 49 a 51 tablas y de 68 a 73 claves foráneas, sin filas huérfanas ni cambios en la estructura de las tablas anteriores. En sus datos solo variaron el registro de migraciones y las sesiones (E.1).
-    \item \textbf{Copia de producción (29 de diciembre).} En un entorno aislado de la instalación pública, el equipo restauró en Hostinger un respaldo de ese día y aplicó las cinco migraciones que separan \texttt{d73659d} de \texttt{3120304}. Las cifras del esquema resultante coinciden con las de la línea base y los conteos de las tablas anteriores permanecieron iguales; no se comprobó individualmente el contenido de cada fila. Con la aplicación de \texttt{3120304} sobre esa copia, las páginas públicas respondieron 200. El ensayo no incluyó recorridos con sesión iniciada ni modificó producción (E.9).
-\end{itemize}
+\paragraph{Actualización de una base existente.} Las migraciones se ensayaron con datos previos en un respaldo local restaurado, en la base local y en una copia de producción restaurada en Hostinger, dentro de un entorno aislado. En los tres casos se conservaron los datos comparados y el esquema coincidió con el de una instalación nueva. El respaldo local no contenía actividades, invitaciones, entregas, evaluaciones, constancias ni solicitudes en espera, por lo que esos registros se comprobaron con datos sintéticos; en la copia de producción se compararon los conteos por tabla, no el contenido de cada fila (E.1 y E.9). Las mismas migraciones se aplicaron en la instalación pública el 31 de diciembre de 2026 (E.10).
 
 \paragraph{Restauración del respaldo de producción.} El 19 de diciembre de 2026 se cargó en un entorno aislado el volcado del respaldo previo a la actualización, con la misma versión de MariaDB que producción. La base restaurada tenía 45 tablas, 259 filas y 46 migraciones (E.6, comprobación 5). El respaldo de \texttt{storage} estaba vacío y no se probó la aplicación contra esa base, por lo que el ensayo acredita la carga del volcado, no la recuperación del servicio.
 
-\paragraph{Cuota de correo.} En el ensayo de la cuota compartida de envío, realizado en entorno aislado, el sistema admitió tres de ocho solicitudes de reserva simultáneas, conforme al límite configurado. La cifra mide la admisión de solicitudes, no la entrega al destinatario.
-
-\paragraph{Datos de demostración.} En la revisión \texttt{d73659d}, el \emph{seeder} de demostración creó dos instituciones, nueve cuentas ficticias, siete cursos, siete ediciones, siete grupos, veintiún módulos y veintiún materiales. Una segunda ejecución conservó el escenario sin duplicarlo, y el \emph{seeder} se negó a ejecutarse con la configuración de producción sin la autorización explícita del entorno ficticio.
+\paragraph{Datos de demostración.} El \emph{seeder} carga dos instituciones, nueve cuentas ficticias y siete cursos con sus ediciones, grupos, módulos y materiales. Las pruebas comprueban que una segunda ejecución no duplica ni sobrescribe los registros y que se niega a trabajar sobre una base que ya tiene usuarios.
 
 \section{Resultados de interfaz y experiencia de usuario}
 \label{sec:resultados_interfaz}
@@ -172,9 +157,9 @@ Los formularios muestran junto a cada campo el motivo del rechazo. No se evaluó
 \section{Resultados de despliegue}
 \label{sec:resultados_despliegue}
 
-La demostración local mostró los cinco servicios de la composición en ejecución, las migraciones aplicadas y respuestas HTTP 200 de la portada, el catálogo, \texttt{/up} y Mailpit. Los registros persistieron al reiniciar los contenedores gracias a los volúmenes dedicados.
+La instalación local mostró en ejecución los cinco servicios de la composición (figura~\ref{fig:docker_demo}) y los registros persistieron al reiniciar los contenedores.
 
-La tabla~\ref{tab:resultados_produccion} resume la verificación de la instalación pública descrita en la sección~\ref{sec:produccion}. Los resultados corresponden a la revisión \texttt{d73659d}. El 29 de diciembre de 2026 la instalación pública seguía en esa revisión (E.9). La línea base \texttt{3120304} no se ha desplegado y puede no ser el candidato definitivo.
+La tabla~\ref{tab:resultados_produccion} resume la verificación de la instalación pública descrita en la sección~\ref{sec:produccion}. La revisión, el esquema y los servicios corresponden a la versión final; las demás filas remiten a la evidencia fechada de cada comprobación.
 
 \begingroup
 \setstretch{1}
@@ -192,15 +177,15 @@ La tabla~\ref{tab:resultados_produccion} resume la verificación de la instalaci
 \endhead
 HTTPS & Certificado de Let's Encrypt vigente hasta el 18 de marzo de 2027; TLS 1.3; redirección 308 de HTTP y del subdominio \texttt{www} al dominio canónico. & Verificado desde el exterior (E.2). \\ \hline
 Cabeceras y cookies & HSTS, \texttt{nosniff}, \texttt{X-Frame-Options: DENY}, \texttt{Referrer-Policy} y CSP básica; cookies \texttt{Secure}, \texttt{HttpOnly} y \texttt{SameSite=Lax}. & Verificado desde el exterior (E.2). \\ \hline
-Páginas públicas & Inicio, catálogo, registro, ingreso y \texttt{/up} responden 200; las rutas de demostración responden 404. El aviso de privacidad está publicado desde el 19 de diciembre de 2026. & Verificado desde el exterior (E.2); aviso en E.6 (comprobaciones 9 y 10) y E.7 (paso 0); capturas en el anexo~\ref{anexo:entrega}. \\ \hline
-DNS y correo & Registros A y MX y DKIM delegado a Brevo; el registro AAAA, observado el 19 de diciembre, se retiró provisionalmente el 29 de diciembre. SPF publicado y DMARC en \texttt{p=quarantine} desde el 19 de diciembre de 2026. Un mensaje de verificación recibido en Gmail registró \texttt{spf}, \texttt{dkim} y \texttt{dmarc} en \texttt{pass}. & Desde el exterior (E.3); servidor de nombres autoritativo (E.6, comprobaciones 6 y 7); cabeceras del mensaje (E.7); retirada del registro AAAA (E.9). \\ \hline
-Revisión y esquema & Imágenes de aplicación y Nginx con la etiqueta \texttt{seguridad-d73659d75573}; 46 migraciones aplicadas y ninguna pendiente; PHP 8.4.29 en el contenedor de la aplicación. El 29 de diciembre seguían la misma revisión y las 46 migraciones. & Comprobación interna (E.4 y E.9); versión de PHP en E.6 (comprobación 1). \\ \hline
+Páginas públicas & Inicio, catálogo, registro, ingreso y \texttt{/up} responden 200; las rutas de demostración responden 404. El aviso de privacidad está publicado desde el 19 de diciembre de 2026. & Verificado desde el exterior (E.2); aviso en E.6 (comprobaciones 9 y 10) y E.7; capturas en el anexo~\ref{anexo:entrega}. \\ \hline
+DNS y correo & Registros A y MX y DKIM delegado a Brevo; el registro AAAA está retirado. SPF publicado y DMARC en \texttt{p=quarantine} desde el 19 de diciembre de 2026. Un mensaje de verificación recibido en Gmail registró \texttt{spf}, \texttt{dkim} y \texttt{dmarc} en \texttt{pass}. & Desde el exterior (E.3); servidor de nombres autoritativo (E.6, comprobaciones 6 y 7); cabeceras del mensaje (E.7); registro AAAA (E.9 y E.10). \\ \hline
+Revisión y esquema & Imágenes de aplicación y Nginx con la etiqueta \texttt{main-4e4ad6cef9be}; 51 migraciones aplicadas y ninguna pendiente; 51 tablas, 73 claves foráneas y 23 disparadores. & Comprobación interna (E.10). \\ \hline
 Red y acceso & UFW con solo TCP 22, 80 y 443; únicos puertos en escucha 22, 80 y 443; SSH solo con llave y sin acceso de root; red \texttt{database} interna. & Verificado en la comprobación interna (E.4). \\ \hline
-Servicios & Aplicación, trabajador de correo, planificador, Nginx y MariaDB en ejecución; aplicación, Nginx y MariaDB en estado \emph{healthy}. El 29 de diciembre seguían activos los cinco. & Comprobación interna (E.4 y E.9). \\ \hline
-Tareas programadas & El 26 de diciembre de 2026, en los 35 minutos anteriores a las 07:22 UTC, 35 ejecuciones correctas de \texttt{lista-espera:procesar} y 2 de \texttt{recuperacion:limpiar}, sin fallos. No había solicitudes en espera que procesar. & Comprobación interna del 26 de diciembre (E.8). \\ \hline
-Configuración & El 19 y el 26 de diciembre de 2026, \texttt{app.debug=false}, con la verificación del correo y el pago simulado habilitados. La lista de espera y los requisitos documentales estaban desactivados el día 19 y habilitados el 26. Límites de Nginx en modo de observación; sesión cifrada en reposo desde el 19 de diciembre. & Comprobación interna (E.4 y E.8); cifrado de la sesión y Nginx en E.6 (comprobaciones 8 y 12). \\ \hline
-Respaldo & Integridad SHA-256 del respaldo previo a la actualización (\texttt{database.sql} y \texttt{storage.tar.gz}: \texttt{OK}); copia cifrada en un equipo fuera del servidor; ensayo de restauración del volcado en un entorno aislado con 45 tablas, 259 filas y 46 migraciones. El respaldo de \texttt{storage} estaba vacío. & Comprobación interna (E.4); comprobaciones 2 a 5 de E.6. \\ \hline
-Recorridos autenticados & Con una cuenta de prueba: registro y confirmación del correo, inicio de sesión, inscripción gratuita y con costo, registro del pago simulado, aula del curso gratuito y apertura de un material. La aprobación del pago y la constancia quedan fuera de lo que puede hacer esa cuenta. & E.7; alcance en E.5. \\ \hline
+Servicios & Aplicación, trabajador de correo, planificador, Nginx y MariaDB en ejecución; aplicación, Nginx y MariaDB en estado \emph{healthy}. & Comprobación interna (E.10). \\ \hline
+Tareas programadas & El 31 de diciembre de 2026, 46 ejecuciones correctas de las tres tareas programadas en 40 minutos y ninguna fallida. & Comprobación interna (E.10). \\ \hline
+Configuración & \texttt{app.debug=false} y verificación del correo habilitada; lista de espera, requisitos documentales y pagos simulados habilitados. Límites de Nginx en modo de observación; sesión cifrada en reposo. & Comprobaciones internas (E.8 y E.10); cifrado de la sesión y Nginx en E.6 (comprobaciones 8 y 12). \\ \hline
+Respaldo & Integridad SHA-256 del respaldo previo a cada actualización (\texttt{database.sql} y \texttt{storage.tar.gz}: \texttt{OK}); copia cifrada en un equipo fuera del servidor; ensayo de restauración del volcado en un entorno aislado con 45 tablas, 259 filas y 46 migraciones. El respaldo de \texttt{storage} estaba vacío. & Comprobaciones internas (E.4 y E.10); comprobaciones 2 a 5 de E.6. \\ \hline
+Recorridos autenticados & Con una cuenta de prueba: registro y confirmación del correo, inicio de sesión, inscripción gratuita y con costo, registro del pago simulado, aula del curso gratuito y apertura de un material. El 31 de diciembre, con cuentas de participante, instructor y administración: revisión de evidencias y pagos, lista de espera, calificación, evaluación final, constancia y avisos. & E.7 y E.10; alcance en E.5. \\ \hline
 Contenido & Oferta ficticia de demostración, sin cuentas, inscripciones ni actividad trasladadas desde la demostración local. & Catálogo observado en el anexo~\ref{anexo:entrega}. \\ \hline
 \end{longtable}
 \endgroup
@@ -214,38 +199,46 @@ La tabla~\ref{tab:balance_av} reproduce los objetivos específicos del capítulo
 \small
 \setstretch{1.1}
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}L{0.52\linewidth}L{\dimexpr0.48\linewidth-2\tabcolsep\relax}@{}}
+\begin{longtable}{|L{7.9cm}|L{7.0cm}|}
 \caption{Objetivos específicos y evidencia de su cumplimiento.}\label{tab:balance_av}\\
 \hline
+\rowcolor[gray]{0.9}
 \textbf{Resultado} & \textbf{Evidencia} \\
 \hline
 \endfirsthead
 \multicolumn{2}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
+\rowcolor[gray]{0.9}
 \textbf{Resultado} & \textbf{Evidencia} \\
 \hline
 \endhead
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{1.} \textbf{Analizar} los requerimientos funcionales y no funcionales del sistema para la definición de las reglas de negocio relacionadas con usuarios, cursos, inscripciones, pagos y seguimiento académico, mediante la identificación y clasificación de las necesidades de los distintos tipos de usuarios.}\\*[3pt]
-Se clasificaron cinco actores y se definieron 22 requisitos funcionales con criterios de aceptación en los no funcionales, los requisitos no funcionales y doce familias de reglas de negocio. & Sección~\ref{sec:requisitos}, tablas~\ref{tabla:requisitos_funcionales} y~\ref{tabla:reglas_negocio}. \textbf{Cumplido.} \\[4pt]
+\multicolumn{2}{|p{15.2cm}|}{\textbf{1.} \textbf{Analizar} los requerimientos funcionales y no funcionales del sistema para la definición de las reglas de negocio relacionadas con usuarios, cursos, inscripciones, pagos y seguimiento académico, mediante la identificación y clasificación de las necesidades de los distintos tipos de usuarios.}\\*
 \hline
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{2.} \textbf{Diseñar} la arquitectura MVC del sistema, el modelo entidad-relación de la base de datos y las interfaces de usuario para la organización de la información y la estructura de los procesos, mediante diagramas, prototipos y la definición de relaciones entre entidades.}\\*[3pt]
-Se documentaron la arquitectura MVC con capa de servicios, el modelo entidad-relación, el diccionario de datos, la normalización y los bocetos de interfaz contrastados con las pantallas finales. & Secciones~\ref{sec:modelado}, \ref{sec:arquitectura_sistema}, \ref{sec:base_datos} y~\ref{sec:bocetos}. \textbf{Cumplido.} \\[4pt]
+Se clasificaron cinco actores y se definieron 22 requisitos funcionales, seis no funcionales con su criterio de aceptación y doce familias de reglas de negocio. & Sección~\ref{sec:requisitos}, tablas~\ref{tabla:requisitos_funcionales} y~\ref{tabla:reglas_negocio}. \textbf{Cumplido.} \\
 \hline
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{3.} \textbf{Implementar} los módulos funcionales del sistema para la automatización y validación de los procesos académicos y administrativos, mediante Laravel, MariaDB, una capa de servicios, middleware de autorización y pruebas automatizadas.}\\*[3pt]
-Se implementaron los módulos de cuentas, oferta, inscripción, pagos simulados, lista de espera, requisitos con evidencias y acreditaciones internas, aula, evaluaciones con reforzamiento y versiones, sesiones, constancias y reportes. Los procesos quedan automatizados y validados en el servidor; no se cuantificó una optimización frente al proceso previo. & Secciones~\ref{sec:desarrollo_backend} y~\ref{sec:resultados_funcionales}; anexo~\ref{anexo:verificacion-demo}; pruebas de E.1. \textbf{Cumplido.} \\[4pt]
+\multicolumn{2}{|p{15.2cm}|}{\textbf{2.} \textbf{Diseñar} la arquitectura MVC del sistema, el modelo entidad-relación de la base de datos y las interfaces de usuario para la organización de la información y la estructura de los procesos, mediante diagramas, prototipos y la definición de relaciones entre entidades.}\\*
 \hline
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{4.} \textbf{Verificar} el funcionamiento de los módulos del sistema y el cumplimiento de las reglas de negocio para la detección de errores y la comprobación de su correcto comportamiento, mediante pruebas unitarias, de integración y funcionales.}\\*[3pt]
-Se ejecutaron pruebas unitarias, de integración y funcionales (648 pruebas y 6\,501 aserciones sobre la línea base) y ensayos de concurrencia e integridad en MariaDB, todos en entorno aislado. & Secciones~\ref{sec:pruebas_validacion} y~\ref{sec:resultados_pruebas}; anexo~\ref{anexo:infraestructura}, E.1. \textbf{Cumplido.} \\[4pt]
+Se documentaron la arquitectura MVC con capa de servicios, el modelo entidad-relación, el diccionario de datos, la normalización y los bocetos de interfaz contrastados con las pantallas finales. & Secciones~\ref{sec:modelado}, \ref{sec:arquitectura_sistema}, \ref{sec:base_datos} y~\ref{sec:bocetos}. \textbf{Cumplido.} \\
 \hline
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{5.} \textbf{Documentar} la estructura técnica y los procedimientos de operación del sistema para facilitar su comprensión, mantenimiento y utilización, mediante la elaboración de manuales, diagramas y registros de las funcionalidades implementadas.}\\*[3pt]
-Se elaboraron los manuales por rol y de operación, los diagramas, el diccionario completo de las 51 tablas, la matriz de trazabilidad y los registros de evidencia. & Capítulo~\ref{cap:desarrollo}; anexos~\ref{anexo:verificacion-demo}, \ref{anexo:manuales-demo}, \ref{anexo:infraestructura} y~\ref{anexo:diccionario}. \textbf{Cumplido.} \\[4pt]
+\multicolumn{2}{|p{15.2cm}|}{\textbf{3.} \textbf{Implementar} los módulos funcionales del sistema para la automatización y validación de los procesos académicos y administrativos, mediante Laravel, MariaDB, una capa de servicios, middleware de autorización y pruebas automatizadas.}\\*
 \hline
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{6.} \textbf{Desplegar} el sistema web en un entorno de ejecución controlado para la comprobación de su disponibilidad y funcionamiento integral, mediante la configuración del servidor, la base de datos y los servicios necesarios para su operación.}\\*[3pt]
-El sistema está publicado en un servidor privado virtual con Docker, HTTPS y MariaDB. Se verificaron desde el exterior la disponibilidad, el certificado, las cabeceras y las páginas públicas, y en el servidor, el cortafuegos, SSH, los contenedores, las redes, las migraciones, la configuración, el respaldo y el planificador. Una cuenta de prueba recorrió en producción la inscripción, el registro del pago simulado y el aula. La aprobación del pago y la constancia requieren cuentas de personal y no formaron parte del recorrido. & Sección~\ref{sec:produccion}, tabla~\ref{tab:resultados_produccion}; anexo~\ref{anexo:infraestructura}, E.2 a E.9. \textbf{Cumplido.} \\[4pt]
+Se implementaron los módulos de cuentas, oferta, inscripción, pagos simulados, lista de espera, requisitos con evidencias y acreditaciones internas, aula, evaluaciones con reforzamiento y versiones, sesiones, constancias y reportes. Los procesos quedan automatizados y validados en el servidor; no se cuantificó una mejora frente a otra forma de trabajo. & Secciones~\ref{sec:desarrollo_backend} y~\ref{sec:resultados_funcionales}; anexo~\ref{anexo:verificacion-demo}; pruebas de E.1. \textbf{Cumplido.} \\
+\hline
+\multicolumn{2}{|p{15.2cm}|}{\textbf{4.} \textbf{Verificar} el funcionamiento de los módulos del sistema y el cumplimiento de las reglas de negocio para la detección de errores y la comprobación de su correcto comportamiento, mediante pruebas unitarias, de integración y funcionales.}\\*
+\hline
+Se ejecutaron pruebas unitarias, de integración y funcionales sobre la versión final, y ensayos de concurrencia e integridad en MariaDB, todos en entorno aislado. & Secciones~\ref{sec:pruebas_validacion} y~\ref{sec:resultados_pruebas}; anexo~\ref{anexo:infraestructura}, E.1. \textbf{Cumplido.} \\
+\hline
+\multicolumn{2}{|p{15.2cm}|}{\textbf{5.} \textbf{Documentar} la estructura técnica y los procedimientos de operación del sistema para facilitar su comprensión, mantenimiento y utilización, mediante la elaboración de manuales, diagramas y registros de las funcionalidades implementadas.}\\*
+\hline
+Se elaboraron los manuales por rol y de operación, los diagramas, el diccionario completo de las 51 tablas, la matriz de trazabilidad y los registros de evidencia. & Capítulo~\ref{cap:desarrollo}; anexos~\ref{anexo:verificacion-demo}, \ref{anexo:manuales-demo}, \ref{anexo:infraestructura} y~\ref{anexo:diccionario}. \textbf{Cumplido.} \\
+\hline
+\multicolumn{2}{|p{15.2cm}|}{\textbf{6.} \textbf{Desplegar} el sistema web en un entorno de ejecución controlado para la comprobación de su disponibilidad y funcionamiento integral, mediante la configuración del servidor, la base de datos y los servicios necesarios para su operación.}\\*
+\hline
+El sistema está publicado en un servidor privado virtual con Docker, HTTPS y MariaDB. Se verificaron desde el exterior la disponibilidad, el certificado, las cabeceras y las páginas públicas, y en el servidor, el cortafuegos, SSH, los contenedores, las redes, las migraciones, la configuración, el respaldo y el planificador. En producción se recorrieron con cuentas de prueba la inscripción, la aprobación del pago simulado, los requisitos, la lista de espera, el aula, la evaluación y la constancia. & Sección~\ref{sec:produccion}, tabla~\ref{tab:resultados_produccion}; anexo~\ref{anexo:infraestructura}, E.2 a E.10. \textbf{Cumplido.} \\
 \hline
 \end{longtable}
 \endgroup
 
-Respecto del objetivo general, las pruebas automatizadas y la demostración local permiten seguir una inscripción desde la oferta pública hasta la constancia, con control de cupo, revisión del pago simulado y seguimiento académico, y comprobar que cada decisión queda registrada. En producción se verificaron la disponibilidad, la configuración del servidor y el recorrido de un participante hasta el aula; la revisión del pago y la emisión de la constancia, que corresponden al personal, se acreditan con las pruebas y la demostración local.
+Respecto del objetivo general, las pruebas automatizadas permiten seguir una inscripción desde la oferta pública hasta la constancia, con control de cupo, revisión del pago simulado y seguimiento académico, y comprobar que cada decisión queda registrada. En producción se verificaron la disponibilidad, la configuración del servidor y el mismo recorrido con cuentas de prueba, desde la inscripción hasta la constancia.
 
 La magnitud de la mejora administrativa no se cuantificó: para medirla se necesitarían tiempos, errores o incidencias comparables antes y después de que una institución adopte el sistema.
