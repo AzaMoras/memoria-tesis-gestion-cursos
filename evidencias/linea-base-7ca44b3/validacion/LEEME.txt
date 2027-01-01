@@ -1,0 +1,17 @@
+Nota sobre las sumas de esta carpeta
+
+SHA256SUMS contiene las sumas de los archivos originales de la validación
+del 27 de diciembre de 2026. Cinco archivos de texto se guardaron después
+en UTF-8 sin BOM y con saltos de línea LF, por lo que su suma actual es
+distinta. El contenido es el mismo: al devolverles la codificación de
+origen se obtienen las sumas de SHA256SUMS.
+
+  cobertura-suite-integrada.txt   UTF-8 con BOM y CRLF
+  dependencias.txt                UTF-8 con BOM y CRLF
+  respaldo-verificado.txt         UTF-8 con BOM y CRLF
+  cotejo-huella-origen.txt        UTF-16 y CRLF
+  mariadb-limpia.log              UTF-16 y CRLF
+
+SHA256SUMS.txt, en la carpeta superior, corresponde a los archivos tal como
+se conservan aquí. Este archivo se añadió el 1 de enero de 2027.
+SHA256SUMS menciona además archivos de trabajo que no se incorporaron.

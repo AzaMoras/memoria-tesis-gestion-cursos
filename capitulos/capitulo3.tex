@@ -27,7 +27,7 @@ Este capítulo describe cómo se construyó Aula Verde. Comienza con la metodolo
   dlinea/.style={draw=green!30!black},
   drel/.style={draw=gray!60!black},
   detiqueta/.style={font=\scriptsize, align=center, fill=white, inner sep=1pt},
-  dcard/.style={font=\tiny, fill=white, inner sep=0.5pt},
+  dcard/.style={font=\scriptsize, fill=white, inner sep=0.5pt},
   actor/.pic={
     \draw[thick, green!30!black] (0,0.42) circle (0.14);
     \draw[thick, green!30!black] (0,0.28)--(0,-0.08) (-0.22,0.15)--(0.22,0.15)
@@ -50,9 +50,11 @@ Cada incremento podía incluir migraciones, servicios con reglas de negocio, vis
 \subsection{Organización del trabajo en GitHub}
 \label{sec:practicas_adaptadas}
 
-El código se aloja en un repositorio público de GitHub. Cada tarea se registró como una Issue con descripción, responsable y criterios de aceptación. Al 31 de diciembre de 2026 se habían registrado 38 Issues, todas con criterios de aceptación. El trabajo de cada tarea se realizó en una rama con prefijo \texttt{feature/}, \texttt{fix/} o \texttt{docs/} y se incorporó a la rama principal mediante una solicitud de integración. Hasta la versión \texttt{v1.0.0} se integraron 58 solicitudes. Las versiones se identifican con etiquetas y publicaciones del repositorio.
+El código se aloja en un repositorio público de GitHub. Las primeras funciones se desarrollaron en ramas que se incorporaron a la rama principal mediante solicitudes de integración. Desde finales de noviembre, además, las tareas se registraron como Issues con descripción y criterios de aceptación, y su avance se siguió en un tablero de GitHub con cinco estados, desde pendiente hasta terminada. Al 31 de diciembre de 2026 había 38 Issues, 37 de ellas con una persona responsable asignada.
 
-La cancelación de inscripciones ilustra esta forma de trabajo. La regla transaccional, la interfaz de confirmación y las pruebas de cancelación y cupo se desarrollaron como cambios separados asociados a una misma Issue y se integraron juntos. Así fue posible revisar por separado la regla de negocio, la interacción con el usuario y los casos de prueba.
+El nombre de cada rama lleva un prefijo según el tipo de trabajo, como \texttt{feature/}, \texttt{fix/} o \texttt{docs/}. Hasta la versión \texttt{v1.0.0} se integraron 58 solicitudes, de las cuales 11 conservan en GitHub la aprobación de otro integrante. Las demás no tienen una revisión formal registrada. Las versiones se identifican con etiquetas y publicaciones del repositorio.
+
+La cancelación de inscripciones ilustra esta forma de trabajo. La regla transaccional, la interfaz de confirmación y las pruebas de cancelación y cupo se desarrollaron como cambios separados asociados a una misma Issue y se integraron juntos. Así se pudo revisar por separado la regla de negocio, la interacción con el usuario y los casos de prueba.
 
 \subsection{Organización del equipo}
 \label{sec:organizacion_equipo}
@@ -68,46 +70,25 @@ La distribución siguiente agrupa por área las contribuciones de cada integrant
 \subsection{Cronograma de desarrollo}
 \label{sec:cronograma_academico}
 
-La tabla~\ref{tabla:cronograma_desarrollo} resume los hitos del desarrollo según las fechas registradas en el repositorio. Cuando un trabajo se desarrolló en una rama, la fecha es la de su integración en la rama principal. El historial detallado de cambios se conserva en GitHub.
+La tabla~\ref{tabla:cronograma_desarrollo} resume las fases del desarrollo según las fechas registradas en el repositorio. El historial detallado se conserva en GitHub.
 
-\begingroup
-\setstretch{1}
+\begin{table}[htbp]
+\centering
+\caption{Fases del desarrollo durante 2026.}
+\label{tabla:cronograma_desarrollo}
 \small
-\begin{longtable}{|L{2.6cm}|L{3.4cm}|L{9.1cm}|}
-\caption{Hitos del desarrollo durante 2026.}\label{tabla:cronograma_desarrollo}\\
+\begin{tabular}{|L{3.3cm}|L{3.5cm}|L{8.0cm}|}
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Fecha} & \textbf{Área} & \textbf{Avance} \\
-\hline
-\endfirsthead
-\multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
-\hline
-\rowcolor[gray]{0.9}
-\textbf{Fecha} & \textbf{Área} & \textbf{Avance} \\
-\hline
-\endhead
-13 oct. & Proyecto base & Creación del repositorio y del proyecto Laravel. \\ \hline
-26 y 27 oct. & Datos e interfaz & Primeras migraciones, prototipos de pantallas, plantillas Blade, modelos y relaciones. \\ \hline
-27 oct. & Autorización & Filtros de acceso por rol y primeras pruebas de servicios. \\ \hline
-10 nov. & Reglas académicas & Vigencia del acceso, prórroga y políticas de evaluación. \\ \hline
-17 nov. & Autorregistro & Registro público de participantes. \\ \hline
-19 nov. & Oferta educativa & Gestión institucional de cursos, ediciones y grupos. \\ \hline
-21 al 27 nov. & Infraestructura & Contenedores Docker e integración de MariaDB. \\ \hline
-29 y 30 nov. & Portal público & Identidad visual, modo oscuro, catálogo y fichas de cursos. \\ \hline
-7 dic. & Privacidad & Información institucional y estructura del aviso de privacidad. \\ \hline
-10 dic. & Operación institucional & Recuperación de contraseña, cancelación de inscripciones y administración de usuarios. \\ \hline
-14 y 15 dic. & Gestión global & Panel del Superadministrador, reautenticación, revocación de sesiones e invitaciones de personal. \\ \hline
-16 dic. & Docencia virtual & Asignación de instructores, sesiones virtuales y registro de asistencia. \\ \hline
-18 dic. & Recorrido académico y publicación & Integración de requisitos con evidencias, pagos simulados, lista de espera, actividades y evaluaciones, constancias y reportes; verificación y recuperación con códigos; versión candidata \texttt{v1.0.0-rc.2}; actualización de dependencias, configuración de Nginx y despliegue de la revisión \texttt{d73659d} (Anexo~\ref{anexo:infraestructura}, E.4). \\ \hline
-19 dic. & Verificación en producción & Comprobaciones del servidor y del respaldo; publicación de SPF, de la política DMARC y del aviso de privacidad; cifrado de la sesión y recorrido con una cuenta de prueba (Anexo~\ref{anexo:infraestructura}, E.4, E.6 y E.7). \\ \hline
-25 al 27 dic. & Base de datos y oferta & Corrección de la tercera forma normal en cursos, actividades e invitaciones; versionado de actividades y desactivación de la oferta. \\ \hline
-26 dic. & Operación & Comprobación en producción de las funciones habilitadas y de la ejecución del planificador (Anexo~\ref{anexo:infraestructura}, E.8). \\ \hline
-27 dic. & Interfaz, reportes y dependencias & Corrección de los estilos, de los lugares disponibles y del conteo de entregas; actualización de las dependencias con avisos de seguridad. \\ \hline
-28 dic. & Requisitos de ingreso & Reconocimiento automático de acreditaciones internas y aplicación de su migración en el entorno local. \\ \hline
-29 dic. & Operación & Actualización de las guías de operación, ensayo de la migración en Hostinger con una copia de producción, retirada del registro AAAA e integración de la corrección del acceso por IPv6 (Anexo~\ref{anexo:infraestructura}, E.9). \\ \hline
-31 dic. & Versión final & Correcciones de la revisión de entregas, avisos y bitácora; publicación de \texttt{v1.0.0}, despliegue y comprobación de la instalación pública (Anexo~\ref{anexo:infraestructura}, E.10). \\ \hline
-\end{longtable}
-\endgroup
+\textbf{Periodo} & \textbf{Fase} & \textbf{Avance} \\ \hline
+13 al 27 de octubre & Base del proyecto & Repositorio, proyecto Laravel, primeras migraciones, modelos, prototipos de pantallas y filtros de acceso por rol. \\ \hline
+10 al 30 de noviembre & Oferta e infraestructura & Autorregistro, vigencia del acceso, políticas de evaluación, gestión de cursos, ediciones y grupos, contenedores Docker, integración de MariaDB y catálogo público. \\ \hline
+7 al 16 de diciembre & Operación y docencia & Información institucional, recuperación de contraseña, cancelaciones, administración institucional y global, asignación de instructores, sesiones virtuales y asistencia. \\ \hline
+17 al 19 de diciembre & Recorrido académico y primera publicación & Requisitos, pagos simulados, lista de espera, evaluaciones, constancias y reportes; despliegue en el servidor y comprobación del correo, el certificado y el respaldo. \\ \hline
+25 al 29 de diciembre & Consolidación & Normalización de la base de datos, versiones de actividades, desactivación de la oferta, acreditaciones internas, actualización de dependencias y ensayo de la migración con una copia de producción. \\ \hline
+30 y 31 de diciembre & Versión final & Correcciones finales, publicación de \texttt{v1.0.0} y comprobación de la instalación pública. \\ \hline
+\end{tabular}
+\end{table}
 
 \section{Análisis y especificación de requisitos}
 \label{sec:requisitos}
@@ -125,7 +106,7 @@ El análisis distinguió tres decisiones que requieren datos y permisos diferent
     \item \textbf{Participante.} Se inscribe en los grupos disponibles, estudia en el aula y consulta su avance, sus avisos y sus constancias.
 \end{enumerate}
 
-Los cuatro últimos roles se asignan por institución. El rol de Superadministrador tiene una asignación global independiente. Cada operación exige además un permiso, como \texttt{pagos.verificar} o \texttt{constancias.emitir}, y los permisos se asignan a los roles. Esta memoria describe la asignación de referencia que carga el \emph{seeder} de demostración.
+Los cuatro últimos roles se registran por institución; el de Superadministrador tiene una asignación global independiente. El personal autorizado asigna los roles de Administrador, Coordinador e Instructor. El Participante sigue otro camino: al registrarse, el sistema crea su cuenta y su perfil de Participante sin vincularlos con ninguna institución, y en la primera inscripción o reserva que hace en una institución le asigna en ella el rol de Participante. Esa asignación y la inscripción se guardan en la misma transacción, por lo que una inscripción rechazada no deja un rol asignado. Cada operación exige además un permiso, como \texttt{pagos.verificar} o \texttt{constancias.emitir}, y los permisos se asignan a los roles. Esta memoria describe la asignación de referencia que carga el \emph{seeder} de demostración.
 
 \subsection{Requisitos funcionales}
 \label{sec:requisitos_funcionales}
@@ -959,7 +940,9 @@ El vencimiento impide iniciar nuevas actividades, pero no borra resultados ni ge
 \subsection{Motores de base de datos}
 \label{sec:motores_bd}
 
-MariaDB 11.8 es el gestor de la instalación local y de producción. La suite de pruebas usa SQLite en memoria para aislarse de los datos de desarrollo. Como SQLite no reproduce el bloqueo de filas de MariaDB, los escenarios de concurrencia se probaron por separado sobre MariaDB (sección~\ref{sec:resultados_limites_pruebas}). La conexión usa el nivel de aislamiento \texttt{READ COMMITTED}: después de esperar un bloqueo, cada solicitud lee los datos confirmados más recientes. Con \texttt{REPEATABLE READ}, el nivel predeterminado, podía conservar una lectura anterior y MariaDB rechazaba la operación aunque quedaran lugares.
+MariaDB 11.8 es el gestor de la instalación local y de producción. La suite de pruebas usa SQLite en memoria para aislarse de los datos de desarrollo. SQLite admite un solo escritor a la vez \cite{sqliteIsolation} y no reproduce el bloqueo de filas de MariaDB, por lo que los escenarios de concurrencia se probaron por separado sobre este gestor (sección~\ref{sec:resultados_limites_pruebas}).
+
+La conexión usa el nivel de aislamiento \texttt{READ COMMITTED}, en el que cada lectura obtiene los datos confirmados más recientes. Con \texttt{REPEATABLE READ}, el nivel predeterminado, la transacción conserva la instantánea de su primera lectura \cite{mariadbSetTransaction}. En los ensayos, una solicitud que había esperado un bloqueo podía trabajar con esa lectura anterior, y MariaDB la rechazaba aunque quedaran lugares.
 
 \section{Diseño de la interfaz}
 \label{sec:desarrollo_frontend}
@@ -1320,7 +1303,7 @@ Infraestructura & DockerInitializationTest, Docker\allowbreak{}Maria\allowbreak{
 \subsection{Resultados de las pruebas}
 \label{sec:resultados_limites_pruebas}
 
-La suite completa se ejecutó en un entorno aislado, con PHP 8.4.29 y SQLite en memoria, sobre la versión final. El resultado fue \texttt{OK (728 tests, 7650 assertions)} (Anexo~\ref{anexo:infraestructura}, E.1). Esta ejecución no se realizó en el servidor de producción. La suite creció con cada incremento, como muestra la tabla~\ref{tabla:evolucion_pruebas}. Los conteos anteriores provienen de los registros del equipo en el repositorio.
+La suite completa se ejecutó sobre la versión final en un entorno aislado, no en el servidor de producción, con PHP 8.4.29 y SQLite en memoria. Terminó sin fallos (Anexo~\ref{anexo:infraestructura}, E.1). La tabla~\ref{tabla:evolucion_pruebas} muestra cómo creció durante el desarrollo; los conteos anteriores al último provienen de los registros del equipo.
 
 \begin{table}[htbp]
 \centering
@@ -1335,13 +1318,7 @@ La suite completa se ejecutó en un entorno aislado, con PHP 8.4.29 y SQLite en 
 27 de octubre & 113 & 353 \\ \hline
 10 de noviembre & 148 & 543 \\ \hline
 10 de diciembre & 495 & 4\,183 \\ \hline
-14 de diciembre & 553 & 4\,901 \\ \hline
-17 de diciembre & 567 & 5\,171 \\ \hline
-18 de diciembre (PR \#62, \texttt{f0c6794}) & 614 & 5\,844 \\ \hline
-18 de diciembre (\texttt{d73659d}) & 619 & 5\,873 \\ \hline
-27 de diciembre (\texttt{7ca44b3}) & 635 & 6\,283 \\ \hline
-27 de diciembre (PR \#79) & 639 & 6\,365 \\ \hline
-28 de diciembre (\texttt{3120304}) & 648 & 6\,501 \\ \hline
+18 de diciembre & 619 & 5\,873 \\ \hline
 31 de diciembre (versión final) & 728 & 7\,650 \\ \hline
 \end{tabular}
 \end{table}
@@ -1359,6 +1336,26 @@ La suite completa se ejecutó en un entorno aislado, con PHP 8.4.29 y SQLite en 
 \end{itemize}
 
 En ensayos separados, la inscripción y la desactivación de un grupo se enfrentaron en los dos órdenes posibles, y la operación confirmada primero impidió la otra. Una inscripción confirmada mientras se evaluaba la entrega que acreditaba su requisito produjo un solo registro. Estos ensayos comprueban la lógica de bloqueo, no la capacidad del sistema bajo carga.
+
+\paragraph{Correspondencia de los reportes con sus registros.} La prueba \texttt{test\_\allowbreak{}los\_\allowbreak{}cinco\_\allowbreak{}reportes\_\allowbreak{}coinciden\_\allowbreak{}con\_\allowbreak{}origen\_\allowbreak{}y\_\allowbreak{}conservan\_\allowbreak{}la\_\allowbreak{}privacidad}, incluida en la suite de la versión final, crea un escenario ficticio con resultados conocidos y los compara con los que calcula el sistema. La tabla~\ref{tabla:reportes_origen} resume la comparación. La prueba comprueba además que los reportes no muestran el correo del participante ni el título de la actividad.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación de los reportes con sus registros de origen.}
+\label{tabla:reportes_origen}
+\small
+\begin{tabular}{|L{2.2cm}|L{7.4cm}|L{5.0cm}|}
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Reporte} & \textbf{Registros de origen} & \textbf{Resultado del reporte} \\ \hline
+Oferta & Un curso. & Un curso \\ \hline
+Inscripciones & Una confirmada, una pendiente con reserva vigente, una pendiente con reserva vencida y una cancelada. & Cuatro inscripciones \\ \hline
+Ocupación & Las mismas inscripciones, en un grupo con cupo para tres personas. & Dos lugares ocupados, la confirmada y la reserva vigente, y uno disponible \\ \hline
+Pagos & Dos pagos simulados: uno pendiente de 12.50 MXN y uno verificado de 35.50 MXN. & 12.50 y 35.50 MXN, separados por estado \\ \hline
+Avance & Una entrega, una evaluación y una constancia. & Una entrega, una evaluación y una constancia \\ \hline
+\end{tabular}
+\par\smallskip{\footnotesize Fuente: \texttt{Reportes\allowbreak{}Institucionales\allowbreak{}Test}, en la versión final.\par}
+\end{table}
 
 \paragraph{Límites.} No se hicieron pruebas de carga, de penetración ni con usuarios reales, ni se midió la cobertura de código por líneas.
 
@@ -1462,93 +1459,66 @@ La copia debe cifrarse y transferirse fuera del servidor, en línea con la regla
 \section{Evidencias de funcionamiento}
 \label{sec:evidencias_funcionamiento}
 
-Las capturas de interfaz de esta sección proceden de una demostración local del 17 de diciembre de 2026 (revisión \texttt{929e117}), ejecutada en una composición Docker con MariaDB 11.8.9, Nginx y PHP 8.4 y cargada con el \emph{seeder} de demostración. Todas las cuentas, instituciones y cursos son ficticios. Algunas pantallas de la versión final pueden diferir de las mostradas. Las capturas de la instalación pública se presentan en el Anexo~\ref{anexo:entrega}.
+Las capturas de esta sección proceden de dos recorridos con instituciones, cuentas y cursos ficticios. Las del proceso de inscripción se tomaron en la instalación pública el 31 de diciembre de 2026, sobre la revisión \texttt{41ede30}. Las de cancelación, rechazo y vista móvil corresponden a una demostración local del 17 de diciembre (revisión \texttt{929e117}). La versión final solo añadió a la primera una corrección al guardar ediciones, que no cambia la interfaz (Anexo~\ref{anexo:infraestructura}, E.10). El pie de cada figura indica su origen.
 
-\newcommand{\pareja}[5]{%
+\newcommand{\pareja}[7]{%
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{#1}\par\small (a) #2\par\medskip
 \includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{#3}\par\small (b) #4
 \caption{#5}
-\par\smallskip{\footnotesize Fuente: demostración local del 17 de diciembre de 2026 con datos ficticios.\par}
+\label{#6}
+\par\smallskip{\footnotesize Fuente: #7.\par}
 \end{figure}}
 
-\subsection{Flujo completo entre portales}
+\subsection{Flujo completo de la inscripción}
 \label{sec:evidencia_flujo}
 
-El recorrido siguiente comprueba que la gestión institucional y el portal del participante operan sobre los mismos registros. La coordinación crea un curso como borrador; mientras no se publica, la búsqueda pública no lo muestra. Después de publicar el curso, la edición y el grupo, el participante lo encuentra en el catálogo, se inscribe y abre los materiales en el aula. La gestión del grupo muestra la misma inscripción. Cuando la coordinación la cancela, el participante conserva el registro en su historial y el aula deja de estar disponible para él.
+En la instalación pública se recorrió el proceso desde la entrega de un requisito hasta la constancia. En un curso con requisito y costo, el participante presentó una evidencia ficticia, que la administración validó, y registró un pago simulado, que quedó en espera de revisión (figura~\ref{fig:e10_requisito_pago}). Al aprobarse el pago, la inscripción quedó confirmada (figura~\ref{fig:res_pago}). Cuando se liberó un lugar en un grupo lleno, el sistema lo ofreció a la primera persona de la lista de espera. En un curso gratuito se completaron el aula, una entrega calificada y la evaluación final; solo entonces estuvo disponible la constancia (figura~\ref{fig:e10_espera_constancia}).
 
-\pareja{imagenes/evidencias/funcionales/demo-20261217/portales/01-borrador-gestion.png}{Curso en borrador en Gestión}
-{imagenes/evidencias/funcionales/demo-20261217/portales/02-borrador-no-publico.png}{La búsqueda pública no lo muestra}
-{Un curso en borrador no es visible en el catálogo público.}
+\pareja{imagenes/evidencias/produccion-20261231/evidencia-validada.png}{Evidencia ficticia validada por la administración}
+{imagenes/evidencias/produccion-20261231/pago-revision.png}{Pago simulado en espera de la revisión}
+{Requisito documental y pago simulado en la instalación pública.}{fig:e10_requisito_pago}{Aula Verde en producción (\texttt{41ede30}), 31 de diciembre de 2026, con cuentas y cursos de prueba}
 
-\pareja{imagenes/evidencias/funcionales/demo-20261217/portales/03-publicacion-gestion.png}{Publicación desde Gestión}
-{imagenes/evidencias/funcionales/demo-20261217/portales/04-mismo-curso-catalogo.png}{El curso aparece en el catálogo}
-{La publicación del curso, la edición y el grupo lo hace visible.}
+\pareja{imagenes/evidencias/produccion-20261231/lista-espera-oferta.png}{Lugar ofrecido a la primera persona en espera}
+{imagenes/evidencias/produccion-20261231/constancia.png}{Constancia disponible después de acreditar el módulo}
+{Lista de espera y constancia en la instalación pública.}{fig:e10_espera_constancia}{Aula Verde en producción (\texttt{41ede30}), 31 de diciembre de 2026, con cuentas y cursos de prueba}
 
-\pareja{imagenes/evidencias/funcionales/demo-20261217/portales/05-inscripcion-participante.png}{Inscripción del participante}
-{imagenes/evidencias/funcionales/demo-20261217/portales/06-materiales-en-aula.png}{Materiales en el aula}
-{La inscripción confirmada da acceso a los módulos del curso.}
-
-\pareja{imagenes/evidencias/funcionales/demo-20261217/portales/07-inscripcion-en-gestion.png}{La inscripción en la gestión del grupo}
-{imagenes/evidencias/funcionales/demo-20261217/portales/11-cancelacion-gestion.png}{Cancelación con motivo}
-{La coordinación consulta y cancela la misma inscripción.}
+La gestión institucional y el portal del participante operan sobre los mismos registros. En la demostración local, la coordinación canceló una inscripción desde Gestión; el participante conservó el registro en su historial y perdió el acceso al aula (figura~\ref{fig:evidencia_cancelacion}). Una prueba automatizada de la versión final recorre ese mismo ciclo, desde el curso en borrador, que no aparece en el catálogo, hasta la cancelación (\texttt{Demostracion\allowbreak{}Portales\allowbreak{}Test}).
 
 \pareja{imagenes/evidencias/funcionales/demo-20261217/portales/12-historial-participante.png}{Historial del participante}
 {imagenes/evidencias/funcionales/demo-20261217/portales/13-acceso-cancelado.png}{Aula no disponible tras cancelar}
-{La inscripción cancelada se conserva en el historial y el aula responde con HTTP 403.}
+{La inscripción cancelada se conserva en el historial y el aula responde con HTTP 403.}{fig:evidencia_cancelacion}{demostración local (\texttt{929e117}), 17 de diciembre de 2026, con datos ficticios}
 
-\FloatBarrier
 \subsection{Operaciones rechazadas y control de acceso}
 \label{sec:evidencia_rechazos}
 
-El servidor rechazó las operaciones no autorizadas aunque se intentaran con la dirección exacta. Un participante que intentó abrir la inscripción de otro recibió HTTP 404, de modo que no puede saber si el registro existe. El instructor recibió HTTP 403 al intentar abrir la gestión institucional, para la que no tiene permiso.
+El servidor rechazó las operaciones no autorizadas aunque se intentaran con la dirección exacta (figura~\ref{fig:evidencia_rechazos}). Un participante que intentó abrir la inscripción de otro recibió HTTP 404, de modo que no puede saber si el registro existe. El instructor recibió HTTP 403 al intentar abrir la gestión institucional, para la que no tiene permiso. En la instalación pública, cada uno de los cinco roles abrió sus pantallas y recibió HTTP 403 en las ajenas (E.10).
 
 \pareja{imagenes/evidencias/funcionales/demo-20261217/portales/10-restriccion-titularidad.png}{Inscripción ajena: HTTP 404}
 {imagenes/evidencias/funcionales/demo-20261217/portales/09-restriccion-instructor.png}{Instructor en gestión: HTTP 403}
-{Rechazo de operaciones por titularidad y por rol.}
+{Rechazo de operaciones por titularidad y por rol.}{fig:evidencia_rechazos}{demostración local (\texttt{929e117}), 17 de diciembre de 2026, con datos ficticios}
 
 \subsection{Diseño adaptable}
 \label{sec:evidencia_responsiva}
 
-La figura siguiente muestra el catálogo y el aula a 390 píxeles de ancho, en tema claro y oscuro respectivamente. Los controles permanecen visibles y no aparece desplazamiento horizontal.
+La figura~\ref{fig:evidencia_movil} muestra el catálogo y el aula a 390 píxeles de ancho, en tema claro y oscuro respectivamente. Los controles permanecen visibles y no aparece desplazamiento horizontal.
 
 \pareja{imagenes/evidencias/funcionales/demo-20261217/21-catalogo-movil.png}{Catálogo en móvil, tema claro}
 {imagenes/evidencias/funcionales/demo-20261217/22-aula-movil-oscuro.png}{Aula en móvil, tema oscuro}
-{La interfaz en un ancho de pantalla móvil, en ambos temas.}
+{La interfaz en un ancho de pantalla móvil, en ambos temas.}{fig:evidencia_movil}{demostración local (\texttt{929e117}), 17 de diciembre de 2026, con datos ficticios}
 
-\FloatBarrier
-\subsection{Evidencias técnicas}
+\subsection{Instalación local y evidencias técnicas}
 \label{sec:evidencia_tecnica}
 
-La figura~\ref{fig:docker_demo} muestra en ejecución los servicios de la demostración local: la aplicación, MariaDB, Nginx, el trabajador de correo y Mailpit.
+La figura~\ref{fig:docker_demo} muestra en ejecución los servicios de la instalación local: la aplicación, MariaDB, Nginx, el trabajador de correo y Mailpit. Las páginas de la instalación pública se presentan en el Anexo~\ref{anexo:entrega}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.85\textwidth,trim=80 1280 1380 80,clip]{imagenes/evidencias/tecnicas/demo-20261217/01-docker.png}
-\caption{Servicios Docker de la demostración local.}
+\caption{Servicios Docker de la instalación local.}
 \label{fig:docker_demo}
-\par\smallskip{\footnotesize Fuente: demostración local del 17 de diciembre de 2026 (revisión \texttt{929e117}), con datos ficticios.\par}
+\par\smallskip{\footnotesize Fuente: demostración local (\texttt{929e117}), 17 de diciembre de 2026, con datos ficticios.\par}
 \end{figure}
 
-Las evidencias técnicas de la línea base se presentan como registros de texto. El Código~\ref{lst:evidencia_linea_base} reúne los resultados principales; los registros completos se encuentran en el Anexo~\ref{anexo:infraestructura}.
-
-\begin{lstlisting}[float=htbp,caption={Resumen de la evidencia técnica sobre la versión final (entorno aislado).},label={lst:evidencia_linea_base}]
-$ php vendor/bin/phpunit
-OK (728 tests, 7650 assertions)
-$ php scripts/probar-concurrencia-cancelacion.php
-OK MariaDB 11.8.9: una cancelación auditada y una de dos
-   altas concurrentes ocupó el cupo.
-OK MariaDB 11.8.9: 8 solicitudes simultáneas para 5 lugares,
-   5 inscritas y ningún error.
-[...] (siete escenarios correctos)
-$ php tests/Integration/acreditaciones-internas-mariadb.php
-Actualización con datos previos: 48 tablas cotejadas por
-   esquema y contenido; 5 claves foráneas RESTRICT.
-Confirmación concurrente con evaluación verificada;
-   una inscripción y ningún duplicado.
-Integridad (MariaDB 11.8.9 tras migrar):
-  migraciones 51 | tablas 51 (9 técnicas, 42 de dominio)
-  claves foráneas 73 (RESTRICT 56, SET NULL 14, CASCADE 3)
-  disparadores 23 | filas huérfanas 0
-\end{lstlisting}
+Los registros de la suite, del esquema, de la concurrencia y de las auditorías de dependencias sobre la versión final se reproducen en el Anexo~\ref{anexo:infraestructura} (E.1). La comprobación de filas huérfanas se hizo el 28 de diciembre sobre la revisión \texttt{3120304}, cuyo esquema es idéntico al de la versión final, y no encontró ninguna en las 73 claves foráneas.

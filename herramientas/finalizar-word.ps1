@@ -7,7 +7,12 @@ try {
     $word.Visible = $false
     $word.DisplayAlerts = 0
     $doc = $word.Documents.Open($Entrada, $false, $true)
-    foreach ($indice in $doc.TablesOfContents) { $indice.Update() }
+    # Dos pasadas: la primera puede alargar los índices y desplazar las páginas.
+    1..2 | ForEach-Object {
+        $doc.Repaginate()
+        [void]$doc.Fields.Update()
+        foreach ($indice in $doc.TablesOfContents) { $indice.Update(); $indice.Range.Font.Bold = 0 }
+    }
     $doc.SaveAs([ref]$Salida, [ref]16)
     $doc.ExportAsFixedFormat($Pdf, 17)
     "Páginas en Word: $($doc.ComputeStatistics(2)); índices: $($doc.TablesOfContents.Count)"

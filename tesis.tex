@@ -3,13 +3,10 @@
 \usepackage[left=2.54cm, right=2.54cm, top=2.54cm, bottom=2.54cm]{geometry}
 \usepackage[spanish]{babel}
 \usepackage[table]{xcolor}
-\usepackage{algpseudocode}
 \usepackage[T1]{fontenc}
 \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
-\usepackage{algorithm}
 \usepackage{fancyhdr}
 \usepackage{setspace}
-\usepackage{pdfpages}
 \usepackage{multirow}
 \usepackage{listings}
 \usepackage{graphics}
@@ -17,9 +14,6 @@
 \usepackage{graphicx}
 \usepackage{amssymb}
 \usepackage{amsmath}
-\usepackage{amsthm}
-\usepackage{epsfig}
-\usepackage{subfig}
 \usepackage{anyfontsize}
 \usepackage{dirtytalk}
 \usepackage{array}
@@ -29,9 +23,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{Referencias.bib}
+\renewcommand*{\bibfont}{\raggedright}
 \DeclareUnicodeCharacter{202F}{~}
 \usepackage[colorlinks,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
-
 
 \lstdefinestyle{mystyle}{
   keywordstyle=\color{blue},
@@ -47,20 +41,14 @@
   literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
 }\lstset{style=mystyle}
 
-
-\newtheorem{definition}{Definición}
-\newtheorem{theorem}{Teorema}
-
 \renewcommand{\lstlistingname}{Código}
-
-\renewcommand{\algorithmicrequire}{\textbf{Input:}}
-\renewcommand{\algorithmicensure}{\textbf{Output:}}
-\renewcommand{\lstlistlistingname}{Índice de Códigos}
 
 \newcommand{\preliminar}[1]{%
   \chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
 
 \usepackage{longtable}
+\setlength{\LTcapwidth}{\textwidth}
+\AtBeginEnvironment{table}{\setlength{\belowcaptionskip}{6pt}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
 \IfFileExists{csquotes.sty}{\usepackage{csquotes}}{}
@@ -69,6 +57,7 @@
 \begin{document}
 \renewcommand{\listtablename}{Índice de tablas}
 \renewcommand{\tablename}{Tabla}
+\renewcommand{\appendixname}{Anexo}
 \hypersetup{pageanchor=false,pdftitle={Aula Verde: Sistema de Gestión de Cursos e Inscripciones en Línea},pdfauthor={Arturo Azael Morales García; Perla Esmeralda González Zavala; Marco Isbén Castañeda García},pdfsubject={Memoria de titulación},pdfkeywords={capacitación virtual, Laravel, redes digitales, inscripciones}}
 \begin{titlepage}
 \centering
@@ -100,7 +89,6 @@ Ing. Jorge Alfonso Mandujano Moreno\par
 \vfill
 TEXCOCO, EDO. MÉX.\hfill ENERO 2027
 \end{titlepage}
-
 
 \pagenumbering{Roman}
 \setcounter{page}{2}

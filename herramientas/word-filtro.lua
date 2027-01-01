@@ -54,8 +54,11 @@ function Pandoc(doc)
       salida:insert(pandoc.Div({}, {id = 'refs'}))
     elseif s and s:match('^ZZSINTOC') then
       salida:insert(pandoc.Div({pandoc.Para(sin_marcador(b))}, {['custom-style'] = 'TOC Heading'}))
+    elseif s and s:match('^ZZENTRADA') then
+      salida:insert(pandoc.Div({pandoc.Para(sin_marcador(b))}, {['custom-style'] = 'Entrada de lista'}))
     elseif s and s:match('^ZZLEYENDA') then
-      salida:insert(pandoc.Div({pandoc.Para(sin_marcador(b))}, {['custom-style'] = 'Image Caption'}))
+      local estilo = s:match('^ZZLEYENDA%s+Fuente:') and 'Fuente' or 'Leyenda de código'
+      salida:insert(pandoc.Div({pandoc.Para(sin_marcador(b))}, {['custom-style'] = estilo}))
     elseif s and s:match('^ZZ') then
       io.stderr:write('Marcador sin tratar: ' .. s .. '\n')
     else

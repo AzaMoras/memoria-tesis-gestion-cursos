@@ -8,7 +8,7 @@ Este capítulo compara Aula Verde con sistemas semejantes y explica los concepto
 
 Los sistemas de gestión del aprendizaje (LMS, por sus siglas en inglés) organizan contenidos, actividades y evaluaciones. Los sistemas de información para la gestión educativa atienden el registro y la administración institucional. En la formación virtual ambos ámbitos se relacionan, porque la inscripción de una persona determina a qué actividades puede acceder y dónde se registran sus resultados. Se revisaron cuatro referentes con documentación pública: Moodle, Open edX, Cisco Networking Academy y Capacítate para el Empleo. La comparación se limita a las funciones documentadas y no mide la eficacia educativa de cada plataforma.
 
-\paragraph{Moodle.} La documentación de sus complementos de matrícula distingue la inscripción en un curso de la asignación de un rol. Entre otros mecanismos, describe la matriculación manual por personal autorizado y la automatización de altas mediante archivos \cite{moodle2024enrolment}. En sus cuestionarios es posible configurar el tiempo disponible y los intentos admitidos \cite{moodle2026quizsettings}.
+\paragraph{Moodle.} La documentación de sus complementos de matrícula distingue la inscripción en un curso de la asignación de un rol. Entre otros mecanismos, describe la matriculación manual por personal autorizado y la automatización de altas mediante archivos \cite{moodle2024enrolment}. En sus cuestionarios es posible configurar el tiempo disponible y los intentos admitidos \cite{moodleQuizAccess}.
 
 \paragraph{Open edX.} Permite ofrecer cursos al ritmo del participante y cursos dirigidos por instructores. Incluye administración de usuarios, seguimiento del progreso y generación de certificados, y contempla integraciones con servicios de comercio electrónico \cite{openedx2024platform}. Organiza el contenido en secciones, subsecciones y unidades \cite{openedx2024courseoutline}.
 
@@ -39,7 +39,7 @@ Aula Verde & Plataforma para varias instituciones con cupos transaccionales, req
 
 \paragraph{Síntesis.} Los referentes muestran cómo separar los permisos de la matrícula, cómo ofrecer distintas modalidades de estudio y cómo dar seguimiento al progreso. La aportación de Aula Verde se sitúa en la integración, dentro de una plataforma compartida por varias instituciones, de tres decisiones sobre cada participante: si puede ocupar un lugar en un grupo, si cumple las obligaciones de ingreso y si su avance permite emitir una constancia. Conservar un registro independiente de cada decisión permite explicar por qué una persona ingresó, continuó o acreditó un curso.
 
-\paragraph{Por qué no adaptar un LMS existente.} Moodle y Open edX resuelven la entrega de contenidos y la evaluación, pero su unidad central es el curso y no la decisión de ocupar un lugar en un grupo con cupo. Adaptarlos exigía combinar complementos de matrícula, pago y certificación de distintos autores y garantizar que el cupo, la revisión de requisitos y la revisión del pago se resolvieran en una misma transacción y en un historial común por institución, lo que implicaba desarrollar y mantener extensiones dentro de arquitecturas ajenas. Además, el proyecto tenía un objetivo formativo: aplicar el análisis, el diseño relacional, el desarrollo con Laravel y el despliegue estudiados en la carrera y en la microcredencial. Por ello se optó por un sistema propio, acotado a la gestión de cursos e inscripciones, que adopta de esos referentes las decisiones resumidas en la tabla~\ref{tabla:estado_arte}. Esta elección no se contrastó con una prueba de adaptación de ambos sistemas, por lo que no se afirma que construir fuera más eficiente que adaptar.
+\paragraph{Por qué no adaptar un LMS existente.} Moodle y Open edX resuelven la entrega de contenidos y la evaluación, pero su unidad central es el curso y no la decisión de ocupar un lugar en un grupo con cupo. El equipo consideró que adaptarlos supondría combinar complementos de matrícula, pago y certificación, y desarrollar extensiones propias para que el cupo, los requisitos y el pago se resolvieran de forma coordinada y quedaran en un historial común por institución. Además, el proyecto tenía un objetivo formativo: aplicar el análisis, el diseño relacional, el desarrollo con Laravel y el despliegue estudiados en la carrera y en la microcredencial. Por ello se optó por un sistema propio, acotado a la gestión de cursos e inscripciones, que adopta de esos referentes las decisiones resumidas en la tabla~\ref{tabla:estado_arte}. Esta elección no se contrastó con una prueba de adaptación de ambos sistemas, por lo que no se afirma que construir fuera más eficiente que adaptar.
 
 \section{Sistemas de información y gestión académica}
 
@@ -132,7 +132,7 @@ Una \textbf{prórroga} amplía el periodo de acceso académico. Aula Verde conte
 
 La arquitectura cliente-servidor divide las tareas entre los servidores, que ofrecen recursos o servicios, y los clientes, que los solicitan.
 
-En HTTP, el navegador envía una solicitud con un método, un destino, encabezados y, cuando procede, un cuerpo de datos. El servidor devuelve un código de estado y puede incluir una representación del recurso en HTML o JSON \cite{rfc9110}. HTTPS protege el intercambio mediante TLS, que autentica al servidor y cifra la comunicación \cite{rfc8446}. La aplicación sigue siendo responsable de validar los datos y autorizar la operación solicitada.
+En HTTP, el navegador envía una solicitud con un método, un destino, encabezados y, cuando procede, un cuerpo de datos. El servidor devuelve un código de estado y puede incluir una representación del recurso en HTML o JSON \cite{rfc9110}. HTTPS protege el intercambio mediante TLS, que autentica al servidor y cifra la comunicación \cite{rfc9846}. La aplicación sigue siendo responsable de validar los datos y autorizar la operación solicitada.
 
 \paragraph{En Aula Verde.} El navegador es el cliente y el servidor es la aplicación Laravel publicada detrás de Nginx. Las páginas se generan en el servidor como HTML. El tablero de reportes también solicita datos en JSON mediante \texttt{fetch}. En producción, Nginx atiende HTTPS con un certificado emitido por Let's Encrypt y redirige al dominio canónico las solicitudes HTTP.
 
@@ -141,7 +141,7 @@ En HTTP, el navegador envía una solicitud con un método, un destino, encabezad
 El patrón Modelo-Vista-Controlador (MVC) separa las responsabilidades de una aplicación en tres componentes \cite{fowler2002patterns}:
 
 \begin{itemize}
-    \item \textbf{Modelo:} Representa los datos del dominio y sus relaciones. Con un mapeador objeto-relacional, cada modelo corresponde a una tabla y expresa sus asociaciones con otras.
+    \item \textbf{Modelo:} Representa los datos del dominio y sus relaciones. Con un mapeador objeto-relacional como Eloquent, por lo general cada modelo representa una tabla y expresa sus asociaciones con otras.
     \item \textbf{Vista:} Presenta al usuario los datos que recibe del controlador, sin conocer cómo se almacenan.
     \item \textbf{Controlador:} Recibe la solicitud HTTP, solicita las consultas o modificaciones necesarias y selecciona la vista de la respuesta.
 \end{itemize}
@@ -260,11 +260,11 @@ Una transacción agrupa operaciones que se confirman o revierten como una unidad
 
 En una inscripción, la atomicidad permite confirmar o revertir en conjunto los cambios relacionados. Si dos solicitudes consultan simultáneamente el último lugar, ambas podrían observar disponibilidad antes de que alguna registre la inscripción.
 
-El \textbf{control de concurrencia} coordina esas solicitudes. Una estrategia pesimista consiste en bloquear la fila del grupo dentro de la transacción y volver a comprobar la disponibilidad antes de registrar la inscripción. Las operaciones que modifican el cupo deben seguir un protocolo compatible. Una alternativa optimista comprueba si el estado cambió antes de aceptar la actualización y resuelve los conflictos detectados \cite{mariadb2024transactions}.
+El \textbf{control de concurrencia} coordina esas solicitudes. Una estrategia pesimista consiste en bloquear la fila del grupo dentro de la transacción y volver a comprobar la disponibilidad antes de registrar la inscripción. Las operaciones que modifican el cupo deben seguir un protocolo compatible. Una alternativa optimista comprueba si el estado cambió antes de aceptar la actualización y resuelve los conflictos detectados \cite{elmasri2016fundamentals}.
 
 \subsection{Sistema gestor MariaDB}
 
-MariaDB es un gestor relacional de código abierto derivado de MySQL. En Aula Verde, InnoDB proporciona transacciones, bloqueos de filas y restricciones de claves foráneas. La aplicación define qué operaciones se agrupan y qué comprobaciones corresponden a cada regla de negocio.
+MariaDB es un gestor relacional de código abierto derivado de MySQL. En Aula Verde, InnoDB proporciona transacciones \cite{mariadbTransactions}, bloqueos de filas y restricciones de claves foráneas. La aplicación define qué operaciones se agrupan y qué comprobaciones corresponden a cada regla de negocio.
 
 \section{Seguridad, autenticación y autorización}
 
@@ -338,7 +338,7 @@ La finalidad de una evaluación depende de la decisión que se tomará con sus r
     \item \textbf{Evaluación diagnóstica:} Una prueba previa permite obtener evidencia directa del desempeño inicial, mientras que la declaración del estudiante sobre su experiencia aporta información indirecta \cite{eberlyPriorKnowledge}. Para valorar una competencia de entrada conviene plantear tareas que requieran aplicar los conocimientos necesarios para el nuevo curso. La versión entregada de Aula Verde no incluye esta modalidad.
 
     \item \textbf{Evaluación formativa:} Durante el aprendizaje, la evidencia obtenida sirve para ajustar las actividades y orientar la práctica \cite{black1998assessment}. La retroalimentación ayuda a reconocer la distancia entre el desempeño actual y la meta, así como el siguiente paso para mejorar \cite{hattie2007feedback}. En Aula Verde, las prácticas formativas no limitan los intentos, para que el participante pueda aplicar esas orientaciones.
-    \item \textbf{Evaluación final o sumativa:} Valora el cumplimiento de los criterios de un módulo o curso. La cantidad de intentos y la calificación mínima aprobatoria son configurables. La configuración de intentos en cuestionarios cuenta con antecedentes en plataformas como Moodle \cite{moodle2026quizsettings}.
+    \item \textbf{Evaluación final o sumativa:} Valora el cumplimiento de los criterios de un módulo o curso. La cantidad de intentos y la calificación mínima aprobatoria son configurables. La configuración de intentos en cuestionarios cuenta con antecedentes en plataformas como Moodle \cite{moodleQuizAccess}.
 \end{itemize}
 
 \subsection{Aprendizaje para el dominio y ciclos de reforzamiento académico}
@@ -429,9 +429,11 @@ Para publicar un servicio en Internet se necesita, además, un nombre de dominio
 \subsection{Fundamentos de redes aplicados}
 \label{sec:redes_fundamentos}
 
-Una aplicación web publicada depende de la pila de protocolos TCP/IP. IP entrega paquetes entre direcciones de red, en su versión 4 con direcciones de 32 bits \cite{rfc791} y en su versión 6 con direcciones de 128 bits \cite{rfc8200}; TCP ofrece sobre IP un flujo de bytes fiable y ordenado entre dos puertos \cite{rfc9293}. HTTP define la semántica de las solicitudes y respuestas web \cite{rfc9110} y TLS cifra y autentica ese intercambio; TLS 1.3 reduce la negociación y elimina algoritmos obsoletos \cite{rfc8446}. La cabecera \texttt{Strict-Transport-Security} indica al navegador que solo use HTTPS con el dominio durante un tiempo determinado \cite{rfc6797}.
+Una aplicación web publicada depende de la pila de protocolos TCP/IP. IP entrega paquetes entre direcciones de red, en su versión 4 con direcciones de 32 bits \cite{rfc791} y en su versión 6 con direcciones de 128 bits \cite{rfc8200}; TCP ofrece sobre IP un flujo de bytes fiable y ordenado entre dos puertos \cite{rfc9293}. HTTP define la semántica de las solicitudes y respuestas web \cite{rfc9110} y TLS cifra y autentica ese intercambio; TLS 1.3 reduce la negociación y elimina algoritmos obsoletos \cite{rfc9846}. La cabecera \texttt{Strict-Transport-Security} indica al navegador que solo use HTTPS con el dominio durante un tiempo determinado \cite{rfc6797}.
 
-El sistema de nombres de dominio (DNS) traduce nombres en direcciones mediante registros: A para IPv4, AAAA para IPv6, MX para el intercambio de correo y TXT para información textual \cite{rfc1034}. El correo de un dominio se autentica con tres mecanismos publicados en DNS: SPF enumera los servidores autorizados a enviar en nombre del dominio \cite{rfc7208}; DKIM firma los mensajes con una clave cuya parte pública se publica en el DNS \cite{rfc6376}; y DMARC indica qué hacer con los mensajes que no superan esas comprobaciones y adónde enviar los informes \cite{rfc7489}.
+El sistema de nombres de dominio (DNS) asocia un nombre con distintos tipos de registro \cite{rfc1034,rfc1035}. Los registros A y AAAA contienen direcciones IPv4 e IPv6, respectivamente \cite{rfc3596}; MX indica los servidores que reciben el correo del dominio, y TXT guarda texto.
+
+El correo de un dominio se autentica con tres mecanismos que se publican en el DNS. SPF enumera, en un registro TXT, los servidores autorizados a enviar en nombre del dominio \cite{rfc7208}. DKIM firma los mensajes y publica la clave de comprobación en \texttt{selector.\_domainkey} \cite{rfc6376}. DMARC exige que el dominio validado por SPF o DKIM concuerde con el del remitente visible, indica cómo tratar los mensajes que no lo cumplen y adónde enviar los informes \cite{rfc9989}.
 
 En un servidor, el cortafuegos limita los puertos que aceptan conexiones entrantes. En una composición de contenedores, las redes definidas por el usuario aíslan servicios entre sí, y una red declarada como interna no tiene ruta hacia el exterior \cite{dockerNetworks}. Un servidor web puede limitar la frecuencia de solicitudes por cliente; Nginx lo hace con el módulo \texttt{limit\_req}, que además admite un modo de prueba que registra los excesos sin rechazarlos \cite{nginxLimitReq}.
 

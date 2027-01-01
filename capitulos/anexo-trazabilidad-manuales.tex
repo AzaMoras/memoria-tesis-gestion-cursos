@@ -3,7 +3,7 @@
 
 La tabla~\ref{tabla:trazabilidad} relaciona cada requisito funcional del capítulo~\ref{cap:desarrollo} con los componentes que lo implementan, las clases de prueba que lo comprueban y la evidencia que lo muestra. Los componentes y las pruebas corresponden a la versión final. Las rutas de los componentes son relativas al repositorio del sistema; las clases de prueba se encuentran en \texttt{tests/}.
 
-Las figuras de la demostración local tienen el origen y la fecha que indica su pie. La desactivación de la oferta (RF-05) y las versiones de las actividades (RF-12) no aparecen en ellas; las respaldan las pruebas y los ensayos del Anexo~\ref{anexo:infraestructura} (E.1). Las acreditaciones internas (RF-18) se muestran en las figuras~\ref{fig:manual_req_cumple} y~\ref{fig:manual_req_no_cumple}.
+El pie de cada figura indica su origen y su fecha. La desactivación de la oferta (RF-05) y las versiones de las actividades (RF-12) no aparecen en las capturas; las respaldan las pruebas y los ensayos del Anexo~\ref{anexo:infraestructura} (E.1). Las acreditaciones internas (RF-18) se muestran en las figuras~\ref{fig:manual_req_cumple} y~\ref{fig:manual_req_no_cumple}.
 
 \begingroup
 \setstretch{1}
@@ -30,18 +30,18 @@ RF-05 & \texttt{Gestion\allowbreak{}Oferta\allowbreak{}Service} & GestionOfertaT
 RF-06 & \texttt{Asignacion\allowbreak{}Instructor\allowbreak{}Service}, \texttt{Consulta\allowbreak{}Instructores\allowbreak{}Grupo\allowbreak{}Service} & Consulta\allowbreak{}Instructores\allowbreak{}Grupo\allowbreak{}Test, Periodos\allowbreak{}Instructor\allowbreak{}Migration\allowbreak{}Test & Tabla~\ref{tabla:matriz_roles} \\ \hline
 RF-07 & \texttt{Inscripcion\allowbreak{}Service::inscribir} & InscripcionServiceTest, InscripcionGratuitaTest, Inscripcion\allowbreak{}Gratuita\allowbreak{}Service\allowbreak{}Test & Figura~\ref{fig:actividad_inscripcion}; sección~\ref{sec:evidencia_flujo} \\ \hline
 RF-08 & \texttt{Inscripcion\allowbreak{}Service} con bloqueo de filas & InscripcionServiceTest, CancelacionInscripcionTest; ensayo de concurrencia en MariaDB & Sección~\ref{sec:resultados_limites_pruebas} \\ \hline
-RF-09 & \texttt{Lista\allowbreak{}Espera\allowbreak{}Service} & Lista\allowbreak{}Espera\allowbreak{}Http\allowbreak{}Test & Figura~\ref{fig:actividad_cancelacion}; sección~\ref{sec:resultados_funcionales} \\ \hline
+RF-09 & \texttt{Lista\allowbreak{}Espera\allowbreak{}Service} & Lista\allowbreak{}Espera\allowbreak{}Http\allowbreak{}Test & Figura~\ref{fig:actividad_cancelacion}; figura~\ref{fig:e10_espera_constancia} \\ \hline
 RF-10 & \texttt{PagoService}, \texttt{Pago\allowbreak{}Simulado\allowbreak{}Service} & PagoServiceTest, Pagos\allowbreak{}Simulados\allowbreak{}Http\allowbreak{}Test, ImportesTest, Acreditacion\allowbreak{}Interna\allowbreak{}Inscripcion\allowbreak{}Test & Figuras~\ref{fig:actividad_pago} y~\ref{fig:res_pago} \\ \hline
 RF-11 & \texttt{Contenido\allowbreak{}Curso\allowbreak{}Service}, \texttt{Aula\allowbreak{}Virtual\allowbreak{}Service} & ContenidoCursoTest, UrlMaterialTest, AulaVirtualTest & Sección~\ref{sec:evidencia_flujo} \\ \hline
 RF-12 & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Actividad\allowbreak{}Version}, \texttt{Evaluacion\allowbreak{}Service}, \texttt{Politica\allowbreak{}Evaluacion} & RecorridoAcademicoTest, EvaluacionServiceTest, PoliticasAcademicasTest & Figura~\ref{fig:boceto_calificaciones}. Versiones: sección~\ref{sec:backend_evaluaciones} \\ \hline
-RF-13 & \texttt{Constancia\allowbreak{}Service}, \texttt{Criterios\allowbreak{}Acreditacion} & ConstanciaServiceTest, RecorridoAcademicoTest & Figura~\ref{fig:res_avisos}; sección~\ref{sec:resultados_funcionales} \\ \hline
+RF-13 & \texttt{Constancia\allowbreak{}Service}, \texttt{Criterios\allowbreak{}Acreditacion} & ConstanciaServiceTest, RecorridoAcademicoTest & Figuras~\ref{fig:e10_espera_constancia} y~\ref{fig:res_avisos} \\ \hline
 RF-14 & \texttt{Auditoria\allowbreak{}Service} & AuditoriaServiceTest & Sección~\ref{sec:servicios_negocio} \\ \hline
 RF-15 & \texttt{Verificacion\allowbreak{}Correo}, \texttt{Verificar\allowbreak{}Correo\allowbreak{}Si\allowbreak{}Habilitado} & Verificacion\allowbreak{}Correo\allowbreak{}Privado\allowbreak{}Test, Registro\allowbreak{}Sin\allowbreak{}Verificacion\allowbreak{}Test & Sección~\ref{sec:seguridad_autenticacion} \\ \hline
 RF-16 & \texttt{Administracion\allowbreak{}Global\allowbreak{}Service}, \texttt{Superadministradores\allowbreak{}Service} & AdministracionGlobalTest, PanelGlobalTest, SuperadministradorTest & Tabla~\ref{tabla:matriz_roles}; sección~\ref{sec:resultados_seguridad} \\ \hline
 RF-17 & \texttt{Administracion\allowbreak{}Usuarios\allowbreak{}Service}, \texttt{Invitaciones\allowbreak{}Cuenta} & Gestion\allowbreak{}Usuarios\allowbreak{}Http\allowbreak{}Test, Administracion\allowbreak{}Usuarios\allowbreak{}Service\allowbreak{}Test, InvitacionesCuentaTest, Normalizacion\allowbreak{}Invitaciones\allowbreak{}Test & Tabla~\ref{tabla:matriz_roles} \\ \hline
-RF-18 & \texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service}, \texttt{Acreditaciones\allowbreak{}Internas} & Requisitos\allowbreak{}Inscripcion\allowbreak{}Http\allowbreak{}Test, Acreditacion\allowbreak{}Interna\allowbreak{}Inscripcion\allowbreak{}Test & Figura~\ref{fig:actividad_requisito}; sección~\ref{sec:resultados_funcionales} \\ \hline
+RF-18 & \texttt{Requisitos\allowbreak{}Inscripcion\allowbreak{}Service}, \texttt{Acreditaciones\allowbreak{}Internas} & Requisitos\allowbreak{}Inscripcion\allowbreak{}Http\allowbreak{}Test, Acreditacion\allowbreak{}Interna\allowbreak{}Inscripcion\allowbreak{}Test & Figuras~\ref{fig:actividad_requisito} y~\ref{fig:e10_requisito_pago} \\ \hline
 RF-19 & \texttt{Vigencia\allowbreak{}Acceso\allowbreak{}Service} & Vigencia\allowbreak{}Acceso\allowbreak{}Service\allowbreak{}Test, VigenciaMigrationTest & Secciones~\ref{sec:evolucion_esquema} y~\ref{sec:resultados_funcionales} \\ \hline
-RF-20 & \texttt{Sesion\allowbreak{}Virtual\allowbreak{}Service}, \texttt{Asistencia\allowbreak{}Virtual\allowbreak{}Service}, \texttt{Agenda\allowbreak{}Instructor\allowbreak{}Service} & Gestion\allowbreak{}Sesiones\allowbreak{}Virtuales\allowbreak{}Test, AsistenciaVirtualTest, AgendaInstructorTest & Figura~\ref{fig:res_agenda} \\ \hline
+RF-20 & \texttt{Sesion\allowbreak{}Virtual\allowbreak{}Service}, \texttt{Asistencia\allowbreak{}Virtual\allowbreak{}Service}, \texttt{Agenda\allowbreak{}Instructor\allowbreak{}Service} & Gestion\allowbreak{}Sesiones\allowbreak{}Virtuales\allowbreak{}Test, AsistenciaVirtualTest, AgendaInstructorTest & Sección~\ref{sec:resultados_funcionales} \\ \hline
 RF-21 & \texttt{Reportes\allowbreak{}Institucionales}, \texttt{Exportacion\allowbreak{}Reportes\allowbreak{}Controller} & ReportesInstitucionalesTest, ExportacionReportesTest & Figura~\ref{fig:res_ocupacion} \\ \hline
 RF-22 & \texttt{Actividades\allowbreak{}Academicas}, \texttt{Politica\allowbreak{}Evaluacion} & Recorrido\allowbreak{}Academico\allowbreak{}Test, Politicas\allowbreak{}Academicas\allowbreak{}Test & Figura~\ref{fig:estados_modulo} \\ \hline
 \end{longtable}
@@ -415,7 +415,6 @@ Un curso publicado admite cambios en el título, la descripción y los objetivos
     \item \emph{Ruta:} Historial administrativo. Muestra quién realizó cada operación sobre cuentas, roles, accesos e invitaciones, con filtros por tipo y fecha. Los cambios de la oferta se guardan en la bitácora, pero no aparecen en esta pantalla.
 \end{enumerate}
 
-\newpage
 \section{Manual de superadministración}
 \label{sec:manual_superadministracion}
 
@@ -465,14 +464,13 @@ Se ejecuta dentro del contenedor \texttt{app}. \emph{Error común:} \say{La inic
 \chapter{Declaración del uso de inteligencia artificial}
 \label{anexo:declaracion_ia}
 
-Durante el desarrollo del sistema y la elaboración de esta memoria se utilizaron las siguientes herramientas de inteligencia artificial:
+Durante el desarrollo del sistema y la elaboración de esta memoria se utilizaron estas herramientas de inteligencia artificial:
 
 \begin{itemize}
-    \item \textbf{Codex, de OpenAI.} Consulta y revisión del código del repositorio, propuesta y revisión de cambios, preparación de datos ficticios y automatización de comprobaciones de la demostración.
-    \item \textbf{Claude, de Anthropic.} Revisión del código y de la documentación, elaboración de diagramas, generación de evidencia técnica reproducible en entorno aislado y apoyo en la redacción y la corrección de estilo de la memoria.
+    \item \textbf{Codex, de OpenAI.} Consulta y revisión del código, propuesta de cambios, preparación de datos ficticios y automatización de comprobaciones.
+    \item \textbf{Claude, de Anthropic.} Revisión del código y de la documentación, elaboración de diagramas, generación de evidencia técnica en un entorno aislado y apoyo en la redacción y la corrección de estilo de la memoria.
     \item \textbf{GitHub Copilot, de GitHub.} Apoyo en la actualización de dependencias y en la revisión del código.
-\newpage
-    \item \textbf{Gemini, de Google, y ChatGPT, de OpenAI.} Revisión crítica del borrador de la memoria, cuyos hallazgos se contrastaron con el código y las evidencias antes de incorporarlos.
+    \item \textbf{Gemini, de Google, y ChatGPT, de OpenAI.} Revisión crítica de la memoria, cuyos hallazgos se contrastaron con el código y las evidencias antes de incorporarlos.
 \end{itemize}
 
-Las capturas proceden del sistema en ejecución y los resultados, de comandos y solicitudes ejecutados sobre los escenarios descritos. El equipo autor revisó, verificó y aprobó el código y el contenido incorporados, y asume la responsabilidad de la versión final. La validación académica corresponde al director y al asesor de la memoria.
+Las capturas proceden del sistema en ejecución y los resultados, de ejecuciones sobre los escenarios descritos. El equipo autor revisó, verificó y aprobó el código y el contenido incorporados, y asume la responsabilidad de la versión final y de explicar el código entregado. La validación académica corresponde al director y al asesor de la memoria.

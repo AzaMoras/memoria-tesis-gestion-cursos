@@ -1,7 +1,9 @@
 \chapter{Evidencia de infraestructura}
 \label{anexo:infraestructura}
 
-Este anexo reúne la evidencia técnica de la memoria sobre la versión final, \texttt{4e4ad6c} (sección~\ref{sec:linea_base}), y sobre las revisiones \texttt{3120304}, \texttt{7ca44b3} y \texttt{d73659d}, que se conservan como antecedente. En los apartados E.2 a E.8, «línea base» designa la revisión \texttt{d73659d}, vigente cuando se hicieron esas comprobaciones. Se distinguen estos orígenes: E.1, ejecuciones en un entorno aislado sobre una copia exacta de cada revisión; E.2 y E.3, consultas de solo lectura a la instalación pública desde el exterior; E.4, la comprobación interna fechada del servidor; E.5, el alcance y los límites de la verificación; E.6, las comprobaciones posteriores del 19 de diciembre de 2026; E.7, los recorridos autenticados con una cuenta de prueba en producción; E.8, la comprobación interna del 26 de diciembre de 2026; E.9, el ensayo de migración del 29 de diciembre; y E.10, el despliegue y los recorridos del 31 de diciembre de 2026. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo, las claves públicas DKIM y los datos de la cuenta de prueba se sustituyeron por marcadores entre ángulos o se cubrieron. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
+Este anexo reúne la evidencia técnica de la memoria. El apartado E.1 contiene las ejecuciones en un entorno aislado sobre la versión final, \texttt{4e4ad6c} (sección~\ref{sec:linea_base}), y un resumen de las revisiones anteriores. Los apartados E.2 a E.4, E.6 y E.7 documentan la primera publicación del sistema, con la revisión \texttt{d73659d}, y los apartados E.8 a E.10, su operación y su actualización hasta la versión final. El apartado E.5 resume el alcance y los límites de todas las comprobaciones.
+
+Cada resultado vale para la revisión y la fecha que indica. Las salidas se sanearon: las direcciones IP, los valores de las cookies, el código de verificación de Brevo, las claves públicas DKIM y los datos de la cuenta de prueba se sustituyeron por marcadores entre ángulos o se cubrieron. No se ejecutaron pruebas de carga, escaneos ni ataques contra la instalación pública.
 
 \section*{E.1 Ejecuciones en entorno aislado}
 \addcontentsline{toc}{section}{E.1 Ejecuciones en entorno aislado}
@@ -26,83 +28,33 @@ OK (728 tests, 7650 assertions)
 
 \lstinputlisting[caption={Auditorías de dependencias de la versión final.},label={lst:e1d_dependencias}]{evidencias/linea-base-4e4ad6c/02-dependencias.txt}
 
-Los registros completos se conservan en la carpeta \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}4e4ad6c} de las fuentes de la memoria.
+\subsection*{Revisiones anteriores}
 
-\subsection*{Revisión \texttt{3120304} (28 de diciembre de 2026)}
+La tabla~\ref{tabla:revisiones_anteriores} resume las ejecuciones sobre tres revisiones previas, que se conservan como antecedente. Ninguna se realizó en producción. La última aporta una comprobación que no se repitió en la versión final: la ausencia de filas huérfanas en las 73 claves foráneas. Ambas revisiones tienen el mismo esquema.
 
-El equipo ejecutó la suite completa y los ensayos en MariaDB sobre la versión candidata, y después aplicó la migración en la base local. Los 532 archivos de la revisión integrada coinciden con los del candidato, salvo un documento que no interviene en las pruebas. Para esta memoria se comprobó esa coincidencia, se extrajo de nuevo el esquema y se repitieron el ensayo de concurrencia y las auditorías de dependencias. Ninguna de estas ejecuciones se realizó en producción.
+\begingroup
+\setstretch{1}
+\small
+\begin{longtable}{|L{2.4cm}|L{2.3cm}|L{3.0cm}|L{6.8cm}|}
+\caption{Ejecuciones sobre revisiones anteriores.}\label{tabla:revisiones_anteriores}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Revisión} & \textbf{Pruebas y aserciones} & \textbf{Migraciones, tablas y claves foráneas} & \textbf{Qué aporta} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\hline
+\rowcolor[gray]{0.9}
+\textbf{Revisión} & \textbf{Pruebas y aserciones} & \textbf{Migraciones, tablas y claves foráneas} & \textbf{Qué aporta} \\
+\hline
+\endhead
+\texttt{d73659d}, 18 de diciembre & 619 y 5\,873, con PHP 8.4.25 & 46, 45 y 63 & Primera revisión publicada. Migraciones sobre una base vacía, datos de demostración, integridad referencial y concurrencia en MariaDB 11.8.9. \\ \hline
+\texttt{7ca44b3}, 27 de diciembre & 635 y 6\,283 & 50, 49 y 68 & Actualización de un respaldo local de 46 a 50 migraciones, sin filas huérfanas y con el mismo esquema que una instalación nueva. Interacción entre el versionado, la lista de espera y la desactivación. \\ \hline
+\texttt{3120304}, 28 de diciembre & 648 y 6\,501 & 51, 51 y 73 & Actualización de la base local de 50 a 51 migraciones, sin filas huérfanas. Revisión en el navegador de las pantallas de acreditaciones internas. \\ \hline
+\end{longtable}
+\endgroup
 
-\lstinputlisting[caption={Contexto de ejecución sobre 3120304.},label={lst:e1c_contexto}]{evidencias/linea-base-3120304/00-contexto.txt}
-
-\begin{lstlisting}[caption={Resultado de la suite completa sobre 3120304 (extracto de 01-phpunit.log).},label={lst:e1c_phpunit}]
-OK (648 tests, 6501 assertions)
-\end{lstlisting}
-
-\lstinputlisting[caption={Esquema en MariaDB 11.8.9 sobre 3120304.},label={lst:e1c_esquema}]{evidencias/linea-base-3120304/05-integridad-mariadb.log}
-
-\lstinputlisting[caption={Acreditaciones internas en MariaDB 11.8.9.},label={lst:e1c_acreditaciones}]{evidencias/linea-base-3120304/13-acreditaciones-mariadb.log}
-
-\lstinputlisting[caption={Actualización de la base local de 50 a 51 migraciones.},label={lst:e1c_actualizacion}]{evidencias/linea-base-3120304/14-actualizacion-local.txt}
-
-\lstinputlisting[caption={Revisión de las pantallas de acreditaciones internas.},label={lst:e1c_pantallas}]{evidencias/linea-base-3120304/15-revision-pantallas.txt}
-
-\lstinputlisting[caption={Concurrencia en MariaDB 11.8.9 sobre 3120304.},label={lst:e1c_concurrencia}]{evidencias/linea-base-3120304/10-concurrencia-mariadb.log}
-
-\lstinputlisting[caption={Auditorías de dependencias del 28 de diciembre.},label={lst:e1c_dependencias}]{evidencias/linea-base-3120304/02-dependencias.txt}
-
-Los registros completos se conservan en la carpeta \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}3120304} de las fuentes de la memoria.
-
-\subsection*{Revisión \texttt{7ca44b3} (27 de diciembre de 2026)}
-
-Estos resultados se conservan como evidencia histórica. El equipo validó la revisión \texttt{7ca44b3} con la suite completa, una instalación limpia y la actualización de un respaldo local restaurado. Para esta memoria se extrajo de nuevo el esquema, se repitió el ensayo de concurrencia, se ejecutó el de desactivación y se auditaron las dependencias. Las ejecuciones se hicieron en entornos aislados.
-
-\lstinputlisting[caption={Contexto de ejecución sobre 7ca44b3.},label={lst:e1b_contexto}]{evidencias/linea-base-7ca44b3/00-contexto.txt}
-
-\begin{lstlisting}[caption={Resultado de la suite completa sobre 7ca44b3 (extracto de 01-phpunit.log).},label={lst:e1b_phpunit}]
-OK (635 tests, 6283 assertions)
-\end{lstlisting}
-
-\lstinputlisting[caption={Esquema e integridad en MariaDB 11.8.9 sobre 7ca44b3.},label={lst:e1b_integridad}]{evidencias/linea-base-7ca44b3/05-integridad-mariadb.log}
-
-\begin{lstlisting}[caption={Actualización de un respaldo local de 46 a 50 migraciones (extracto).},label={lst:e1b_migracion}]
-Restauración comprobada: 45 tablas, 46 migraciones, 63 claves foráneas y 3 disparadores.
-OK: cuatro migraciones, 44 huellas de datos, tres relaciones lógicas y 68 FK sin huérfanos.
-OK: 49 tablas, 50 migraciones, 68 FK y 23 disparadores. El esquema coincide en ambas instalaciones.
-\end{lstlisting}
-
-\lstinputlisting[caption={Concurrencia en MariaDB 11.8.9 sobre 7ca44b3.},label={lst:e1b_concurrencia}]{evidencias/linea-base-7ca44b3/10-concurrencia-mariadb.log}
-
-\lstinputlisting[caption={Desactivación e inscripción simultáneas sobre 7ca44b3.},label={lst:e1b_desactivacion}]{evidencias/linea-base-7ca44b3/11-desactivacion-mariadb.log}
-
-\lstinputlisting[caption={Interacción entre versionado, lista de espera y desactivación sobre 7ca44b3.},label={lst:e1b_interacciones}]{evidencias/linea-base-7ca44b3/12-interacciones-mariadb.log}
-
-\lstinputlisting[caption={Avisos de Composer al 27 de diciembre.},label={lst:e1b_composer}]{evidencias/linea-base-7ca44b3/02-composer-audit.txt}
-
-\lstinputlisting[caption={Avisos de npm al 27 de diciembre.},label={lst:e1b_npm}]{evidencias/linea-base-7ca44b3/07-npm-audit.txt}
-
-Los registros completos se conservan en la carpeta \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}7ca44b3} de las fuentes de la memoria.
-
-\subsection*{Revisión \texttt{d73659d} (18 de diciembre de 2026)}
-
-Se obtuvo una copia de la revisión \texttt{d73659d} y se comprobó que sus 512 archivos versionados coinciden byte a byte con el árbol de esa revisión. Sobre ella se ejecutaron la suite completa con SQLite en memoria, las auditorías de dependencias, las migraciones y el \emph{seeder} de demostración en un contenedor desechable de MariaDB 11.8.9, el script de integridad referencial y el ensayo de concurrencia del repositorio. Ninguna de estas ejecuciones se realizó en el servidor de producción.
-
-\lstinputlisting[caption={Contexto de ejecución.},label={lst:e1_contexto}]{evidencias/linea-base-d73659d/00-contexto.txt}
-
-\begin{lstlisting}[caption={Resultado de la suite completa (extracto de 01-phpunit.log).},label={lst:e1_phpunit}]
-PHPUnit 12.5.39 by Sebastian Bergmann and contributors.
-Runtime:       PHP 8.4.25
-OK (619 tests, 5873 assertions)
-\end{lstlisting}
-
-\lstinputlisting[caption={Auditoría de dependencias de Composer.},label={lst:e1_composer}]{evidencias/linea-base-d73659d/02-composer-audit.log}
-
-\lstinputlisting[caption={Auditoría de dependencias de npm.},label={lst:e1_npm}]{evidencias/linea-base-d73659d/07-npm-audit.log}
-
-\lstinputlisting[caption={Integridad del esquema y datos de demostración en MariaDB 11.8.9.},label={lst:e1_integridad}]{evidencias/linea-base-d73659d/05-integridad-mariadb.log}
-
-\lstinputlisting[caption={Ensayo de concurrencia en MariaDB 11.8.9.},label={lst:e1_concurrencia}]{evidencias/linea-base-d73659d/10-concurrencia-mariadb.log}
-
-Las 46 migraciones se aplicaron sin errores sobre una base vacía (registro \texttt{03-\allowbreak{}migraciones-\allowbreak{}mariadb.log}). El registro completo de cada ejecución se conserva en la carpeta \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}d73659d} de las fuentes de la memoria.
+Los registros completos de las cuatro revisiones se conservan en las carpetas \texttt{evidencias/\allowbreak{}linea-base-\allowbreak{}*} de las fuentes de la memoria.
 
 \section*{E.2 Consultas HTTP y TLS a la instalación pública}
 \addcontentsline{toc}{section}{E.2 Consultas HTTP y TLS a la instalación pública}
@@ -190,9 +142,9 @@ UFW activo; entradas y enrutamiento denegados por omisión, salidas permitidas; 
 Únicos puertos TCP en escucha en todas las interfaces: 22, 80 y 443. & \texttt{ss -lntp} & MariaDB y PHP-FPM no están expuestos al exterior. \\ \hline
 \texttt{port 22}, \texttt{permitrootlogin no}, \texttt{pubkeyauthentication yes}, \texttt{passwordauthentication no}. & \texttt{sshd -T} & SSH solo admite llaves y no permite el acceso directo como root. \\ \hline
 Cinco contenedores en ejecución (aplicación, Nginx, MariaDB, trabajador de correo y planificador); aplicación, Nginx y MariaDB en estado \emph{healthy}. & \texttt{docker compose ps} & Los servicios de \texttt{compose.prod.yaml} están en ejecución. \\ \hline
-Imágenes de aplicación y Nginx con la etiqueta \texttt{seguridad-d73659d75573}; MariaDB con \texttt{11.8.9-noble}. & Inspección de imágenes & Las imágenes desplegadas llevan la etiqueta de la línea base. No se comparó su contenido con el repositorio. \\ \hline
+Imágenes de aplicación y Nginx con la etiqueta \texttt{seguridad-d73659d75573}; MariaDB con \texttt{11.8.9-noble}. & Inspección de imágenes & Las imágenes desplegadas llevan la etiqueta de la revisión \texttt{d73659d}. No se comparó su contenido con el repositorio. \\ \hline
 Red \texttt{database} con \texttt{internal=true} y \texttt{web} con \texttt{internal=false}; MariaDB y planificador solo en \texttt{database}, Nginx solo en \texttt{web}, aplicación y trabajador en ambas. & \texttt{docker network inspect} & El aislamiento de la base descrito en la sección~\ref{sec:produccion} es el efectivo. \\ \hline
-46 migraciones aplicadas, ninguna pendiente. & \texttt{php artisan migrate:status} & El esquema de producción coincide en número de migraciones con la línea base. \\ \hline
+46 migraciones aplicadas, ninguna pendiente. & \texttt{php artisan migrate:status} & El esquema de producción coincidía en número de migraciones con la revisión desplegada. \\ \hline
 \texttt{app.env=production}, \texttt{app.debug=false}, \texttt{auth.\allowbreak{}verification.\allowbreak{}enabled=true}. & Configuración efectiva de Laravel & La depuración está desactivada y la verificación del correo está habilitada. \\ \hline
 Pagos simulados activos; lista de espera y requisitos documentales desactivados. & Configuración efectiva de Laravel & Estado de las funciones configurables en producción. \\ \hline
 Sesiones: \texttt{secure=true}, \texttt{http\_only=true}, \texttt{same\_site=lax}, \texttt{encrypt=false}, \texttt{driver=database}. & Configuración efectiva de Laravel & Confirma las cookies observadas en E.2. A esa hora la sesión no se cifraba en reposo; desde las 18:36 (hora del centro de México) del mismo día se cifra (\texttt{session.encrypt=true}, E.6, comprobación 8). \\ \hline
@@ -202,7 +154,7 @@ Límites de 30, 90 y 20 solicitudes por segundo y 150 conexiones; \texttt{limit\
 \end{longtable}
 \endgroup
 
-El Código~\ref{lst:e4_nginx} reproduce, sin valores sensibles, la parte de \texttt{nginx/production.conf} de la línea base que define las cabeceras y los límites de peticiones. La configuración efectiva observada el 19 de diciembre de 2026 hacia las 20:29, hora del centro de México (E.6, comprobación 12), declara las mismas zonas y tasas y, además, ráfagas de 90, 240 y 100 solicitudes con \texttt{nodelay}, un límite de 150 conexiones y el código de estado 429 para las solicitudes que excederían los límites. Con \texttt{limit\_req\_dry\_run} y \texttt{limit\_conn\_dry\_run} activos, esos límites se registran en modo de observación y no se aplican.
+El Código~\ref{lst:e4_nginx} reproduce, sin valores sensibles, la parte de \texttt{nginx/production.conf} de la revisión \texttt{d73659d} que define las cabeceras y los límites de peticiones. La configuración efectiva observada el 19 de diciembre de 2026 hacia las 20:29, hora del centro de México (E.6, comprobación 12), declara las mismas zonas y tasas y, además, ráfagas de 90, 240 y 100 solicitudes con \texttt{nodelay}, un límite de 150 conexiones y el código de estado 429 para las solicitudes que excederían los límites. Con \texttt{limit\_req\_dry\_run} y \texttt{limit\_conn\_dry\_run} activos, esos límites se registran en modo de observación y no se aplican.
 
 \begin{lstlisting}[caption={Extracto de nginx/production.conf.},label={lst:e4_nginx}]
 server_tokens off;
@@ -246,9 +198,7 @@ La tabla~\ref{tabla:alcance_verificacion} indica, para cada elemento que la evid
 Reglas de negocio de la versión final & Suite completa y ensayos en MariaDB (E.1). & En la instalación pública se comprobaron el esquema, los servicios, las páginas y los recorridos principales (E.10), no cada regla. \\ \hline
 Migración de 46 a 51 & De 46 a 50, un respaldo local restaurado y datos sintéticos (E.1). De 46 a 51, una copia de producción restaurada en Hostinger, en un entorno aislado (E.9), y la instalación pública (E.10). & El respaldo local no contenía actividades, invitaciones, entregas, evaluaciones, constancias ni solicitudes en espera. En la copia de producción se compararon los conteos por tabla y el esquema; no se comprobó individualmente el contenido de cada fila. \\ \hline
 Acreditaciones internas & Nueve pruebas funcionales, ensayo en MariaDB, migración de la base local y revisión de las pantallas en una copia desechable (E.1). & La base local no tenía requisitos internos guardados. El aviso de cumplimiento que ve el participante se comprobó con pruebas automatizadas, no en el navegador. \\ \hline
-Aprobación del pago simulado y aula de un curso con costo & El recorrido llegó hasta el registro del pago simulado (E.7, paso 5); el aula de ese curso mostró «Aula no disponible». El 31 de diciembre una cuenta de administración aprobó otro pago simulado y la inscripción quedó confirmada (E.10). & Se aprobó un solo pago de prueba. El recorrido terminó en la confirmación, sin abrir el aula de ese curso. \\ \hline
-Lista de espera y requisitos documentales en producción & El 26 de diciembre de 2026 estaban habilitados y el planificador ejecutaba sus tareas (E.8). & El 31 de diciembre se recorrieron con cuentas de prueba (E.10): oferta y aceptación de un lugar, y entrega y validación de una evidencia. No se comprobaron el vencimiento de una oferta ni el rechazo de una evidencia. \\ \hline
-Constancia interna en producción & La cuenta de prueba no encontró la opción de constancia (E.7, paso 7). El 31 de diciembre se emitió una en un curso de prueba y su titular la descargó en PDF (E.10). & Corresponde a un solo curso de prueba con un módulo. \\ \hline
+Recorridos en producción & Pago simulado, requisito documental, lista de espera, evaluación y constancia, con cuentas de prueba y sobre \texttt{41ede30} (E.10). & Un caso de cada proceso. No se abrió el aula del curso con costo después de aprobar el pago, ni se comprobaron el vencimiento de una oferta o el rechazo de una evidencia; ambos casos los cubren las pruebas automatizadas. La constancia corresponde a un curso con un módulo. \\ \hline
 Aplicación sobre la base restaurada & El ensayo de restauración del volcado en un entorno aislado comprobó tablas, filas y migraciones (E.6, comprobación 5). & No se ejecutó la aplicación contra esa base y el respaldo de \texttt{storage} estaba vacío. En el ensayo del 29 de diciembre la aplicación sí respondió sobre la copia migrada, pero solo se consultaron páginas públicas (E.9). El 31 de diciembre se comprobaron además, sobre otra copia migrada, los accesos de los cinco roles (E.10). \\ \hline
 Copia del respaldo fuera del servidor & Una copia cifrada, en un solo equipo del equipo de trabajo (E.6, comprobación 4). & No existe una segunda copia ni otro medio de almacenamiento. \\ \hline
 Acceso por IPv6 & El registro AAAA está retirado desde el 29 de diciembre de 2026 (E.9). & La corrección forma parte de la versión publicada y se comprobó en un entorno aislado, no con visitas reales por IPv6. \\ \hline
@@ -278,7 +228,7 @@ Las comprobaciones de esta sección se realizaron el 19 de diciembre de 2026, de
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Fecha y hora} & \textbf{Qué demuestra y qué no} \\
 \hline
 \endhead
-1. \texttt{php -v} en el contenedor de la aplicación & PHP 8.4.29 (cli, NTS, compilado el 17 de diciembre de 2026), Zend Engine v4.4.29, Zend OPcache v8.4.29. & 23:34:54 UTC (17:34:54, hora del centro) & Producción ejecuta PHP 8.4.29. La suite de E.1 se ejecutó con PHP 8.4.25, no con esa versión. \\ \hline
+1. \texttt{php -v} en el contenedor de la aplicación & PHP 8.4.29 (cli, NTS, compilado el 17 de diciembre de 2026), Zend Engine v4.4.29, Zend OPcache v8.4.29. & 23:34:54 UTC (17:34:54, hora del centro) & Producción ejecuta PHP 8.4.29. La suite de \texttt{d73659d} se ejecutó con PHP 8.4.25; la de la versión final, con 8.4.29. \\ \hline
 2. \texttt{sha256sum -c SHA256SUMS} del respaldo previo a la actualización & \texttt{database.sql: OK} y \texttt{storage.tar.gz: OK}. Archivos fechados el 19 de diciembre a las 05:35, hora del servidor. & 23:35:12 UTC & La integridad de los archivos del respaldo, como en E.4. \\ \hline
 3. Contenido del respaldo & \texttt{database.sql} de unos 105~KB con 45 sentencias \texttt{CREATE TABLE}; \texttt{storage.tar.gz} de 155 bytes sin archivos regulares. & 19 de diciembre, con la comprobación 2 & El volcado contiene las 45 tablas y el respaldo de \texttt{storage} está vacío. Describe el respaldo, no el estado actual del almacenamiento de producción. \\ \hline
 4. Copia fuera del servidor & Descarga por SCP sobre SSH a un equipo del equipo de trabajo, con SHA-256 coincidente con \texttt{SHA256SUMS} (Código~\ref{lst:e6_sumas}). Cifrado con 7-Zip (formato 7z, AES-256, nombres de archivo cifrados) en un archivo de 17\,680 bytes; prueba de integridad correcta (3 archivos, 108\,236 bytes); los archivos sin cifrar se eliminaron del equipo. & Cifrado de 19:00 a 19:05 y prueba a las 19:06, hora del centro (01:00 a 01:06 UTC del 20 de diciembre) & Existe una copia cifrada del respaldo fuera del servidor, que abre con su contraseña. Es una sola copia, en un solo equipo. \\ \hline
@@ -310,54 +260,52 @@ archivo 7z      b09c8a7a1d92d230a02c742a21a8d1d8f99cf36a8914932f5b4e8c66fc66928a
 \endhead
 6. Registro SPF & \texttt{v=spf1 include:spf.brevo.com \textasciitilde{}all}, confirmado en el servidor de nombres autoritativo. & 18:28 (00:28 UTC del 20 de diciembre) & El dominio publica SPF y autoriza los servidores de Brevo; \texttt{\textasciitilde{}all} indica un fallo suave para los demás. \\ \hline
 7. Política DMARC & Cambio de \texttt{p=none} a \texttt{p=quarantine}, con dirección \texttt{rua} de supervisión, confirmado en el servidor de nombres autoritativo. & 18:30 (00:30 UTC) & La política publicada en DNS. El resultado de autenticación de un mensaje es otra comprobación (E.7). \\ \hline
-8. Cifrado de la sesión & \texttt{SESSION\_ENCRYPT=true}; aplicación, trabajador de correo y planificador recreados con la imagen de la línea base (etiqueta \texttt{seguridad-d73659d}). Configuración efectiva: \texttt{session.driver=database}, \texttt{session.encrypt=true}, \texttt{session.secure=true}. \texttt{/up} respondió 200 y los cinco contenedores quedaron en ejecución. & 18:36 aprox. (00:36 UTC) & La sesión se cifra en reposo desde esa hora, sin cambiar la imagen desplegada. \\ \hline
-9. Ruta del aviso de privacidad & \texttt{route:list} muestra \texttt{GET /aviso-\allowbreak{}de-\allowbreak{}privacidad} (\texttt{routes/web.php}, línea 29). La ruta exige \texttt{institucional.\allowbreak{}privacidad.\allowbreak{}habilitado=true}, que depende de variables de entorno con el responsable, su domicilio y un canal de privacidad. & 18:47 aprox. (00:47 UTC) & El aviso es una función de la línea base que se publica por configuración; la respuesta 404 anterior era la prevista mientras no estaba configurado. \\ \hline
+8. Cifrado de la sesión & \texttt{SESSION\_ENCRYPT=true}; aplicación, trabajador de correo y planificador recreados con la misma imagen (etiqueta \texttt{seguridad-d73659d}). Configuración efectiva: \texttt{session.driver=database}, \texttt{session.encrypt=true}, \texttt{session.secure=true}. \texttt{/up} respondió 200 y los cinco contenedores quedaron en ejecución. & 18:36 aprox. (00:36 UTC) & La sesión se cifra en reposo desde esa hora, sin cambiar la imagen desplegada. \\ \hline
+9. Ruta del aviso de privacidad & \texttt{route:list} muestra \texttt{GET /aviso-\allowbreak{}de-\allowbreak{}privacidad} (\texttt{routes/web.php}, línea 29). La ruta exige \texttt{institucional.\allowbreak{}privacidad.\allowbreak{}habilitado=true}, que depende de variables de entorno con el responsable, su domicilio y un canal de privacidad. & 18:47 aprox. (00:47 UTC) & El aviso es una función del sistema que se publica por configuración; la respuesta 404 anterior era la prevista mientras no estaba configurado. \\ \hline
 10. Publicación del aviso de privacidad & Variables institucionales establecidas (habilitado, responsable, domicilio, canal de privacidad, contacto y actualización 2026-12-19); aplicación, trabajador y planificador recreados con la misma imagen y Nginx reiniciado. \texttt{/aviso-\allowbreak{}de-\allowbreak{}privacidad} respondió 200 con el texto del responsable; \texttt{/up}, 200; \texttt{habilitado=true} y \texttt{actualizado=2026-12-19}. & 18:49 aprox. (00:49:32 UTC del 20 de diciembre, reloj del servidor) & El aviso está publicado con los datos del equipo de titulación. No supone una revisión legal ni acredita el cumplimiento jurídico. \\ \hline
 11. Cabeceras de respuesta (\texttt{curl -I} sobre la portada) & \texttt{Strict-\allowbreak{}Transport-\allowbreak{}Security:} \texttt{max-age=86400}; \texttt{X-Content-\allowbreak{}Type-\allowbreak{}Options: nosniff}; \texttt{X-Frame-Options: DENY}; \texttt{Referrer-Policy:} \texttt{strict-origin-\allowbreak{}when-\allowbreak{}cross-\allowbreak{}origin}; \texttt{Content-\allowbreak{}Security-\allowbreak{}Policy:} \texttt{base-uri 'self';} \texttt{object-src 'none';} \texttt{frame-ancestors 'none'}. Sin \texttt{Permissions-Policy}. & 20:27 aprox. (02:27 UTC) & Coinciden con E.2. La CSP no declara \texttt{default-src} ni \texttt{script-src}, por lo que no restringe la carga de scripts. La configuración de Nginx se monta como archivo y no forma parte de la imagen. \\ \hline
 12. \texttt{nginx -T} en el contenedor de Nginx & Sintaxis correcta. Tres zonas \texttt{limit\_req\_zone} por IP (\texttt{aula\_dynamic} 30~r/s, \texttt{aula\_static} 90~r/s, \texttt{aula\_sensitive} 20~r/s); \texttt{limit\_conn\_zone} \texttt{aula\_connections} con 150 conexiones; ráfagas de 90, 240 y 100 con \texttt{nodelay}; código 429; \texttt{limit\_req\_dry\_run on} y \texttt{limit\_conn\_dry\_run on}. & 20:29 aprox. (02:29 UTC) & Los límites se registran en modo de observación y no se aplican; no son una mitigación de denegación de servicio. La copia de configuración incluida en el respaldo difiere del archivo montado y corresponde a una configuración anterior. \\ \hline
 \end{longtable}
 \endgroup
 
-\section*{E.7 Recorridos autenticados en producción}
-\addcontentsline{toc}{section}{E.7 Recorridos autenticados en producción}
+\section*{E.7 Primer recorrido autenticado en producción}
+\addcontentsline{toc}{section}{E.7 Primer recorrido autenticado en producción}
 
-Con autorización del equipo, el 19 de diciembre de 2026 por la noche (hora del centro de México; 20 de diciembre en UTC) se recorrió \url{https://aulaverde.tech} con una cuenta de participante creada para esta prueba, solo mediante la interfaz pública de un navegador y sin acceder a la administración ni modificar la configuración. La contraseña y el código de verificación los introdujo una persona del equipo. La inscripción se hizo en cursos publicados de la oferta ficticia de demostración y el pago fue el simulado, sin cargo monetario. La tabla~\ref{tabla:recorridos_produccion} resume los pasos con su hora UTC, registrada al tomar cada captura.
+La noche del 19 de diciembre de 2026 (20 de diciembre en UTC) el equipo recorrió \url{https://aulaverde.tech} con una cuenta de participante creada para la prueba, solo mediante la interfaz pública. La tabla~\ref{tabla:recorridos_produccion} resume los pasos. El pago fue el simulado, sin cargo monetario. El pago y la constancia, que esa noche no se completaron, se recorrieron el 31 de diciembre (E.10).
 
-La franja superior de cada captura se añadió después con la URL de la pestaña y la hora UTC registrada, porque el panel del navegador no muestra la barra de direcciones; el correo de la cuenta de prueba se cubrió con un bloque opaco. Los datos creados se conservan como datos de prueba: la cuenta de participante, una inscripción con estado de pago pendiente en el grupo \texttt{AMB-G01} con su pago simulado y una inscripción confirmada en el grupo \texttt{LIN-G01}.
+La franja superior de cada captura se añadió después con la URL y la hora UTC, porque el panel del navegador no muestra la barra de direcciones. El correo de la cuenta de prueba se cubrió con un bloque opaco.
 
 \begingroup
 \setstretch{1}
 \small
-\begin{longtable}{|L{1.1cm}|L{2.2cm}|L{8.8cm}|L{2.3cm}|}
-\caption{Recorridos autenticados en producción (20 de diciembre de 2026, UTC).}\label{tabla:recorridos_produccion}\\
+\begin{longtable}{|L{4.2cm}|L{2.4cm}|L{8.0cm}|}
+\caption{Primer recorrido autenticado en producción (20 de diciembre de 2026, UTC).}\label{tabla:recorridos_produccion}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Paso} & \textbf{Hora UTC} & \textbf{Resultado} & \textbf{Figura} \\
+\textbf{Paso} & \textbf{Hora UTC} & \textbf{Resultado} \\
 \hline
 \endfirsthead
-\multicolumn{4}{l}{\textit{Tabla \thetable\ (continuación)}}\\
+\multicolumn{3}{l}{\textit{Tabla \thetable\ (continuación)}}\\
 \hline
 \rowcolor[gray]{0.9}
-\textbf{Paso} & \textbf{Hora UTC} & \textbf{Resultado} & \textbf{Figura} \\
+\textbf{Paso} & \textbf{Hora UTC} & \textbf{Resultado} \\
 \hline
 \endhead
-0 & 03:08:40 & \texttt{/aviso-\allowbreak{}de-\allowbreak{}privacidad} muestra el aviso, con el título de página «Aviso de privacidad · Aula Verde» y la última actualización 2026-12-19. Completado. & \ref{fig:rec_aviso} \\ \hline
-1 & 03:10:42 y 03:11:19 & Registro con el correo de prueba, página «Verifica tu correo» y confirmación con el código recibido: «Tu correo electrónico ha sido verificado». Completado. & \ref{fig:rec_registro} \\ \hline
-2 & 03:16:11 & Cierre de la sesión abierta por el registro e inicio de sesión con la cuenta de prueba: «Sesión iniciada». Completado. & \ref{fig:rec_sesion} \\ \hline
-3 & 03:16:20 y 03:16:31 & Catálogo con siete cursos publicados de la oferta ficticia y ficha de «Educación ambiental y sostenibilidad» (edición \texttt{AMB-01}, 180.00 MXN). Completado. & \ref{fig:rec_sesion}, \ref{fig:rec_inscripcion} \\ \hline
-4 & 03:16:53 y 03:18:33 & Reserva en el grupo \texttt{AMB-G01}, con estado «pendiente pago» y fin de la reserva el 21/12/2026 a las 03:16 UTC; inscripción gratuita confirmada en «Fundamentos de Linux» (grupo \texttt{LIN-G01}). Completado. & \ref{fig:rec_inscripcion}, \ref{fig:rec_aula} \\ \hline
-5 & 03:17:11 & Pago simulado registrado: el historial muestra «180.00 MXN · pendiente», en espera de la revisión institucional. Completado. & \ref{fig:rec_pago} \\ \hline
-6 & 03:17:25; 03:18:42 a 03:19:19 & En el curso con costo, «Aula no disponible» mientras el pago no se aprueba. En el curso gratuito, aula con tres módulos y apertura de la lectura del módulo 1, un enlace educativo externo. Completado con el curso gratuito. & \ref{fig:rec_pago}, \ref{fig:rec_aula}, \ref{fig:rec_material} \\ \hline
-7 & 03:19:52 & Mis cursos y Mi cuenta no ofrecen una constancia para la cuenta de prueba. No completado (E.5). & \ref{fig:rec_constancia} \\ \hline
+Aviso de privacidad & 03:08 & Publicado, con última actualización del 19 de diciembre (figura~\ref{fig:rec_aviso}). \\ \hline
+Registro y correo & 03:10 y 03:11 & Cuenta creada y correo confirmado con el código recibido (figura~\ref{fig:rec_registro}). \\ \hline
+Inicio de sesión y catálogo & 03:16 & Sesión iniciada y siete cursos publicados de la oferta ficticia. \\ \hline
+Inscripción & 03:16 y 03:18 & Reserva con pago pendiente en un curso con costo e inscripción confirmada en uno gratuito. \\ \hline
+Pago simulado & 03:17 & Registrado y en espera de la revisión institucional. El aula de ese curso permaneció cerrada. \\ \hline
+Aula & 03:18 y 03:19 & En el curso gratuito se abrieron el aula y la lectura del primer módulo. \\ \hline
 \end{longtable}
 \endgroup
 
-El correo de verificación del paso 1, con el asunto «Verifica tu correo en Aula Verde», se recibió el 20 de diciembre de 2026 a las 03:10:34 UTC (21:10:34 del 19 de diciembre, hora del centro de México). Las líneas \texttt{Authentication-Results} que el equipo copió de la opción «Mostrar original» de Gmail registran \texttt{spf=pass}; \texttt{dkim=pass} (\texttt{header.i=@aulaverde.tech}, selector \texttt{brevo1}); y \texttt{dmarc=pass} (\texttt{p=QUARANTINE sp=QUARANTINE dis=NONE}) con \texttt{header.from=aulaverde.tech}. Llegó después de los cambios de E.6 y la política informada coincide con la publicada.
+El correo de verificación llegó a Gmail a las 03:10:34 UTC. En sus cabeceras, \texttt{Authentication-\allowbreak{}Results} registra \texttt{spf=pass}; \texttt{dkim=pass} (\texttt{header.i=@aulaverde.tech}, selector \texttt{brevo1}); y \texttt{dmarc=pass} (\texttt{p=QUARANTINE}) con \texttt{header.from=aulaverde.tech}. Coinciden con los cambios de E.6.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth,height=.42\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso0-aviso.png}
-\caption{Paso 0: aviso de privacidad publicado en producción.}
+\caption{Aviso de privacidad publicado en producción.}
 \label{fig:rec_aviso}
 \par\smallskip{\footnotesize Fuente: Aula Verde en producción, 20 de diciembre de 2026, 03:08:40 UTC. Captura sanitizada.\par}
 \end{figure}
@@ -366,62 +314,9 @@ El correo de verificación del paso 1, con el asunto «Verifica tu correo en Aul
 \centering
 \includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso1a-verificar-correo.png}\par\small (a) Solicitud del código (03:10:42 UTC).\par\medskip
 \includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso1b-correo-verificado.png}\par\small (b) Correo verificado (03:11:19 UTC).
-\caption{Paso 1: registro y confirmación del correo de la cuenta de prueba.}
+\caption{Registro y confirmación del correo de la cuenta de prueba.}
 \label{fig:rec_registro}
 \par\smallskip{\footnotesize Fuente: Aula Verde en producción, 20 de diciembre de 2026 (UTC). Correo cubierto.\par}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso2-sesion-iniciada.png}\par\small (a) Sesión iniciada (03:16:11 UTC).\par\medskip
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso3a-catalogo.png}\par\small (b) Catálogo de cursos publicados (03:16:20 UTC).
-\caption{Pasos 2 y 3: inicio de sesión y catálogo.}
-\label{fig:rec_sesion}
-\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 20 de diciembre de 2026 (UTC). Captura sanitizada.\par}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso3b-curso.png}\par\small (a) Ficha del curso con costo (03:16:31 UTC).\par\medskip
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso4-reserva.png}\par\small (b) Reserva creada (03:16:53 UTC).
-\caption{Pasos 3 y 4: ficha del curso e inscripción con pago simulado.}
-\label{fig:rec_inscripcion}
-\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 20 de diciembre de 2026 (UTC). Captura sanitizada.\par}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso5-pago-simulado.png}\par\small (a) Pago simulado registrado (03:17:11 UTC).\par\medskip
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso6-aula-no-disponible.png}\par\small (b) Aula del curso con costo (03:17:25 UTC).
-\caption{Pasos 5 y 6: pago simulado y aula en espera de la aprobación del pago.}
-\label{fig:rec_pago}
-\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 20 de diciembre de 2026 (UTC). Captura sanitizada.\par}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso4b-inscripcion-gratuita.png}\par\small (a) Inscripción gratuita confirmada (03:18:33 UTC).\par\medskip
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso6a-aula.png}\par\small (b) Aula del curso gratuito (03:18:42 UTC).
-\caption{Pasos 4 y 6: inscripción en un curso gratuito y acceso a su aula.}
-\label{fig:rec_aula}
-\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 20 de diciembre de 2026 (UTC). Captura sanitizada.\par}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso6b-material-tarjeta.png}\par\small (a) Material del módulo 1 en el aula (03:18:56 UTC).\par\medskip
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso6c-material-abierto.png}\par\small (b) Lectura externa abierta (03:19:19 UTC).
-\caption{Paso 6: apertura de un material del aula.}
-\label{fig:rec_material}
-\par\smallskip{\footnotesize Fuente: Aula Verde en producción y sitio del recurso educativo, 20 de diciembre de 2026 (UTC). El aviso de cookies del sitio externo no se aceptó.\par}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.80\linewidth,height=.42\textheight,keepaspectratio]{imagenes/evidencias/recorridos-20261219/paso7-sin-constancia.png}
-\caption{Paso 7: Mis cursos sin opción de constancia para la cuenta de prueba.}
-\label{fig:rec_constancia}
-\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 20 de diciembre de 2026, 03:19:52 UTC. Captura sanitizada.\par}
 \end{figure}
 
 \FloatBarrier
@@ -447,7 +342,7 @@ El 26 de diciembre de 2026, entre las 07:13 y las 07:23 UTC (de 01:13 a 01:23, h
 \hline
 \endhead
 1. Servicios & Cinco servicios Docker activos. & Los servicios estaban en ejecución. No comprueba la entrega de correos por el trabajador de correo. \\ \hline
-2. Versión desplegada & Aplicación y planificador con la etiqueta \texttt{seguridad-d73659d75573}; MariaDB con \texttt{11.8.9-noble}. & La instalación conservaba la etiqueta de la línea base. No se comparó el contenido de la imagen con el repositorio. \\ \hline
+2. Versión desplegada & Aplicación y planificador con la etiqueta \texttt{seguridad-d73659d75573}; MariaDB con \texttt{11.8.9-noble}. & La instalación conservaba la revisión \texttt{d73659d}. No se comparó el contenido de la imagen con el repositorio. \\ \hline
 3. Configuración efectiva (07:13:42 UTC) & Lista de espera, requisitos documentales, pagos simulados y verificación del correo habilitados; \texttt{app.env=production} y \texttt{app.debug=false}. Mismos valores en la aplicación y en el planificador. & Las funciones estaban habilitadas en esa hora. No comprueba sus recorridos. \\ \hline
 4. Ejecución del planificador (hacia las 07:22 UTC) & En los 35 minutos anteriores, 35 ejecuciones correctas de \texttt{lista-espera:procesar} y 2 de \texttt{recuperacion:limpiar}, sin fallos (Código~\ref{lst:e8_planificador}). & El planificador ejecutó ambas tareas con la frecuencia prevista. \\ \hline
 5. Lista de espera en la base de datos (07:23:34 UTC) & Cero ofertas vencidas sin cerrar, cero ofertas vigentes y cero solicitudes en espera; ningún evento automático de lista de espera en la bitácora. & No había solicitudes por procesar, por lo que las ejecuciones de la comprobación 4 no demuestran el ofrecimiento ni el vencimiento de lugares en producción. \\ \hline
@@ -490,10 +385,10 @@ El 29 de diciembre de 2026 el equipo ensayó en el servidor de Hostinger la actu
 \textbf{Comprobación} & \textbf{Resultado} & \textbf{Qué demuestra y qué no} \\
 \hline
 \endhead
-1. Respaldo de producción (21:01:11 UTC) & Volcado de la base y archivo de \texttt{storage}, con ambas sumas SHA-256 verificadas. & La copia ensayada es de ese día. El respaldo definitivo se tomará antes de actualizar producción. \\ \hline
+1. Respaldo de producción (21:01:11 UTC) & Volcado de la base y archivo de \texttt{storage}, con ambas sumas SHA-256 verificadas. & La copia ensayada es de ese día. El respaldo definitivo se tomó antes de actualizar producción (E.10). \\ \hline
 2. Aislamiento del ensayo & Redes y volúmenes independientes, sin recursos externos compartidos. & El ensayo no usó la base ni los archivos de la instalación pública. \\ \hline
 3. Migración & Las cinco migraciones pendientes terminaron correctamente: de 46 a 51. & La actualización del esquema funciona con los datos que tenía producción a esa hora. \\ \hline
-4. Esquema resultante & 51 migraciones, 51 tablas, 73 claves foráneas y 23 disparadores. & Las cifras coinciden con las de la línea base (E.1). \\ \hline
+4. Esquema resultante & 51 migraciones, 51 tablas, 73 claves foráneas y 23 disparadores. & Las cifras coinciden con las de \texttt{3120304} y la versión final (E.1). \\ \hline
 5. Datos & Los conteos por tabla de las tablas anteriores permanecieron iguales; aparecieron las seis tablas nuevas previstas. & Compara cantidades de filas, no su contenido: no se comprobó individualmente el contenido de cada fila. \\ \hline
 6. Aplicación sobre la copia & Inicio, catálogo, ingreso, registro y las fichas de los siete cursos respondieron 200. & Las páginas públicas funcionan con el esquema nuevo. No incluye recorridos con sesión iniciada, correos ni tareas programadas. \\ \hline
 7. Estado de producción & Revisión \texttt{d73659d}, 46 migraciones, cinco servicios activos y respuesta 200. & La instalación pública conservó su versión después del ensayo. \\ \hline
@@ -506,7 +401,7 @@ El registro AAAA se retiró porque las conexiones por IPv6 llegaban a Nginx con 
 \section*{E.10 Despliegue y recorridos en producción del 31 de diciembre de 2026}
 \addcontentsline{toc}{section}{E.10 Despliegue y recorridos en producción del 31 de diciembre de 2026}
 
-El 31 de diciembre de 2026 el equipo publicó en \url{https://aulaverde.tech} la revisión \texttt{41ede30}, después de ensayarla en el mismo servidor con una copia de producción. El sitio estuvo detenido 27 segundos. La tabla~\ref{tabla:despliegue_final} resume las comprobaciones y las figuras~\ref{fig:e10_requisito_pago} y~\ref{fig:e10_espera_constancia} muestran parte de los recorridos.
+El 31 de diciembre de 2026 el equipo publicó en \url{https://aulaverde.tech} la revisión \texttt{41ede30}, después de ensayarla en el mismo servidor con una copia de producción. El sitio estuvo detenido 27 segundos. La tabla~\ref{tabla:despliegue_final} resume las comprobaciones. Las figuras~\ref{fig:e10_requisito_pago} y~\ref{fig:e10_espera_constancia}, en la sección~\ref{sec:evidencia_flujo}, muestran parte de los recorridos.
 
 \begingroup
 \setstretch{1}
@@ -539,23 +434,5 @@ El 31 de diciembre de 2026 el equipo publicó en \url{https://aulaverde.tech} la
 Las comprobaciones de la tabla se hicieron desde un equipo de escritorio. El sitio se revisó además desde un teléfono con datos móviles, solo visualmente y sin registro. Los cursos de prueba se desactivaron al terminar y sus registros se conservan como historial, por lo que cuentan en los reportes. Ningún registro de negocio anterior cambió.
 
 Ese mismo día, a las 20:10 (02:10 UTC del 1 de enero), se publicó la versión final, \texttt{4e4ad6c}, con la etiqueta \texttt{main-4e4ad6cef9be}. Incluye la corrección del PR \#98: una edición guardada sin calificación o asistencia mínimas toma los valores predeterminados, 70 y 0, en lugar de producir un error. En producción se comprobó con cinco casos, dentro de una transacción que se deshizo para no dejar datos. No cambia el esquema ni la interfaz; los recorridos no se repitieron.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/evidencia-validada.png}\par\small (a) Evidencia ficticia validada por la administración.\par\medskip
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/pago-revision.png}\par\small (b) Pago simulado en espera de la revisión.
-\caption{Requisito documental y pago simulado en producción.}
-\label{fig:e10_requisito_pago}
-\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 31 de diciembre de 2026 (hora del centro de México), con cuentas y cursos de prueba.\par}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/lista-espera-oferta.png}\par\small (a) Lugar ofrecido a la primera persona en espera.\par\medskip
-\includegraphics[width=.86\linewidth,height=.34\textheight,keepaspectratio]{imagenes/evidencias/produccion-20261231/constancia.png}\par\small (b) Constancia disponible después de acreditar el módulo.
-\caption{Lista de espera y constancia en producción.}
-\label{fig:e10_espera_constancia}
-\par\smallskip{\footnotesize Fuente: Aula Verde en producción, 31 de diciembre de 2026 (hora del centro de México), con cuentas y cursos de prueba.\par}
-\end{figure}
 
 \FloatBarrier
